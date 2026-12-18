@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#09090b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ROASTED">
+<title>ROASTED</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;--s1:#121215;--s2:#1a1a1f;--line:#26262d;--tx:#f4f4f6;--mu:#8e8e98;--mu2:#5d5d66;
+  --fire:#ff3d2e;--amber:#ff9f1a;--green:#2fd27a;--blue:#4da3ff;
+  --grad:linear-gradient(135deg,#ff3d2e 0%,#ff7a1a 60%,#ffb21a 100%);
+  --safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
+body{min-height:100dvh;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--amber)}
+.disp{font-family:Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;font-weight:400}
+.mu{color:var(--mu)}.sm{font-size:13px}.xs{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+header{position:sticky;top:0;z-index:20;padding:calc(var(--safe-t) + 12px) 18px 12px;background:linear-gradient(var(--bg) 70%,rgba(9,9,11,0));display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:28px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.hdr-r{display:flex;gap:10px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px}
+.iconbtn{width:38px;height:38px;border-radius:12px;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center}
+main{padding:0 16px calc(var(--safe-b) + 120px);max-width:560px;margin:0 auto}
+section.view{display:none;animation:fade .25s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.h1{font-size:34px;line-height:1;margin:6px 0 4px}
+.h2{font-size:22px;line-height:1.05;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:18px;margin-bottom:12px;border:1px solid var(--line);background:radial-gradient(120% 90% at 100% 0%,rgba(255,61,46,.28),transparent 60%),var(--s1)}
+.hero .quote{font-size:19px;font-weight:700;line-height:1.3;margin:10px 0 14px}
+.heat{display:flex;gap:5px}
+.heat i{flex:1;height:8px;border-radius:9px;background:var(--s2)}
+.heat i.on{background:var(--grad)}
+.heatlbl{display:flex;justify-content:space-between;margin-top:8px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat b{display:block;font-family:Anton;font-size:26px;font-weight:400;line-height:1.1}
+/* tasks */
+.task{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:8px;width:100%;text-align:left;transition:transform .12s}
+.task:active{transform:scale(.98)}
+.tick{width:30px;height:30px;border-radius:10px;border:2px solid var(--mu2);display:grid;place-items:center;flex:none;transition:.2s}
+.task.done .tick{background:var(--green);border-color:var(--green)}
+.task.done .tname{text-decoration:line-through;color:var(--mu)}
+.task.late{border-color:rgba(255,61,46,.55);background:linear-gradient(90deg,rgba(255,61,46,.12),var(--s1) 70%)}
+.tname{font-weight:700}
+.tmeta{font-size:12px;color:var(--mu)}
+.tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:var(--s2);color:var(--mu);white-space:nowrap}
+.tag.hot{background:rgba(255,61,46,.18);color:#ff7466}
+.tag.ok{background:rgba(47,210,122,.15);color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:14px;font-weight:800;background:var(--s2);border:1px solid var(--line);width:100%}
+.btn.fire{background:var(--grad);border:0;color:#170500}
+.btn.ghost{background:transparent}
+.btn.green{background:var(--green);color:#03170b;border:0}
+.btn.sm{padding:10px 12px;font-size:13px;border-radius:12px;width:auto}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.arm{border-color:rgba(255,159,26,.5);background:linear-gradient(135deg,rgba(255,159,26,.14),var(--s1))}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 10px calc(var(--safe-b) + 8px);background:rgba(12,12,14,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--mu2);padding:6px 0}
+nav button.on{color:var(--tx)}
+nav button.on svg{stroke:var(--amber)}
+nav svg{width:24px;height:24px;stroke:var(--mu2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crave{margin-top:-30px}
+.crave span.b{width:62px;height:62px;border-radius:22px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 30px rgba(255,61,46,.45);border:3px solid var(--bg)}
+.crave span.b svg{stroke:#170500;width:28px;height:28px}
+.crave{color:#ff7466!important}
+/* train */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.wd{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:8px 0;text-align:center;font-size:11px;font-weight:700;color:var(--mu)}
+.wd b{display:block;font-size:15px;color:var(--tx)}
+.wd.today{border-color:var(--amber);background:rgba(255,159,26,.1)}
+.wd.sel{outline:2px solid var(--amber)}
+.ex{padding:14px;border-radius:16px;background:var(--s2);margin-bottom:8px}
+.ex .tip{font-size:12.5px;color:var(--mu);margin-top:4px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.set{min-width:48px;height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--line);font-weight:800;display:grid;place-items:center;background:var(--s1)}
+.set.on{background:var(--green);border-color:var(--green);color:#03170b}
+.wt{display:flex;gap:8px;align-items:center;margin-top:10px}
+.wt input{width:100px;padding:10px}
+/* eat */
+.seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{padding:9px 14px;border-radius:99px;background:var(--s1);border:1px solid var(--line);font-weight:700;font-size:13px;white-space:nowrap;color:var(--mu)}
+.seg button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.plate{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.plate div{background:var(--s2);border-radius:12px;padding:10px 4px;font-size:11.5px;color:var(--mu)}
+.plate b{display:block;color:var(--tx);font-size:13px}
+.meal{padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:8px}
+.meal .how{font-size:13px;color:var(--mu);margin:6px 0 10px}
+.swap{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s1);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:14px}
+.swap s{color:var(--mu)}
+/* progress */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal button{aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;background:var(--s2)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal span{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:800;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:6px}
+.gal button.pick{outline:3px solid var(--amber)}
+.cmp{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--s2);touch-action:none;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 50% 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%)}
+.cmp .bar:after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.cmp .lb{position:absolute;top:10px;font-size:11px;font-weight:800;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:8px}
+.verdict{border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.verdict.win{background:linear-gradient(135deg,rgba(47,210,122,.2),var(--s1))}
+.verdict.stall{background:linear-gradient(135deg,rgba(255,159,26,.2),var(--s1))}
+.verdict.back{background:linear-gradient(135deg,rgba(255,61,46,.28),var(--s1))}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.metrics div{background:rgba(0,0,0,.25);border-radius:12px;padding:10px}
+.metrics b{display:block;font-size:18px}
+.up{color:#ff7466}.dn{color:var(--green)}
+svg.chart{width:100%;height:120px;display:block}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex;animation:fade .2s}
+.sheet{width:100%;max-width:560px;max-height:92dvh;overflow:auto;background:var(--s1);border-radius:26px 26px 0 0;padding:20px 18px calc(var(--safe-b) + 18px);border-top:1px solid var(--line)}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:-6px auto 14px}
+.ring{width:190px;height:190px;margin:8px auto 14px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton;font-size:44px}
+.big-roast{font-size:22px;font-weight:800;line-height:1.25;text-align:center;margin:4px 0 14px}
+/* toast */
+.toast{position:fixed;left:16px;right:16px;top:calc(var(--safe-t) + 12px);z-index:60;max-width:528px;margin:0 auto;background:#1f1f25;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:16px;padding:14px 16px;font-weight:700;box-shadow:0 12px 40px rgba(0,0,0,.5);transform:translateY(-160%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.toast.on{transform:none}
+.toast.fire{border-left-color:var(--fire)}
+.toast.good{border-left-color:var(--green)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input[type=range]{padding:0;background:none;border:0;accent-color:var(--fire);height:30px}
+.switch{position:relative;width:52px;height:32px;border-radius:99px;background:var(--s2);border:1px solid var(--line);flex:none;transition:.2s}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--mu);transition:.2s}
+.switch.on{background:var(--fire);border-color:var(--fire)}
+.switch.on:after{left:23px;background:#fff}
+.tline{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tline:last-child{border:0}
+.tline input{width:110px;padding:8px 10px}
+.empty{text-align:center;padding:28px 10px;color:var(--mu)}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;background:var(--s2);color:var(--mu);margin-right:4px}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo disp">Roasted</div>
+  <div class="hdr-r">
+    <div class="chip" id="streakChip">🔥 <span id="streakN">0</span></div>
+    <button class="iconbtn" onclick="go('settings')" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4f4f6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- TODAY -->
+<section class="view" id="v-today">
+  <div class="hero">
+    <div class="row between"><span class="xs mu" id="todayDate"></span><span class="xs" id="heatName" style="color:#ff7466"></span></div>
+    <div class="quote" id="heroQuote"></div>
+    <div class="heat" id="heatBar"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="heatlbl sm mu"><span>Heat level</span><span id="heatPct"></span></div>
+  </div>
+  <div class="card arm" id="armCard" style="display:none"></div>
+  <div class="stats3">
+    <div class="stat"><span class="xs mu">Done</span><b id="sDone">0/6</b></div>
+    <div class="stat"><span class="xs mu">Cravings beat</span><b id="sBeat">0</b></div>
+    <div class="stat"><span class="xs mu">Caved</span><b id="sCaved">0</b></div>
+  </div>
+  <div class="row between" style="margin:16px 2px 10px"><div class="h2 disp" style="margin:0">Today's orders</div><span class="sm mu" id="planName"></span></div>
+  <div id="taskList"></div>
+</section>
+
+<!-- TRAIN -->
+<section class="view" id="v-train">
+  <div class="h1 disp">Train</div>
+  <p class="mu sm" style="margin:0 0 14px">Walks, bench, bands, push-ups, sit-ups. Tap a day to look ahead, tap sets as you smash them.</p>
+  <div class="week" id="week"></div>
+  <div id="session"></div>
+  <div class="card">
+    <div class="row between"><div class="h2 disp" style="margin:0">Bench log</div><span class="sm mu" id="benchBest"></span></div>
+    <div id="benchChart"></div>
+  </div>
+</section>
+
+<!-- EAT -->
+<section class="view" id="v-eat">
+  <div class="h1 disp">Eat right</div>
+  <p class="mu sm" style="margin:0 0 14px">Chef-built, no-fuss, real food. Tap Log it and the meal ticks off today.</p>
+  <div class="card">
+    <div class="xs mu" style="margin-bottom:10px">The plate rule. Every meal.</div>
+    <div class="plate">
+      <div><b>✋ Protein</b>1 palm</div>
+      <div><b>✊✊ Veg</b>2 fists</div>
+      <div><b>✊ Carbs</b>1 fist</div>
+      <div><b>👍 Fat</b>1 thumb</div>
+    </div>
+  </div>
+  <div class="seg" id="eatSeg"></div>
+  <div id="eatList"></div>
+</section>
+
+<!-- PROGRESS -->
+<section class="view" id="v-progress">
+  <div class="h1 disp">Progress</div>
+  <p class="mu sm" style="margin:0 0 14px">Photos stay on this phone. Same spot, same light, same time of day. The numbers decide how hard you get hit.</p>
+  <button class="btn fire" onclick="openCheckin()" style="margin-bottom:12px">📸 New check-in</button>
+  <div id="verdict"></div>
+  <div class="card" id="cmpCard" style="display:none">
+    <div class="row between" style="margin-bottom:10px"><div class="h2 disp" style="margin:0">Then vs now</div><span class="sm mu">Drag to compare</span></div>
+    <div class="cmp" id="cmp"><img id="cmpA" alt=""><img id="cmpB" class="top" alt=""><div class="bar" id="cmpBar"></div><span class="lb" style="left:10px" id="cmpLA"></span><span class="lb" style="right:10px" id="cmpLB"></span></div>
+    <p class="sm mu" style="margin:10px 0 0">Tap two photos below to swap what's compared.</p>
+  </div>
+  <div class="card" id="wCard" style="display:none"><div class="row between"><div class="h2 disp" style="margin:0">Weight</div><span class="sm mu" id="wNow"></span></div><div id="wChart"></div></div>
+  <div class="card"><div class="h2 disp">Check-ins</div><div class="gal" id="gal"></div><div class="empty" id="galEmpty">No check-ins yet. Take your 'before'. It's meant to hurt.</div></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="v-settings">
+  <div class="h1 disp">Settings</div>
+  <div class="card">
+    <div class="h2 disp">Max heat</div>
+    <input type="range" min="1" max="5" step="1" id="maxHeat">
+    <div class="row between"><span class="sm mu">How nasty it's allowed to get</span><b id="maxHeatLbl"></b></div>
+  </div>
+  <div class="card">
+    <div class="h2 disp">Daily deadlines</div>
+    <div id="timeList"></div>
+  </div>
+  <div class="card">
+    <div class="h2 disp">Notifications</div>
+    <div class="field"><label>Morning wake-up roast</label><input type="time" id="tMorning"></div>
+    <div class="row between tline"><div><b>Night snack patrol</b><div class="sm mu">Two pushes in the evening to keep you out of the pantry</div></div><button class="switch" id="swPatrol"></button></div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="field"><label>Patrol 1</label><input type="time" id="tP1"></div>
+      <div class="field"><label>Patrol 2</label><input type="time" id="tP2"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Quiet from</label><input type="time" id="tQ1"></div>
+      <div class="field"><label>Quiet until</label><input type="time" id="tQ2"></div>
+    </div>
+    <div class="btns"><button class="btn" onclick="armPush()">🔔 Arm roasts</button><button class="btn fire" onclick="testPush()">🔥 Test push</button></div>
+    <p class="sm mu" id="pushState" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card">
+    <div class="h2 disp">Install on iPhone</div>
+    <ol class="sm mu" style="margin:0;padding-left:18px">
+      <li>Open this page in Safari</li>
+      <li>Tap Share, then Add to Home Screen</li>
+      <li>Open ROASTED from the Home Screen icon</li>
+      <li>Settings, tap Arm roasts, tap Allow</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="h2 disp">Data</div>
+    <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
+  </div>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v1</p>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-v="today" onclick="go('today')"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Today</button>
+  <button data-v="train" onclick="go('train')"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>Train</button>
+  <button class="crave" onclick="openCrave()"><span class="b"><svg viewBox="0 0 24 24" stroke-width="2.4"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg></span>Craving</button>
+  <button data-v="eat" onclick="go('eat')"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Eat</button>
+  <button data-v="progress" onclick="go('progress')"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Progress</button>
+</nav>
+
+<!-- CRAVING MODAL -->
+<div class="modal" id="mCrave" onclick="if(event.target===this)closeM('mCrave')">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="xs" style="text-align:center;color:#ff7466" id="craveTier"></div>
+    <div class="big-roast" id="craveRoast"></div>
+    <div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="84" stroke="#1a1a1f" stroke-width="12" fill="none"/><circle id="ringArc" cx="95" cy="95" r="84" stroke="url(#gr)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="0"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#ff3d2e"/><stop offset="1" stop-color="#ffb21a"/></linearGradient></defs></svg><div class="t" id="ringT">10:00</div></div>
+    <p class="sm mu" style="text-align:center;margin:0 0 14px">Drink a full glass of water. Go for a 5 minute walk. If you're still actually hungry when this hits zero, pick a swap.</p>
+    <div class="btns"><button class="btn green" onclick="craveResult(true)">💪 Beat it</button><button class="btn" onclick="craveResult(false)">🍫 I caved</button></div>
+    <div style="margin-top:16px"><div class="xs mu" style="margin-bottom:8px">If you're genuinely hungry</div><div id="craveSwaps"></div></div>
+  </div>
+</div>
+
+<!-- CHECK-IN MODAL -->
+<div class="modal" id="mCheck" onclick="if(event.target===this)closeM('mCheck')">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="h2 disp">New check-in</div>
+    <label class="btn" style="margin-bottom:12px;position:relative;overflow:hidden" id="photoLbl">📷 Take or pick a photo<input type="file" accept="image/*" id="photoIn" style="position:absolute;inset:0;opacity:0"></label>
+    <img id="photoPrev" style="display:none;width:100%;border-radius:16px;margin-bottom:12px;max-height:340px;object-fit:cover" alt="">
+    <div class="grid2">
+      <div class="field"><label>Weight (kg)</label><input type="number" inputmode="decimal" step="0.1" id="ciW" placeholder="e.g. 104.5"></div>
+      <div class="field"><label>Waist (cm, optional)</label><input type="number" inputmode="decimal" step="0.5" id="ciWa" placeholder="at the belly button"></div>
+    </div>
+    <div class="field"><label>Date</label><input type="date" id="ciD"></div>
+    <button class="btn fire" onclick="saveCheckin()">Save and judge me</button>
+  </div>
+</div>
+
+<!-- PHOTO VIEW MODAL -->
+<div class="modal" id="mPhoto" onclick="if(event.target===this)closeM('mPhoto')">
+  <div class="sheet"><div class="grab"></div><img id="pvImg" style="width:100%;border-radius:16px" alt=""><div class="row between" style="margin:12px 0"><b id="pvMeta"></b><button class="btn sm ghost" style="color:#ff7466" id="pvDel">Delete</button></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ROASTS = {"tiers": ["Light Work", "Getting Warm", "Pulled Up", "Off The Leash", "Kill Tony Mode"], "overdue": {"1": ["{task}. Just do it, man. It's not a big deal. Unless you make it one. Which you will.", "Hey. {task}. I'm being nice right now. Enjoy it, it won't last.", "{task} is sitting there like a text you left on read. Answer it.", "Small thing, {task}. Get it done and I'll leave you alone. For like an hour.", "You've got {task} on the list. Bold of you to write it down and then just look at it.", "Quick reminder about {task}. This is the friendly version. There are four more versions.", "{task}. Easy one. Even your fat thumbs can handle it.", "Psst. {task}. Do it now and I'll stay in my cage.", "Not yelling yet. Just letting you know {task} is on the board and you're not.", "Little nudge on {task}. This is me being polite. Savour it.", "{task} is due. Do it before I have to get creative.", "Hey champ. {task}. Then you can go back to whatever you call this.", "I'll be honest, I've got a lot of material ready if you skip {task}. Don't make me use it.", "Reminder: {task}. The version of you that does it feels better. Weird, right?", "Tiny job. {task}. Knock it off before your brain starts negotiating.", "Your list has {task} on it. You wrote that. Sober, presumably."], "2": ["{late} late on {task}. What are we doing here, bro?", "Funny how you've got time to watch three hours of podcasts but not {task}.", "Still no {task}. Love that for you. Really committed to the bit.", "You ran kitchens for 15 years. Fourteen-hour shifts, burns, screaming. And {task} is where you draw the line?", "{task}, {late} late. I'm not saying you're lazy. I'm saying if lazy needed a mascot you'd be on the shortlist.", "You've told three people you're 'getting back into it'. Getting back into what, mate? The couch?", "You manage a whole team's numbers and you can't manage {task}. That's a LinkedIn post waiting to happen.", "{late} late on {task}. You're procrastinating like it's a paid position.", "Still no {task}? You've got the urgency of a council roadworks crew.", "{task}, {late} overdue. Your ambition's sitting in the car with the engine running and you're inside making toast.", "You're treating {task} like a dentist appointment. It's not. It's the bare minimum.", "Look at you, scrolling with the stamina of an Olympian. Shame that's not {task}.", "{late} late. I've seen sloths with more follow-through.", "You said 'five minutes' about {late} ago. Your five minutes are like a tradie's five minutes.", "Imagine putting this much effort into avoiding {task} and then calling yourself a hard worker.", "{task} is still sitting there like a gym membership in February.", "Bro you've rescheduled {task} more times than a Ticketek show.", "There's lazy, and then there's {late} late on {task}. You're in the second category, mate.", "You built menus for 200 covers a night. You can build the will to do {task}."], "3": ["{task}. Now. Not after one more video. Not after you 'just check something'. Now.", "{late} late. The couch has a dent in it shaped exactly like your life choices.", "You told me you wanted this. Then you sat down. Wild sequence of events.", "Left school in grade 10, built businesses from nothing, got an MBA. And {task} has you beat? Embarrassing.", "Streak's on {streak}. You're about to fumble it like a guy carrying four coffees and a phone.", "Every minute you sit there you're getting softer. Like a stick of butter left on the bench in January.", "Nobody's coming. There's no montage. There's just you, sitting there, not doing {task}.", "You're not 'resting'. Resting is what athletes do. You're just sitting.", "{late} late. You're not a work in progress, you're a work in pause.", "Get up. You've been horizontal so long you're legally furniture.", "{task}. NOW. Your excuses have excuses.", "Every minute you skip {task}, a pair of jeans somewhere gives up hope.", "You'd fire a kitchen hand for this kind of no-show. Fire up instead. {task}.", "You know what's harder than {task}? Being the guy who never does it. Forever.", "You keep waiting for motivation like it's a delivery driver. It's not coming. Go.", "{late}. That's not a delay, that's a lifestyle.", "The couch is getting more action than your muscles. Fix that. {task}.", "Your future self just looked at today and went 'oh for fuck's sake'. Do {task}.", "You're one skipped {task} away from becoming a guy who 'used to be into fitness'.", "Streak's on {streak}. Imagine fumbling it over THIS. Embarrassing behaviour.", "You talk about discipline at work like it's your middle name. Prove it, Joshua.", "Your body's sending you an invoice for every skip. It's overdue and it's charging interest."], "4": ["{late} late on {task}. What the fuck are you actually doing right now? Genuinely asking.", "Get off your arse and do {task}. This is getting sad, dude. Like, real sad.", "Same guy. Same excuses. Same gut. It's like watching a rerun nobody asked for.", "You're not tired, bro. You're lazy. Tired is a medical thing. Lazy is a personality.", "You'd pull a consultant aside for ghosting their work like this. Pull yourself aside. {task}.", "Your belly has more discipline than you. It shows up every single day. Never misses.", "Imagine if your boss saw how you handle your own targets. You'd be on a performance plan by lunch.", "{task}. You keep saying 'tomorrow' like tomorrow owes you money.", "{late} late on {task}. Mate, what is wrong with you?", "You're a 39-year-old man being bullied by a to-do list. Do {task}.", "Your gut's so used to winning it's started trash-talking. Shut it up. {task}.", "Holy shit, {late}. Did you die? Blink twice. Then do {task}.", "You're not 'taking it easy'. You've been taking it easy since about 2014.", "Every time you skip {task} a stretchy waistband gets its wings.", "You move like a cruise ship docking. Slow, expensive and everyone's watching. {task}.", "You've got a dad bod and you're not even trying to earn the dad part back. {task}.", "I'd call you a couch potato but potatoes have a fucking purpose.", "{task}. You've had all day. You've done nothing. You're a screensaver with a pulse.", "I've seen more drive in a parked car with no wheels. Get up.", "Your excuses are so weak they need a spotter. {task}. Now.", "Stop jiggling to the fridge and start jogging to {task}.", "You're the human version of 'I'll start Monday' and it's been Monday for years."], "5": ["You stupid fat fuck. You can't even tap a button. No wonder the weight never moves.", "{late} late. You're not trying to lose weight, you're doing a really long impression of a guy who wants to.", "You fat lazy prick. {task}. Now. Or admit you were never serious and we can both stop pretending.", "Honestly keep sitting there. Your belt's keeping score and it's losing notches the wrong way.", "You're built like a guy who says 'I could've played footy' at every barbecue. You couldn't. Do {task}.", "You've got the willpower of an open bag of Doritos at 11pm. Do {task}, you soft bastard.", "Quitter. That's the word. Prove it wrong or put it on your headstone. {task}. Go.", "Your knees are filing a complaint with HR. {task}. Before they unionise.", "Nobody cares what you plan to do. Right now you're doing fuck all. Professionally. At an elite level.", "Bro, you look like you'd lose a race to a shopping trolley. Get up. {task}.", "You useless lump of shit. {late} and still no {task}. Your arse has a deeper relationship with that couch than you've had with anything.", "Big, soft, lazy bastard. {task}. Move before you fuse to the cushions.", "You eat like there's a famine coming and train like there's a law against it. {task}, fatty.", "Look at you. A man with an MBA who can't calculate why he's still fat. Do {task}.", "You've got more chins than a hotel has rooms. Get the fuck up. {task}.", "Your shadow's asking for its own postcode. {task}. Go.", "You're out of breath reading this. That's the problem. {task}, you wheezing unit.", "Even your sweat's lazy, it hasn't been out in weeks. {task}.", "You're one more skipped {task} away from needing a seatbelt extender on the bus.", "Pathetic. Absolutely pathetic. A grown man losing a fight to a fucking notification. {task}.", "You know what burns more calories than whinging? Literally anything. {task}, you sook.", "The fridge light sees you more than daylight does. {task}, cave goblin.", "If excuses burned fat you'd be shredded. You're not. {task}.", "You were a chef. You know what happens to meat that sits around too long. Move, you fat fuck."]}, "task": {"walk": ["It's a walk. You put one foot in front of the other. Toddlers do it. Drunk people do it. Do it.", "You've walked further to the fridge today than anywhere else. That's not a step count, that's a cry for help.", "Shoes on. Door open. Legs moving. It's not a Mensa test, big fella.", "Your step count looks like a typo. Walk.", "Go walk. Fresh air won't kill you. The couch might.", "The block is right there. It's been there your whole life. Go around it.", "Walk, you sloth. Even your Uber Eats driver does more cardio than you.", "Your sneakers think you died. Go reassure them."], "workout": ["The bench is collecting dust and you're collecting chins. Fair trade I guess.", "Bar's not gonna press itself, princess.", "Twenty push-ups. Can't do twenty? Then that's exactly the fucking point.", "Your resistance bands have more tension in them than your entire week.", "Bench press or press snooze on your whole life. Pick one.", "Your bands are sitting there with more resistance than you've shown all week.", "Sit-ups. You know, the opposite of what you've been doing on that couch all day.", "Push-ups. Your chest is turning into a shelf, mate. Push.", "The bar doesn't care that you're tired. Neither do I. Get under it.", "You've got the upper body of a guy who's only ever lifted a TV remote. Fix it."], "meal": ["You were an exec chef. You know what real food is. You just choose violence against yourself.", "Ran restaurants for 15 years and you're eating like a 19-year-old at a servo at 2am. Fix it.", "Logging a clean meal is easier than lying to yourself about a dirty one. Just saying.", "Real food. Not beige food. You know the difference, you've plated it 10,000 times.", "If your meal comes in a paper bag through a car window, it doesn't count, champ.", "Cook like the chef you used to be, not the bloke you've become.", "Protein, veg, done. It's not a degustation, Gordon. Just eat clean."], "water": ["Drink some fucking water. It's free. It comes out of the wall. And you're still failing.", "Half your 'hunger' is thirst, genius. Drink the water.", "You're 60% water and 40% excuses. Top up the right one.", "Your piss is the colour of a Bundy. Drink some water.", "Water. The cheapest fix you'll ever ignore."]}, "snack": {"1": ["Hungry or bored? Glass of water, 10 minutes, then decide like an adult.", "Cravings peak and die in about 10 minutes. Outlast it. You've outlasted worse.", "Is this hunger or is it 'I'm bored and there's Shapes in the cupboard'?", "Brush your teeth. Nobody snacks with minty breath. Science, basically.", "Ten minutes. Outlast a biscuit. You've outlasted worse bosses."], "2": ["Second time today. The pantry's not your therapist, bro.", "You just ate. This isn't hunger. It's a habit wearing a hunger costume.", "Back again? You're not hungry, you're a raccoon with a credit card.", "Two cravings before dinner. Your mouth needs a job.", "The pantry door's been opened more today than your mind."], "3": ["Put. It. Down. You're a grown man negotiating with a packet of chips.", "Will this be worth it on the scale? No. Close the cupboard and walk away slowly.", "You're not hungry. You're emotionally eating because the TV show got sad.", "Close the fridge. It's not a TV. Nothing new is on.", "Back away from the Tim Tams like they're a crime scene."], "4": ["Again? You visit that fridge more than you visit your own family.", "Every 'just one' is exactly why you need this app. Think about that.", "Fourth trip. Mate, the fridge should be charging you rent.", "You've got the self-control of a seagull at a fish and chip shop.", "Put the chips down before they become part of your personality."], "5": ["Step away from the snacks, you greedy fat bastard.", "You don't need it. You want it. And wanting it is the whole reason you're here, champ.", "Drop it, you human garbage disposal.", "You absolute walking buffet. Put it back.", "Snacking again? No wonder your belly enters rooms three seconds before you do.", "Every bite of that is a brick in the wall between you and your goals. Fat bastard."]}, "caved": ["Caved. Noted. Logged. I'm gonna bring this up at the worst possible time.", "That's {caves} today. Hope it tasted like progress, because it absolutely wasn't.", "Enjoy it, big guy. Tomorrow's walk just got longer.", "Ate it, didn't you. Course you did. Tomorrow's walk is 10 minutes longer. That's the law.", "Caved like a wet cardboard box. Logged.", "Hope that was delicious, because it's going straight to the bit you hate in photos.", "{caves} today. At this rate you'll need a forklift for your next weigh-in."], "resisted": ["Beat it. That's a rep for your head. Look at you being a functioning adult.", "Craving killed. Lowkey proud. Don't make it weird.", "Walked away from the pantry. Do that 100 more times and you're a different bloke.", "Beat the craving. Small win. Stack 'em.", "Pantry 0, Josh 1. Keep the scoreboard ticking.", "Look at that. Willpower. Didn't know you stocked it."], "patrol": ["Night patrol. Kitchen's closed. Hungry? Water and bed. That's the menu.", "It's late. Nothing good has ever come out of a pantry after 8pm. Nothing.", "You caved {caves} times today. Let's not make it a hat trick tonight.", "Kitchen's closed, fat boy. Go to bed.", "Evening patrol. If you're opening the fridge right now, I can see you. Kind of.", "Late night eating is how you got the body you're trying to get rid of. Bed."], "ghost": ["Two days of silence. You quit, didn't you? Classic. Prove me wrong, I dare you.", "Ghosting your own goals now? You'd ghost a salad if it texted you. Open the app.", "You ghosted me like I'm a Tinder match with a rough profile pic. Get back here.", "Gone quiet? Bet the snacks haven't. Open the app, coward."], "morning": ["Today's job: {plan}. Streak: {streak}. Don't be the reason it dies.", "Up. Today is {plan}. Nobody's doing it for you. Not even your mum.", "New day, same deal. {plan}. Get it done early and go be a normal person.", "Morning. Today: {plan}. Get it done before your brain wakes up and starts arguing.", "Rise and grind, big fella. {plan} today. Streak {streak}.", "Wake up. Coffee. {plan}. No negotiating."], "done": ["{task} done. Look at that. You're capable. Who knew. Not me.", "Ticked. Don't get cocky, the day's not over.", "Good. Now do the next one before you go soft again.", "{task} smashed. That's one less thing for me to yell about.", "{task} done. Was that so hard? Don't answer, I know you'll whinge.", "Ticked off. You're slightly less disappointing than an hour ago.", "{task} handled. See? You're not completely useless."], "alldone": ["Every box ticked. That's the bloke you said you'd be. Same again tomorrow.", "Full day. No excuses. Streak's alive. Go to bed proud, you animal."], "grudge": ["And don't think I forgot yesterday.", "Yesterday was a write-off. Today won't be.", "Still carrying yesterday's skip. Pay it back."], "progress": {"first": ["First check-in logged. This is the 'before'. Make sure there's an 'after', or this is just a sad photo of a man in his kitchen."], "win": ["Down {kg} kg. Look at that. The mirror's starting to owe you an apology.", "Progress. Actual progress. I'm almost speechless. Almost. Don't get comfortable.", "Moving the right way. Keep stacking days like this and you'll have to buy new jeans for the right reason.", "Numbers are dropping. Shut up and keep going. Don't celebrate with a pizza, I know you."], "stall": ["{weeks} weeks and the scale hasn't moved. It's not broken, mate. You are.", "Same body, different date. Are you just re-uploading the old photo?", "Flat as. Congrats on maintaining the problem.", "Nothing's changing because nothing's changing. Look at your ticks. Then look at the snacks.", "Plateau? Bro, you're not on a plateau, you're on a couch.", "Zero change. The scale's not broken. It's just honest."], "back": ["Up {kg} kg. Going backwards at a pace that'd impress a reversing truck.", "Your pants didn't shrink in the wash, bro. You grew.", "You're bulking. By accident. With Tim Tams.", "Look at the photos side by side. Now tell me with a straight face you've been trying.", "You stupid fat fuck. You paid for this effort with every snack you said 'just one' to. Fix it.", "Up again? You're not losing weight, you're collecting it.", "The scale saw you coming and braced itself."]}};
+const API = "https://skxiumrqinvpauwkljwn.supabase.co/functions/v1/roasted";
+const VAPID = "BJlMyc0uVr7MdZqcBppcKIvmFs1b9Zi7lf0f39BE9j3ijmEdVkvXHahNZLNIJyR_-mZ1KaS2_aBmYcpg757so9c";
+const TZ = "Australia/Brisbane";
+
+/* ---------- data ---------- */
+const DEFAULT_TASKS = [
+  {id:"walk", label:"Morning walk", due:"07:30", kind:"walk", icon:"🚶"},
+  {id:"breakfast", label:"Clean breakfast", due:"09:00", kind:"meal", icon:"🍳"},
+  {id:"lunch", label:"Clean lunch", due:"13:30", kind:"meal", icon:"🥗"},
+  {id:"water", label:"2 litres of water", due:"16:00", kind:"water", icon:"💧"},
+  {id:"workout", label:"Today's session", due:"18:30", kind:"workout", icon:"🏋️"},
+  {id:"dinner", label:"Clean dinner", due:"19:30", kind:"meal", icon:"🥩"}
+];
+const PLAN = {
+  1:{name:"Push Day A", items:[
+    {n:"Bench press", s:4, r:"8", w:true, tip:"Bar to mid-chest, feet planted, shoulder blades squeezed. Last rep is a grind, not a fail."},
+    {n:"Push-ups", s:3, r:"Max", tip:"Chest to a fist off the floor. Stop 1 or 2 reps before your form dies."},
+    {n:"Band chest flyes", s:3, r:"12", tip:"Band behind your back, arms slightly bent, hug a big tree."},
+    {n:"Sit-ups", s:3, r:"15", tip:"Slow on the way down. No yanking your neck."}]},
+  2:{name:"Walk + Pull", items:[
+    {n:"Brisk walk", s:1, r:"30 min", tip:"Pace where talking is possible but annoying."},
+    {n:"Band rows", s:4, r:"12", tip:"Anchor at chest height. Elbows back, squeeze like you're cracking a walnut between your shoulder blades."},
+    {n:"Band face pulls", s:3, r:"15", tip:"Pull to your forehead, elbows high. Fixes bench-press shoulders."},
+    {n:"Band bicep curls", s:3, r:"12", tip:"Elbows pinned. No swinging, you're not ringing a bell."}]},
+  3:{name:"Legs + Core", items:[
+    {n:"Band squats", s:4, r:"15", tip:"Stand on the band, handles at shoulders. Sit back, chest up."},
+    {n:"Band Romanian deadlifts", s:3, r:"12", tip:"Soft knees, push your hips back until you feel the hamstrings."},
+    {n:"Glute bridges", s:3, r:"15", tip:"Squeeze at the top for 2 seconds."},
+    {n:"Sit-ups", s:4, r:"15", tip:"Controlled. Every rep counts, not just the first five."},
+    {n:"Plank", s:3, r:"30 sec", tip:"Brace like someone's about to punch you in the gut."}]},
+  4:{name:"Long Walk", items:[
+    {n:"Brisk walk", s:1, r:"45 min", tip:"Hills if you've got them. Headphones in, phone away."}]},
+  5:{name:"Push Day B", items:[
+    {n:"Bench press", s:5, r:"5", w:true, tip:"Heavier than Monday. 5 clean reps, rest 2 to 3 minutes."},
+    {n:"Close-grip push-ups", s:3, r:"10", tip:"Hands under shoulders, elbows tucked. Triceps on fire."},
+    {n:"Band overhead press", s:3, r:"12", tip:"Stand on the band, press straight up, don't arch your back."},
+    {n:"Band tricep pushdowns", s:3, r:"15", tip:"Anchor high, elbows glued to your sides."},
+    {n:"Sit-ups", s:3, r:"20", tip:"Last set is where the change happens."}]},
+  6:{name:"Walk + Ladder", items:[
+    {n:"Walk", s:1, r:"60 min", tip:"Long and steady. Take someone with you or a good podcast."},
+    {n:"Push-up + sit-up ladder", s:10, r:"1 to 10", tip:"Set 1: 1 push-up, 1 sit-up. Set 2: 2 and 2. Up to 10. 55 of each total."}]},
+  0:{name:"Recovery", items:[
+    {n:"Easy walk", s:1, r:"30 min", tip:"Easy pace. Recovery, not a day off from moving."},
+    {n:"Stretch", s:1, r:"10 min", tip:"Hips, hamstrings, chest, shoulders. Hold each 30 seconds."}]}
+};
+const MEALS = {
+  breakfast:[
+    {n:"Greek yoghurt power bowl", h:"Big scoop high-protein Greek yoghurt, handful of berries, 2 tbsp oats, cinnamon. Done in 90 seconds.", t:["Protein","2 min"]},
+    {n:"3-egg scramble on sourdough", h:"Low heat, pull them early, they finish on the plate. One slice sourdough, spinach and tomato on the side.", t:["Protein","8 min"]},
+    {n:"Protein overnight oats", h:"Half cup oats, scoop of protein powder, milk, frozen berries. Make 3 at once on Sunday.", t:["Prep ahead"]},
+    {n:"Smoked salmon crispbreads", h:"Rye crispbreads, cottage cheese, smoked salmon, cucumber, cracked pepper, squeeze of lemon.", t:["No cook"]}],
+  lunch:[
+    {n:"Chicken, rice and greens bowl", h:"Batch 4 at once. Grilled thigh, a fist of rice, broccoli, soy and chilli. Lunch sorted till Thursday.", t:["Meal prep","Protein"]},
+    {n:"Tuna and white bean salad", h:"Tin of tuna, tin of cannellini beans, red onion, parsley, lemon, olive oil. Proper filling.", t:["5 min","No cook"]},
+    {n:"Last night's dinner", h:"Cook double at dinner. Best lunch there is and costs nothing.", t:["Chef move"]},
+    {n:"Lean beef salad wrap", h:"Wholemeal wrap, lean beef strips, heaps of lettuce, tomato, a little tzatziki.", t:["10 min"]}],
+  dinner:[
+    {n:"Steak, roast veg and greens", h:"Palm-sized rump, rested properly. Pumpkin, zucchini and onion roasted hot. You ran a steakhouse, you know the drill.", t:["Protein","25 min"]},
+    {n:"Chicken stir-fry", h:"Wok screaming hot. Chicken, capsicum, broccoli, snow peas, garlic, ginger, soy. Fist of rice, max.", t:["15 min"]},
+    {n:"Baked salmon, spuds and broccolini", h:"Salmon skin down, 200°C for 12 min. Baby potatoes, broccolini, lemon.", t:["Omega 3","20 min"]},
+    {n:"Lean beef chilli", h:"Lean mince, kidney beans, tinned tomatoes, cumin, smoked paprika. Big pot, freeze half. No corn chips.", t:["Batch","Freezes"]},
+    {n:"Kangaroo fillet with slaw", h:"Leanest red meat going. Hot pan, 2 min a side, rest 5. Sweet potato and a crunchy slaw.", t:["Lean","15 min"]}],
+  snacks:[
+    {n:"Boiled eggs", h:"Boil 6 on Sunday. Two with salt and pepper beats any packet.", t:["Protein"]},
+    {n:"Carrot and cucumber with hummus", h:"Crunch fixes most 'cravings'.", t:["Crunch"]},
+    {n:"Greek yoghurt and berries", h:"Tastes like dessert, isn't.", t:["Sweet fix"]},
+    {n:"Protein shake", h:"With water or milk when you're actually hungry between meals.", t:["Protein"]},
+    {n:"Air-popped popcorn", h:"Big bowl, plain or a pinch of salt. Volume for your mouth, not your gut.", t:["Volume"]},
+    {n:"One apple", h:"If you're not hungry enough to eat an apple, you're not hungry.", t:["The test"]}]
+};
+const SWAPS = [
+  ["Packet of chips","Big bowl of air-popped popcorn"],
+  ["Chocolate block","2 squares of dark choc, or frozen berries with yoghurt"],
+  ["Soft drink","Soda water, ice, fresh lime"],
+  ["Ice cream","Frozen Greek yoghurt and berry bark"],
+  ["Uber Eats","15-minute stir-fry. You're a chef, act like one"],
+  ["Biscuits with a cuppa","Cuppa with a boiled egg or a handful of almonds"],
+  ["Late night toast","Glass of water and go to bed"]
+];
+
+/* ---------- state ---------- */
+const K = "roasted_v1";
+let S = load();
+function load(){
+  let s; try{ s = JSON.parse(localStorage.getItem(K)) }catch(e){}
+  s = s || {};
+  s.id = s.id || crypto.randomUUID();
+  s.token = s.token || (crypto.randomUUID()+crypto.randomUUID()).replace(/-/g,"");
+  s.settings = Object.assign({maxHeat:5, morning:"06:30", patrol:true, patrolTimes:["20:30","21:30"], quietStart:"21:45", quietEnd:"06:30", tasks:DEFAULT_TASKS}, s.settings||{});
+  s.days = s.days || {}; s.since = s.since || new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Brisbane'}).format(new Date()); s.bench = s.bench || []; s.checkins = s.checkins || []; s.workouts = s.workouts || {};
+  return s;
+}
+function save(){ try{ localStorage.setItem(K, JSON.stringify(S)) }catch(e){} queueSync(); }
+
+function nowParts(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day = `${p.year}-${p.month}-${p.day}`;
+  return {day, mins:+p.hour*60 + +p.minute, dow:new Date(day+"T12:00:00").getDay()};
+}
+const toMin = t => { const [h,m]=(t||"0:0").split(":").map(Number); return h*60+m };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function fresh(a){ S.used = S.used || []; const o=a.filter(x=>!S.used.includes(x.slice(0,40))); const out=pick(o.length?o:a); S.used=[out.slice(0,40),...S.used.filter(u=>u!==out.slice(0,40))].slice(0,150); try{localStorage.setItem(K,JSON.stringify(S))}catch(e){} return out }
+const fill = (s,v) => s.replace(/\{(\w+)\}/g,(_,k)=>v[k]??"");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtTime = t => { let [h,m]=t.split(":").map(Number); const ap=h>=12?"pm":"am"; h=h%12||12; return `${h}:${String(m).padStart(2,"0")}${ap}` };
+const fmtLate = m => m<60?`${m} min`:m<120?`an hour and ${m-60} min`:`${Math.floor(m/60)} hours`;
+function dayRec(d){ return S.days[d] ||= {done:{}, caves:0, beat:0} }
+function addDays(d,n){ const x=new Date(d+"T12:00:00"); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10) }
+function isComplete(d){ const r=S.days[d]; return !!r && S.settings.tasks.every(t=>r.done[t.id]) }
+function streak(){
+  const {day}=nowParts(); let n=0, d=addDays(day,-1);
+  while(isComplete(d)){ n++; d=addDays(d,-1) }
+  if(isComplete(day)) n++;
+  return n;
+}
+function yesterdayComplete(){ const {day}=nowParts(); const y=addDays(day,-1); return !S.days[y] ? true : isComplete(y) }
+
+/* ---------- heat ---------- */
+function taskHeat(t, mins, yc){
+  const late = mins - toMin(t.due);
+  if(late < 0) return {lvl:0, late:0};
+  let lvl = Math.min(5, Math.floor(late/30)+1) + (yc?0:1);
+  return {lvl: Math.max(1, Math.min(lvl, S.settings.maxHeat)), late};
+}
+function currentHeat(){
+  const {day,mins}=nowParts(), r=dayRec(day), yc=yesterdayComplete();
+  let best={lvl:0};
+  for(const t of S.settings.tasks){ if(r.done[t.id]) continue; const h=taskHeat(t,mins,yc); if(h.lvl>best.lvl) best={...h,t} }
+  return best;
+}
+
+/* ---------- render: today ---------- */
+function renderToday(){
+  const {day,mins,dow}=nowParts(), r=dayRec(day), tasks=S.settings.tasks, yc=yesterdayComplete();
+  const dn = tasks.filter(t=>r.done[t.id]).length, st=streak();
+  document.getElementById("todayDate").textContent = new Date(day+"T12:00:00").toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});
+  document.getElementById("streakN").textContent = st;
+  document.getElementById("sDone").textContent = `${dn}/${tasks.length}`;
+  document.getElementById("sBeat").textContent = r.beat||0;
+  document.getElementById("sCaved").textContent = r.caves||0;
+  document.getElementById("planName").textContent = PLAN[dow].name;
+  const h = currentHeat();
+  [...document.querySelectorAll("#heatBar i")].forEach((el,i)=>el.classList.toggle("on", i<h.lvl));
+  document.getElementById("heatName").textContent = h.lvl ? ROASTS.tiers[h.lvl-1] : (dn===tasks.length ? "Untouchable" : "Calm before the storm");
+  document.getElementById("heatPct").textContent = h.lvl ? `${h.lvl} of 5` : "0 of 5";
+  const hq=document.getElementById("heroQuote"), key=day+"|"+h.lvl+"|"+dn;
+  if(hq.dataset.k!==key){ hq.dataset.k=key;
+  let q;
+  if(dn===tasks.length) q = fresh(ROASTS.alldone);
+  else if(h.lvl) q = fill(h.lvl>=3 && ROASTS.task[h.t.kind] && Math.random()<.3 ? fresh(ROASTS.task[h.t.kind]) : fresh(ROASTS.overdue[h.lvl]), {task:h.t.label, late:fmtLate(h.late), streak:st, caves:r.caves});
+  else q = fill(fresh(ROASTS.morning), {plan:PLAN[dow].name, streak:st});
+  if(!yc && dn<tasks.length) q += " " + ROASTS.grudge[new Date().getDate()%ROASTS.grudge.length];
+  hq.textContent=q; }
+  
+  document.getElementById("taskList").innerHTML = tasks.map(t=>{
+    const done=r.done[t.id], th=taskHeat(t,mins,yc);
+    const tag = done ? `<span class="tag ok">Done</span>` : th.lvl ? `<span class="tag hot">Heat ${th.lvl}</span>` : `<span class="tag">by ${fmtTime(t.due)}</span>`;
+    const sub = t.id==="workout" ? PLAN[dow].name : done ? `Ticked ${new Date(done).toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"})}` : th.lvl ? `${fmtLate(th.late)} late` : `Due ${fmtTime(t.due)}`;
+    return `<button class="task ${done?"done":""} ${!done&&th.lvl?"late":""}" onclick="toggleTask('${t.id}')"><span class="tick">${done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03170b" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg>':""}</span><span style="font-size:22px">${t.icon||"✅"}</span><span class="grow"><div class="tname">${esc(t.label)}</div><div class="tmeta">${esc(sub)}</div></span>${tag}</button>`;
+  }).join("");
+  renderArm();
+}
+function toggleTask(id){
+  const {day}=nowParts(), r=dayRec(day), t=S.settings.tasks.find(x=>x.id===id);
+  if(id==="workout" && !r.done[id]){ go("train"); toast("Tick your sets. Finish the session and it ticks itself.","fire"); return }
+  if(r.done[id]){ delete r.done[id]; toast("Unticked. Changed your mind or lied the first time?","fire") }
+  else { r.done[id]=Date.now(); const all=S.settings.tasks.every(x=>r.done[x.id]); toast(all?fresh(ROASTS.alldone):fill(fresh(ROASTS.done),{task:t.label}), "good"); buzz() }
+  save(); renderToday();
+}
+
+/* ---------- train ---------- */
+let selDow = nowParts().dow;
+function renderTrain(){
+  const {dow,day}=nowParts(); const order=[1,2,3,4,5,6,0], names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  document.getElementById("week").innerHTML = order.map(d=>`<button class="wd ${d===dow?"today":""} ${d===selDow?"sel":""}" onclick="selDow=${d};renderTrain()">${names[d]}<b>${PLAN[d].name.split(" ")[0]}</b></button>`).join("");
+  const p=PLAN[selDow], isToday=selDow===dow, w=isToday ? (S.workouts[day] ||= {}) : {};
+  const last = S.bench[S.bench.length-1];
+  let html = `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div></div>${isToday&&dayRec(day).done.workout?'<span class="tag ok">Done</span>':""}</div><div style="margin-top:12px">`;
+  p.items.forEach((ex,i)=>{
+    const sets = w[i]?.sets || [];
+    let sug = "";
+    if(ex.w){ const lastFor = [...S.bench].reverse().find(b=>b.reps===ex.r); if(lastFor) sug = lastFor.complete ? `Last: ${lastFor.kg}kg, all sets. Go ${lastFor.kg+2.5}kg.` : `Last: ${lastFor.kg}kg. Beat it.` }
+    html += `<div class="ex"><div class="row between"><b>${ex.n}</b><span class="pill">${ex.s} × ${ex.r}</span></div><div class="tip">${ex.tip}</div>`;
+    if(ex.w) html += `<div class="wt"><input type="number" inputmode="decimal" step="2.5" placeholder="kg" value="${w[i]?.kg??""}" ${isToday?"":"disabled"} onchange="setKg(${i},this.value)"><span class="sm mu">${sug||"Log your working weight"}</span></div>`;
+    html += `<div class="sets">${Array.from({length:ex.s},(_,k)=>`<button class="set ${sets[k]?"on":""}" ${isToday?`onclick="tapSet(${i},${k})"`:"disabled"}>${ex.s===10?k+1:ex.s===1?"✓":k+1}</button>`).join("")}</div></div>`;
+  });
+  html += `</div>${isToday?`<button class="btn fire" style="margin-top:6px" onclick="finishWorkout()">Finish session</button>`:""}</div>`;
+  document.getElementById("session").innerHTML = html;
+  renderBench();
+}
+function tapSet(i,k){
+  const {day}=nowParts(), w=S.workouts[day] ||= {}; w[i] ||= {sets:[]};
+  w[i].sets[k] = !w[i].sets[k]; save(); renderTrain(); buzz();
+  if(w[i].sets[k]) startRest();
+}
+function setKg(i,v){ const {day}=nowParts(), w=S.workouts[day] ||= {}; w[i] ||= {sets:[]}; w[i].kg = parseFloat(v)||null; save() }
+function finishWorkout(){
+  const {day,dow}=nowParts(), p=PLAN[dow], w=S.workouts[day]||{};
+  const total=p.items.reduce((a,e)=>a+e.s,0), got=p.items.reduce((a,e,i)=>a+(w[i]?.sets||[]).filter(Boolean).length,0);
+  if(got < Math.ceil(total*.75)){ toast(`${got} of ${total} sets. That's not a session, that's a warm-up with ambition. Finish it.`,"fire"); document.getElementById("session").classList.add("shake"); setTimeout(()=>document.getElementById("session").classList.remove("shake"),500); return }
+  p.items.forEach((ex,i)=>{ if(ex.w && w[i]?.kg){ S.bench = S.bench.filter(b=>!(b.date===day&&b.reps===ex.r)); S.bench.push({date:day,kg:w[i].kg,reps:ex.r,complete:(w[i].sets||[]).filter(Boolean).length>=ex.s}) } });
+  dayRec(day).done.workout = Date.now(); save();
+  toast(got===total ? "Every set. Every rep. Who are you and what did you do with the old Josh?" : "Done. Not perfect, but done beats perfect.", "good");
+  buzz(); renderTrain();
+}
+let restT;
+function startRest(){
+  clearInterval(restT); let s=90;
+  const el=document.getElementById("toast"); el.className="toast on";
+  const tick=()=>{ el.innerHTML=`⏱ Rest ${s}s <span class="mu sm" style="float:right" onclick="clearInterval(restT);document.getElementById('toast').className='toast'">skip</span>`; if(s--<=0){ clearInterval(restT); el.textContent="Rest's over. Back under it."; buzz(); setTimeout(()=>el.className="toast",2500) } };
+  tick(); restT=setInterval(tick,1000);
+}
+function renderBench(){
+  const b=S.bench.slice(-20);
+  document.getElementById("benchBest").textContent = b.length ? `Best ${Math.max(...b.map(x=>x.kg))}kg` : "";
+  document.getElementById("benchChart").innerHTML = b.length<2 ? `<div class="empty sm">Log 2 bench sessions to see the line go up. Or not.</div>` : lineChart(b.map(x=>x.kg), b.map(x=>x.date.slice(5)), false);
+}
+
+/* ---------- charts ---------- */
+function lineChart(vals, labels, lowerIsBetter){
+  const W=320,H=120,p=14, mn=Math.min(...vals), mx=Math.max(...vals), rg=(mx-mn)||1;
+  const pts=vals.map((v,i)=>[p+i*(W-2*p)/(vals.length-1), H-22-(v-mn)/rg*(H-44)]);
+  const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  const good = lowerIsBetter ? vals.at(-1)<=vals[0] : vals.at(-1)>=vals[0];
+  const c = good ? "#2fd27a" : "#ff3d2e";
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="lg${vals.length}${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${pts.at(-1)[0]} ${H-14} L${pts[0][0]} ${H-14} Z" fill="url(#lg${vals.length}${c.slice(1)})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${c}"/>`).join("")}<text x="${p}" y="${H-2}" fill="#5d5d66" font-size="10">${labels[0]}</text><text x="${W-p}" y="${H-2}" fill="#5d5d66" font-size="10" text-anchor="end">${labels.at(-1)}</text></svg>`;
+}
+
+/* ---------- eat ---------- */
+let eatTab="breakfast";
+function renderEat(){
+  const tabs=[["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snacks","Approved snacks"],["swaps","Swaps"]];
+  document.getElementById("eatSeg").innerHTML = tabs.map(([k,l])=>`<button class="${k===eatTab?"on":""}" onclick="eatTab='${k}';renderEat()">${l}</button>`).join("");
+  const {day}=nowParts(), r=dayRec(day);
+  if(eatTab==="swaps"){ document.getElementById("eatList").innerHTML = SWAPS.map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join(""); return }
+  document.getElementById("eatList").innerHTML = MEALS[eatTab].map(m=>`<div class="meal"><b>${m.n}</b><div class="how">${m.h}</div><div class="row between"><div>${m.t.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${eatTab!=="snacks"?(r.done[eatTab]?`<span class="tag ok">Logged</span>`:`<button class="btn sm fire" onclick="logMeal('${eatTab}')">Log it</button>`):""}</div></div>`).join("");
+}
+function logMeal(k){ const {day}=nowParts(); dayRec(day).done[k]=Date.now(); save(); toast(fill(fresh(ROASTS.done),{task:S.settings.tasks.find(t=>t.id===k).label}),"good"); renderEat(); buzz() }
+
+/* ---------- craving ---------- */
+let craveT, craveEnd;
+function openCrave(){
+  const {day}=nowParts(), r=dayRec(day); r.urges=(r.urges||0)+1; save();
+  const lvl=Math.min(5, Math.max(1, r.urges + (r.caves||0)), S.settings.maxHeat);
+  document.getElementById("craveTier").textContent = `Craving #${r.urges} today · ${ROASTS.tiers[lvl-1]}`;
+  document.getElementById("craveRoast").textContent = fresh(ROASTS.snack[lvl]);
+  document.getElementById("craveSwaps").innerHTML = SWAPS.slice(0,4).map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join("");
+  craveEnd = Date.now()+600000; clearInterval(craveT);
+  const arc=document.getElementById("ringArc");
+  const tk=()=>{ const left=Math.max(0,craveEnd-Date.now()), s=Math.ceil(left/1000); document.getElementById("ringT").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; arc.style.strokeDashoffset = 527.8*(1-left/600000); if(!left){ clearInterval(craveT); document.getElementById("ringT").textContent="0:00"; buzz() } };
+  tk(); craveT=setInterval(tk,250);
+  openM("mCrave");
+}
+function craveResult(beat){
+  const {day}=nowParts(), r=dayRec(day);
+  if(beat){ r.beat=(r.beat||0)+1; toast(fresh(ROASTS.resisted),"good") }
+  else { r.caves=(r.caves||0)+1; toast(fill(fresh(ROASTS.caved),{caves:r.caves}),"fire") }
+  clearInterval(craveT); save(); closeM("mCrave"); renderToday(); buzz();
+}
+
+/* ---------- progress (photos in IndexedDB) ---------- */
+let idb;
+function db(){ return idb ||= new Promise((res,rej)=>{ const q=indexedDB.open("roasted",1); q.onupgradeneeded=()=>q.result.createObjectStore("photos"); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error) }) }
+async function putPhoto(id,blob){ const d=await db(); return new Promise((res,rej)=>{ const t=d.transaction("photos","readwrite"); t.objectStore("photos").put(blob,id); t.oncomplete=res; t.onerror=()=>rej(t.error) }) }
+async function getPhoto(id){ const d=await db(); return new Promise(res=>{ const q=d.transaction("photos").objectStore("photos").get(id); q.onsuccess=()=>res(q.result); q.onerror=()=>res(null) }) }
+async function delPhoto(id){ const d=await db(); d.transaction("photos","readwrite").objectStore("photos").delete(id) }
+const urlCache={};
+async function photoURL(id){ if(urlCache[id]) return urlCache[id]; const b=await getPhoto(id); return urlCache[id]= b?URL.createObjectURL(b):"" }
+
+let pendingPhoto=null;
+function openCheckin(){
+  pendingPhoto=null; document.getElementById("photoPrev").style.display="none"; document.getElementById("photoIn").value="";
+  const last=S.checkins.at(-1); document.getElementById("ciW").value=""; document.getElementById("ciW").placeholder= last?.kg ? `last: ${last.kg}` : "e.g. 104.5";
+  document.getElementById("ciWa").value=""; document.getElementById("ciD").value=nowParts().day;
+  openM("mCheck");
+}
+document.getElementById("photoIn").addEventListener("change", async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const img=await createImageBitmap(f).catch(()=>null);
+  let blob=f;
+  if(img){ const sc=Math.min(1,1400/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height); blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.82)) }
+  pendingPhoto=blob; const p=document.getElementById("photoPrev"); p.src=URL.createObjectURL(blob); p.style.display="block";
+});
+async function saveCheckin(){
+  const kg=parseFloat(document.getElementById("ciW").value)||null, waist=parseFloat(document.getElementById("ciWa").value)||null, date=document.getElementById("ciD").value||nowParts().day;
+  if(!pendingPhoto && !kg){ toast("Photo or a weight. Give me something to judge.","fire"); return }
+  const id="p"+Date.now(); if(pendingPhoto) await putPhoto(id,pendingPhoto);
+  S.checkins.push({id, date, kg, waist, photo:!!pendingPhoto}); S.checkins.sort((a,b)=>a.date.localeCompare(b.date)); save();
+  closeM("mCheck"); cmpPick=[]; await renderProgress();
+  const v=analyse(); toast(v.line, v.kind==="win"?"good":"fire"); buzz();
+}
+function consistency(days){
+  const {day}=nowParts(); let tot=0,got=0,caves=0;
+  for(let i=1;i<=days;i++){ const d=addDays(day,-i), r=S.days[d]; if(d<S.since) break; tot+=S.settings.tasks.length; if(r){ got+=S.settings.tasks.filter(t=>r.done[t.id]).length; caves+=r.caves||0 } }
+  return {pct: tot?Math.round(got/tot*100):100, caves};
+}
+function analyse(){
+  const c=S.checkins, withKg=c.filter(x=>x.kg), withW=c.filter(x=>x.waist), con=consistency(14);
+  if(c.length<2 && withKg.length<2) return {kind:"first", line:fresh(ROASTS.progress.first), con};
+  const first=withKg[0], last=withKg.at(-1);
+  const dKg = withKg.length>=2 ? +(last.kg-first.kg).toFixed(1) : 0;
+  const weeks = withKg.length>=2 ? Math.max(1,Math.round((new Date(last.date)-new Date(first.date))/6048e5)) : 1;
+  const prev = withKg.length>=2 ? withKg.at(-2) : null, dRecent = prev ? +(last.kg-prev.kg).toFixed(1) : 0;
+  const dW = withW.length>=2 ? +(withW.at(-1).waist-withW[0].waist).toFixed(1) : 0;
+  let kind;
+  if(dRecent<=-0.3 || (dKg<=-0.5 && dRecent<=0) || dW<=-1) kind="win";
+  else if(dRecent>=0.4 || dKg>=0.5 || dW>=1) kind="back";
+  else kind="stall";
+  const pool=ROASTS.progress[kind];
+  let line = fill(fresh(kind==="back" && S.settings.maxHeat<5 ? pool.filter(x=>!/fuck|fat /i.test(x)) : pool), {kg:Math.abs(kind==="win"?dKg||dRecent:dKg||dRecent), weeks});
+  if(kind!=="win" && con.pct<70) line += ` You ticked ${con.pct}% of your jobs in the last fortnight. There's your answer.`;
+  if(kind!=="win" && con.caves>3) line += ` ${con.caves} caves in 14 days. The pantry's winning.`;
+  return {kind, line, dKg, dRecent, dW, weeks, con, last, first};
+}
+let cmpPick=[];
+async function renderProgress(){
+  const c=S.checkins, v=analyse();
+  const titles={first:"The before",win:"Progress",stall:"Stalled",back:"Going backwards"};
+  const sign=n=>n>0?`+${n}`:`${n}`;
+  document.getElementById("verdict").innerHTML = c.length ? `<div class="verdict ${v.kind==="first"?"stall":v.kind}"><div class="xs mu">Analysis</div><div class="h2 disp" style="margin:4px 0 6px">${titles[v.kind]}</div><div style="font-weight:700;font-size:16px">${esc(v.line)}</div>${v.kind!=="first"?`<div class="metrics"><div><span class="xs mu">Total</span><b class="${v.dKg>0?"up":v.dKg<0?"dn":""}">${sign(v.dKg)}kg</b></div><div><span class="xs mu">Last check</span><b class="${v.dRecent>0?"up":v.dRecent<0?"dn":""}">${sign(v.dRecent)}kg</b></div><div><span class="xs mu">Waist</span><b class="${v.dW>0?"up":v.dW<0?"dn":""}">${v.dW?sign(v.dW)+"cm":"n/a"}</b></div></div><div class="sm mu" style="margin-top:10px">Last 14 days: ${v.con.pct}% of jobs done, ${v.con.caves} snack caves.</div>`:""}</div>` : "";
+  const ph=c.filter(x=>x.photo);
+  document.getElementById("galEmpty").style.display = c.length?"none":"block";
+  const urls = await Promise.all([...c].reverse().map(x=>x.photo?photoURL(x.id):""));
+  document.getElementById("gal").innerHTML = [...c].reverse().map((x,i)=>`<button class="${cmpPick.includes(x.id)?"pick":""}" onclick="galTap('${x.id}')" ondblclick="viewPhoto('${x.id}')">${urls[i]?`<img src="${urls[i]}" alt="">`:`<div style="display:grid;place-items:center;height:100%;font-family:Anton;font-size:22px">${x.kg??"-"}kg</div>`}<span>${new Date(x.date+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short"})}${x.kg?" · "+x.kg:""}</span></button>`).join("");
+  if(ph.length>=2){
+    const ids = cmpPick.length===2 ? cmpPick : [ph[0].id, ph.at(-1).id];
+    const [a,b]=ids.map(id=>c.find(x=>x.id===id)).sort((x,y)=>x.date.localeCompare(y.date));
+    document.getElementById("cmpCard").style.display="block";
+    document.getElementById("cmpA").src = await photoURL(b.id);
+    document.getElementById("cmpB").src = await photoURL(a.id);
+    document.getElementById("cmpLA").textContent = "Then · "+new Date(a.date+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short"});
+    document.getElementById("cmpLB").textContent = "Now · "+new Date(b.date+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short"});
+  } else document.getElementById("cmpCard").style.display="none";
+  const kgs=c.filter(x=>x.kg);
+  document.getElementById("wCard").style.display = kgs.length>=2?"block":"none";
+  if(kgs.length>=2){ document.getElementById("wNow").textContent=`Now ${kgs.at(-1).kg}kg`; document.getElementById("wChart").innerHTML=lineChart(kgs.map(x=>x.kg),kgs.map(x=>x.date.slice(5)),true) }
+}
+let lastTap={id:null,t:0};
+function galTap(id){
+  const now=Date.now();
+  if(lastTap.id===id && now-lastTap.t<350){ viewPhoto(id); lastTap={}; return }
+  lastTap={id,t:now};
+  setTimeout(()=>{ if(lastTap.id!==id) return;
+    const x=S.checkins.find(c=>c.id===id); if(!x.photo){ viewPhoto(id); return }
+    cmpPick = cmpPick.includes(id) ? cmpPick.filter(i=>i!==id) : [...cmpPick, id].slice(-2);
+    renderProgress(); if(cmpPick.length===2) toast("Comparing those two. Double-tap a photo to view or delete it.");
+  },360);
+}
+async function viewPhoto(id){
+  const x=S.checkins.find(c=>c.id===id); document.getElementById("pvImg").src = x.photo ? await photoURL(id) : "";
+  document.getElementById("pvImg").style.display = x.photo?"block":"none";
+  document.getElementById("pvMeta").textContent = `${new Date(x.date+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"long",year:"numeric"})}${x.kg?" · "+x.kg+"kg":""}${x.waist?" · "+x.waist+"cm":""}`;
+  document.getElementById("pvDel").onclick=()=>{ if(!confirm("Delete this check-in?")) return; S.checkins=S.checkins.filter(c=>c.id!==id); delPhoto(id); cmpPick=cmpPick.filter(i=>i!==id); save(); closeM("mPhoto"); renderProgress() };
+  openM("mPhoto");
+}
+(function cmpDrag(){
+  const el=document.getElementById("cmp"); let on=false;
+  const mv=e=>{ if(!on) return; const r=el.getBoundingClientRect(), x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100, p=Math.max(0,Math.min(100,x)); document.getElementById("cmpB").style.clipPath=`inset(0 ${100-p}% 0 0)`; document.getElementById("cmpBar").style.left=p+"%" };
+  el.addEventListener("pointerdown",e=>{on=true;mv(e)}); window.addEventListener("pointermove",mv); window.addEventListener("pointerup",()=>on=false);
+})();
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  const s=S.settings;
+  const mh=document.getElementById("maxHeat"); mh.value=s.maxHeat; document.getElementById("maxHeatLbl").textContent=`${s.maxHeat}. ${ROASTS.tiers[s.maxHeat-1]}`;
+  mh.oninput=()=>{ s.maxHeat=+mh.value; document.getElementById("maxHeatLbl").textContent=`${s.maxHeat}. ${ROASTS.tiers[s.maxHeat-1]}`; save() };
+  document.getElementById("timeList").innerHTML = s.tasks.map((t,i)=>`<div class="tline"><span style="font-size:20px">${t.icon}</span><span class="grow"><b>${esc(t.label)}</b></span><input type="time" value="${t.due}" onchange="S.settings.tasks[${i}].due=this.value;save()"></div>`).join("");
+  const bind=(id,get,set)=>{ const el=document.getElementById(id); el.value=get(); el.onchange=()=>{ set(el.value); save() } };
+  bind("tMorning",()=>s.morning,v=>s.morning=v);
+  bind("tP1",()=>s.patrolTimes[0],v=>s.patrolTimes[0]=v);
+  bind("tP2",()=>s.patrolTimes[1],v=>s.patrolTimes[1]=v);
+  bind("tQ1",()=>s.quietStart,v=>s.quietStart=v);
+  bind("tQ2",()=>s.quietEnd,v=>s.quietEnd=v);
+  const sw=document.getElementById("swPatrol"); sw.classList.toggle("on",s.patrol); sw.onclick=()=>{ s.patrol=!s.patrol; sw.classList.toggle("on",s.patrol); save() };
+  pushStatus();
+}
+function exportData(){ const b=new Blob([JSON.stringify({...S,token:undefined},null,1)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="roasted-backup.json"; a.click() }
+function resetToday(){ if(!confirm("Wipe today's ticks?")) return; const {day}=nowParts(); delete S.days[day]; delete S.workouts[day]; save(); toast("Today wiped. Clean slate. Don't waste it."); render() }
+
+/* ---------- push ---------- */
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const pushSupported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+let swReg=null;
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r=>{ swReg=r; pushStatus(); renderArm() }).catch(()=>{});
+function b64u(s){ const p="=".repeat((4-s.length%4)%4), b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")); return Uint8Array.from(b,c=>c.charCodeAt(0)) }
+async function getSub(){ try{ return swReg ? await swReg.pushManager.getSubscription() : null }catch(e){ return null } }
+async function armPush(){
+  if(!standalone && /iPhone|iPad/.test(navigator.userAgent)){ toast("Add me to your Home Screen first. Share, then Add to Home Screen. Then open me from the icon.","fire"); go("settings"); return }
+  if(!pushSupported){ toast("This browser can't do push. Use Safari on iPhone, from the Home Screen icon.","fire"); return }
+  const perm = await Notification.requestPermission();
+  if(perm!=="granted"){ toast("You blocked me. Coward. Turn notifications on in iPhone Settings, ROASTED.","fire"); return }
+  swReg = swReg || await navigator.serviceWorker.ready;
+  let sub = await swReg.pushManager.getSubscription();
+  if(!sub) sub = await swReg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(VAPID)});
+  S.pushArmed=true; save(); await syncNow(sub.toJSON());
+  toast("Armed. You can't hide now.","good"); pushStatus(); renderArm();
+}
+async function testPush(){
+  const sub=await getSub(); if(!sub){ toast("Arm the roasts first.","fire"); return }
+  await syncNow(sub.toJSON());
+  const r = await api({action:"test", level:S.settings.maxHeat}).catch(()=>null);
+  toast(r?.ok ? "Sent. Check your lock screen." : "Push failed. Tap Arm roasts again.", r?.ok?"good":"fire");
+}
+async function pushStatus(){
+  const el=document.getElementById("pushState"); if(!el) return;
+  const sub=await getSub();
+  el.textContent = sub ? "✅ Armed. Pushes every 15 minutes while you're slacking." : !standalone && /iPhone|iPad/.test(navigator.userAgent) ? "Not armed. Install to Home Screen first (see below)." : "Not armed yet.";
+}
+async function renderArm(){
+  const el=document.getElementById("armCard"), sub=await getSub();
+  if(sub){ el.style.display="none"; return }
+  el.style.display="block";
+  el.innerHTML = !standalone && /iPhone|iPad/.test(navigator.userAgent)
+    ? `<b>Install me so I can hunt you down</b><div class="sm mu" style="margin:4px 0 12px">Tap Share, then Add to Home Screen, then open ROASTED from the icon. iPhone only allows push from installed apps.</div>`
+    : `<b>The roasts aren't armed</b><div class="sm mu" style="margin:4px 0 12px">Right now I can only yell at you when you open me. Arm me and I'll follow you around all day.</div><button class="btn fire" onclick="armPush()">🔔 Arm the roasts</button>`;
+}
+
+/* ---------- sync ---------- */
+async function api(body){ const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:S.id,token:S.token,...body})}); return r.json() }
+let syncT;
+function queueSync(){ clearTimeout(syncT); syncT=setTimeout(()=>syncNow(),1200) }
+async function syncNow(subscription){
+  const {day,dow}=nowParts(), r=dayRec(day);
+  const body={action:"sync", tz:TZ, settings:S.settings, state:{day, done:r.done, caves:r.caves||0, streak:streak(), plan:PLAN[dow].name, yesterdayComplete:yesterdayComplete()}};
+  if(subscription) body.subscription=subscription;
+  else { const s=await getSub(); if(s) body.subscription=s.toJSON() }
+  try{ await api(body) }catch(e){}
+}
+
+/* ---------- ui ---------- */
+let curView="today";
+function go(v){
+  curView=v; document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="train"){ selDow=nowParts().dow; renderTrain() } if(v==="eat") renderEat(); if(v==="progress") renderProgress(); if(v==="settings") renderSettings(); if(v==="today") renderToday();
+  scrollTo(0,0);
+}
+function render(){ go(curView) }
+function openM(id){ document.getElementById(id).classList.add("on") }
+function closeM(id){ document.getElementById(id).classList.remove("on"); if(id==="mCrave") clearInterval(craveT) }
+let toastT;
+function toast(msg,kind=""){ const el=document.getElementById("toast"); clearInterval(restT); el.className="toast "+kind; el.textContent=msg; requestAnimationFrame(()=>el.classList.add("on")); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("on"),4200) }
+function buzz(){ try{ navigator.vibrate && navigator.vibrate(30) }catch(e){} }
+
+const q=new URLSearchParams(location.search).get("tab");
+go(["today","train","eat","progress","settings"].includes(q)?q:"today");
+syncNow();
+setInterval(()=>{ if(curView==="today") renderToday() },60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ render(); syncNow() } });
+</script>
+</body>
+</html>
