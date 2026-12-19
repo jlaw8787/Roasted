@@ -100,6 +100,11 @@ section.view.on{display:block}
 .alist{display:flex;flex-direction:column;gap:6px;margin:8px 0 2px}
 .arow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:14px}
 .arow .x{margin-left:auto;background:none;border:0;color:var(--mu);font-size:18px;padding:0 4px}
+.rq{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rq .btn{margin:0;font-size:13.5px;padding-left:4px;padding-right:4px}
+.rtxt{width:100%;min-height:84px;border-radius:14px;background:var(--s2);border:1px solid var(--line);color:inherit;padding:12px;font:inherit;font-size:15px;resize:vertical}
+.rsay{font-weight:800;font-size:16px;line-height:1.35;margin:4px 0 10px}
+.rchg{margin:0 0 12px;padding-left:18px;font-size:14px;line-height:1.5}
 .also{font-size:12.5px;color:var(--mu);margin:6px 2px 0}
 .swapcard select{width:100%}
 .tmeta{font-size:12px;color:var(--mu)}
@@ -443,6 +448,9 @@ select{appearance:none;-webkit-appearance:none}
 </div>
 
 <!-- CHECK-IN MODAL -->
+<div class="modal" id="mReply" onclick="if(event.target===this)closeM('mReply')">
+  <div class="sheet"><div class="grab"></div><div id="replyBody"></div></div>
+</div>
 <div class="modal" id="mFood" onclick="if(event.target===this)closeM('mFood')">
   <div class="sheet"><div class="grab"></div><div id="foodBody"></div></div>
 </div>
@@ -984,6 +992,122 @@ const XPLAN = {
     {n:"Short easy walk, only if you're up to it", s:1, r:"10 minutes", rest:0, how:["Slow pace, fresh air, back home."], cue:"Feeling rough? Skip it and rest. That's the right call today."}
   ]}
 };
+/* ---------- replies to notifications: tap a push, answer it, the day reshuffles ---------- */
+let rp=null;
+function openReply(id){
+  const {day}=nowParts(), t=id&&id!=="day" ? effTasks(day).find(x=>x.id===id) : null;
+  rp={id:t?t.id:"day", busy:false, res:null}; renderReply(); openM("mReply");
+}
+function leftToday(){ const {day}=nowParts(), r=dayRec(day); return reqTasks(day).filter(t=>!r.done[t.id] && !t.skip) }
+function renderReply(){
+  const {day}=nowParts(), r=dayRec(day), t=rp.id!=="day" ? effTasks(day).find(x=>x.id===rp.id) : null, el=document.getElementById("replyBody");
+  if(rp.res){
+    el.innerHTML=`<div class="h2 disp" style="margin-bottom:6px">Day sorted</div><div class="rsay">${esc(rp.res.say)}</div>
+    ${rp.res.lines.length?`<ul class="rchg">${rp.res.lines.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="sm mu">Nothing needed changing.</p>`}
+    ${rp.res.note?`<p class="xs mu" style="margin:0 0 12px">${esc(rp.res.note)}</p>`:""}
+    <div class="jgrid two"><button class="btn" onclick="undoReply()">↩️ Undo</button><button class="btn fire" onclick="closeM('mReply')">Sweet</button></div>`;
+    return;
+  }
+  const left=leftToday();
+  const head = t ? `<div class="h2 disp" style="margin-bottom:2px">${t.icon||""} ${esc(t.label)}</div><p class="sm mu" style="margin:0 0 12px">${r.done[t.id]?"Already done. Want to change something else?":`Due ${fmtTime(t.due)}${t.moved?" (you moved it)":""}. What's the go?`}</p>`
+    : `<div class="h2 disp" style="margin-bottom:2px">What's happening today?</div><p class="sm mu" style="margin:0 0 12px">${left.length?`Still to do: ${left.map(x=>`${x.label} ${fmtTime(x.due)}`).join(", ")}.`:"Everything's done. Look at you."}</p>`;
+  const quick = t && !r.done[t.id] && !t.skip ? `<div class="rq">
+    <button class="btn green" onclick="replyQuick('done')">✅ Done</button>
+    <button class="btn" onclick="replyQuick(30)">⏰ 30 min</button>
+    <button class="btn" onclick="replyQuick(60)">⏰ 1 hour</button>
+    <button class="btn" onclick="replyQuick('14:00')">☀️ This arvo</button>
+    <button class="btn" onclick="replyQuick('18:30')">🌙 Tonight</button>
+    <button class="btn" onclick="replyQuick('skip')">🚫 Skip</button></div>` : "";
+  el.innerHTML = head + quick + `
+    <div class="xs mu rh" style="margin:${quick?"16px":"4px"} 0 6px">Or tell me what's going on</div>
+    <textarea class="rtxt" id="replyIn" placeholder="${t?"e.g. golf ran long, home by 2, I'll do it after":"e.g. golf till 11, then Christmas shopping, had a pie at the club"}"></textarea>
+    <button class="btn fire" style="margin-top:10px" onclick="replySend()" ${rp.busy?"disabled":""}>${rp.busy?"Sorting your day...":"Sort my day out"}</button>`;
+}
+function replyQuick(v){
+  const id=rp.id;
+  if(v==="done"){ closeM("mReply"); toggleTask(id); return }
+  if(v==="skip"){ closeM("mReply"); openJob(id); return }
+  jobId=id; closeM("mReply");
+  if(typeof v==="number") snoozeJob(v);
+  else { const now=nowHM(); moveJob(toMin(v)>toMin(now)?v:addMin(now,30)) }
+}
+function dayCtx(){
+  const {day}=nowParts(), r=dayRec(day), s=S.settings;
+  return { now:nowHM(), latest:addMin(s.quietStart||"21:45",-30), type:dayType(day), session:planLabel(day),
+    jobs:effTasks(day).map(t=>({id:t.id, label:t.label, kind:t.kind, due:t.due, done:!!r.done[t.id], skipped:t.skip||null, moved:!!t.moved})),
+    food:(r.food||[]).map(f=>f.n), activities:(r.acts||[]).map(a=>a.label) };
+}
+async function replySend(){
+  const txt=(document.getElementById("replyIn").value||"").trim();
+  if(!txt){ toast("Type something first. Words. You know them.","fire"); return }
+  rp.busy=true; renderReply();
+  const {day}=nowParts(), about = rp.id==="day" ? "the day in general" : (effTasks(day).find(x=>x.id===rp.id)||{}).label;
+  let plan=null, note="";
+  try{
+    let jwt=null; try{ const {data}=await sb.auth.getSession(); jwt=data.session?.access_token||null }catch(e){}
+    const res=await api({action:"replan", jwt, text:txt, about, ctx:dayCtx()});
+    if(res.ok) plan=res.plan;
+    else note = res.error==="nokey" ? "Smart replies switch on once the API key's in. This is what I could pick up on my own." : "Couldn't reach the planner, so this is what I could pick up on my own.";
+  }catch(e){ note="No signal to the planner, so this is what I could pick up on my own." }
+  if(!plan) plan=localReplan(txt, rp.id);
+  rp.busy=false;
+  const lines=applyPlan(plan);
+  rp.res={say:plan.say || (lines.length?"Done. Day's been moved around. Now stick to it.":"Didn't catch anything to change. Try the buttons, or say it plainer."), lines, note};
+  renderReply(); buzz();
+}
+function applyPlan(p){
+  const {day}=nowParts(), r=dayRec(day), now=nowHM(), lines=[], tl=id=>(effTasks(day).find(x=>x.id===id)||{}).label;
+  rp.undo=JSON.stringify(r); rp.undoDay=day; rp.undoW=JSON.stringify(S.workouts[day]||{});
+  const okT=v=>/^\d\d:\d\d$/.test(v||"");
+  if(p.type && DAYTYPES[p.type] && p.type!==r.type){ r.type=p.type; lines.push(`Today's now: ${DAYTYPES[p.type].label.toLowerCase()}`) }
+  if(p.swap && XPLAN[p.swap]){ r.plan=p.swap; S.workouts[day]={}; lines.push(`Session swapped to ${XPLAN[p.swap].name}`) }
+  (p.acts||[]).forEach((a,i)=>{ const A=ACTS[a.k]||ACTS.other, id="a"+Date.now().toString(36)+"r"+i, start=okT(a.start)?a.start:now, covers=Array.isArray(a.covers)?a.covers.filter(c=>c==="walk"||c==="workout"):[...A.covers];
+    (r.acts ||= []).push({id, k:ACTS[a.k]?a.k:"other", label:String(a.label||A.label).slice(0,60), icon:A.icon, covers, start, due:a.done?start:(okT(a.due)&&toMin(a.due)>toMin(start)?a.due:addMin(start,A.mins))});
+    if(a.done) r.done[id]=Date.now();
+    lines.push(`${A.icon} ${a.label||A.label} ${a.done?"logged":"added at "+fmtTime(start)}${covers.length?`, counts as ${coverTxt(covers)}`:""}`) });
+  (p.food||[]).forEach((f,i)=>{ const slot=["breakfast","lunch","dinner","snack"].includes(f.slot)?f.slot:"snack", g=[1,2,3,4].includes(+f.g)?+f.g:guessGrade(f.n), n=String(f.n||"Something").slice(0,80);
+    (r.food ||= []).push({id:"f"+Date.now().toString(36)+i, slot, n, g, at:Date.now()}); if(slot!=="snack") r.done[slot] ||= Date.now(); if(g>=3) r.off=(r.off||0)+1;
+    lines.push(`🍽️ ${n} logged as ${GRADES[g].l.toLowerCase()}`) });
+  const ids=new Set(effTasks(day).map(t=>t.id));
+  (p.done||[]).forEach(id=>{ if(ids.has(id) && !r.done[id]){ r.done[id]=Date.now(); lines.push(`✅ ${tl(id)} done`) } });
+  (p.skip||[]).forEach(x=>{ if(x && ids.has(x.id) && !r.done[x.id]){ (r.skip ||= {})[x.id]=String(x.why||"Plans changed").slice(0,40); lines.push(`🚫 ${tl(x.id)} skipped: ${r.skip[x.id].toLowerCase()}`) } });
+  (p.moves||[]).forEach(m=>{ if(m && ids.has(m.id) && okT(m.to) && !r.done[m.id]){ const to=toMin(m.to)<toMin(now)?addMin(now,15):m.to; (r.over ||= {})[m.id]=to; lines.push(`⏰ ${tl(m.id)} moved to ${fmtTime(to)}`) } });
+  save(); renderToday(); if(curView==="train") renderTrain(); if(curView==="eat") renderEat();
+  return lines;
+}
+function undoReply(){ if(!rp||!rp.undo) return; S.days[rp.undoDay]=JSON.parse(rp.undo); S.workouts[rp.undoDay]=JSON.parse(rp.undoW||"{}"); save(); renderToday(); closeM("mReply"); toast("Undone. Back how it was.","good") }
+function parseTimes(t){
+  const now=toMin(nowHM()), out=[], re=/\b(?:at|after|by|till|til|until|around|from|about|back|home)\s*(?:by\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b|\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/g;
+  let m; while((m=re.exec(t))){ let h=+(m[1]||m[4]); const mi=+(m[2]||m[5]||0), ap=m[3]||m[6]; if(ap==="pm"&&h<12) h+=12; else if(ap==="am"&&h===12) h=0; else if(!ap && h<12 && h*60+mi<now-60) h+=12; if(h<24) out.push(String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")) }
+  return out;
+}
+function parseTime(t){
+  const now=toMin(nowHM());
+  let m=t.match(/in (\d+)\s*(m|min|mins|minutes|h|hr|hrs|hour|hours)\b/); if(m) return addMin(nowHM(), +m[1]*(m[2].startsWith("h")?60:1));
+  if(/half an hour/.test(t)) return addMin(nowHM(),30);
+  if(/an hour/.test(t)) return addMin(nowHM(),60);
+  const all=parseTimes(t); if(all.length) return all[0];
+  if(/tonight|after dinner|this evening/.test(t)) return "18:30";
+  if(/after lunch|this arvo|afternoon/.test(t)) return "14:00";
+  return null;
+}
+function localReplan(txt,id){
+  const t=" "+txt.toLowerCase()+" ", {day}=nowParts(), r=dayRec(day), p={moves:[],done:[],skip:[],food:[],acts:[]};
+  if(/\b(crook|sick|ill|flu|covid|vomit|hurt|injur)/.test(t)){ p.type="crook"; if(effTasks(day).some(x=>x.id==="workout")) p.skip.push({id:"workout",why:"Crook"}); p.say="Crook day. Rest up, drink water, eat real food. Back at it when you're right."; return p }
+  const TT=parseTimes(t), last=TT.length?TT.reduce((a,b)=>toMin(b)>toMin(a)?b:a):null, isDay=!id||id==="day";
+  if(isDay && /golf/.test(t)){ const k=/cart|buggy/.test(t)?"golfcart":/\b9\b|nine/.test(t)?"golf9":"golf18"; if(!dayActs(day).some(a=>a.k===k)) p.acts.push({k, label:ACTS[k].label, covers:ACTS[k].covers, start:nowHM(), due:TT[0]||null, done:/\b(did|played|finished|just|done)\b/.test(t)}) }
+  if(isDay && /shop/.test(t) && !dayActs(day).some(a=>a.k==="shop")) p.acts.push({k:"shop", label:ACTS.shop.label, covers:ACTS.shop.covers, start:TT.length>1?TT[0]:nowHM(), due:last, done:/\b(did|went|been|done)\b/.test(t)});
+  const T=parseTime(t);
+  if(id && id!=="day"){
+    if(/\b(done|did it|finished|smashed|sorted|ticked)\b/.test(t)) p.done.push(id);
+    else if(/\b(skip|can't|cant|cannot|not today|no chance|won't|wont)\b/.test(t)) p.skip.push({id, why:"Plans changed"});
+    else if(T) p.moves.push({id, to:T});
+  } else if(last && /\b(till|til|until|back|home|busy|out|tied up|stuck|after)\b/.test(t)){
+    let at=toMin(last);
+    leftToday().filter(x=>toMin(x.due)<toMin(last) && x.kind!=="meal" && x.kind!=="water").sort((a,b)=>toMin(a.due)-toMin(b.due)).forEach(x=>{ p.moves.push({id:x.id, to:addMin("00:00",at)}); at+=30 });
+  }
+  return p;
+}
 /* ---------- food log: what you actually ate ---------- */
 const GRADES=[null,{k:"clean",l:"Clean",d:"Real food, fits the plan"},{k:"decent",l:"Decent",d:"Not perfect, not a crime"},{k:"off",l:"Off track",d:"Not the plan and you know it"},{k:"feral",l:"Feral",d:"Takeaway, pies, beers, the lot"}];
 const FOODWORDS={
@@ -1196,7 +1320,7 @@ function renderDayCard(){
     el.innerHTML=`<button class="daychip" onclick="pickDayOpen=true;renderToday()"><span style="font-size:20px">${dt.icon}</span><span class="grow"><b>${dt.label}</b><span class="dsub" style="display:block">${dt.sub}</span></span><span class="xs" style="color:var(--amber);font-weight:800">Change</span></button>`;
   }
   const extra=dayActs(day).filter(a=>!(a.covers||[]).length);
-  el.innerHTML += `<div class="daybtns"><button class="btn" onclick="openFood()">🍽️ Log food</button><button class="btn" onclick="openLog()">➕ Activity</button><button class="btn" onclick="openPlan()">📅 Plan ahead</button></div>${(dayRec(day).food||[]).length?`<div class="flist">${dayRec(day).food.map(f=>`<span class="fitem g${f.g}">${esc(f.n)} · ${GRADES[f.g].l} <button class="xs mu" style="background:none;border:0;padding:0 2px" onclick="removeFood('${f.id}')" aria-label="Remove">✕</button></span>`).join("")}</div>`:""}${extra.length?`<div class="also">Also today: ${extra.map(a=>`${a.icon} ${esc(a.label)} <button class="xs mu" style="background:none;border:0;padding:0 4px" onclick="removeAct('${day}','${a.id}')">✕</button>`).join(", ")}</div>`:""}`;
+  el.innerHTML += `<div class="daybtns"><button class="btn" onclick="openFood()">🍽️ Log food</button><button class="btn" onclick="openLog()">➕ Activity</button><button class="btn" onclick="openPlan()">📅 Plan ahead</button></div><button class="linkbtn" style="display:block;margin:6px auto 0;font-size:13px;color:var(--amber);font-weight:800;background:none;border:0" onclick="openReply('day')">💬 Plans changed? Tell me and I'll sort the day</button>${(dayRec(day).food||[]).length?`<div class="flist">${dayRec(day).food.map(f=>`<span class="fitem g${f.g}">${esc(f.n)} · ${GRADES[f.g].l} <button class="xs mu" style="background:none;border:0;padding:0 2px" onclick="removeFood('${f.id}')" aria-label="Remove">✕</button></span>`).join("")}</div>`:""}${extra.length?`<div class="also">Also today: ${extra.map(a=>`${a.icon} ${esc(a.label)} <button class="xs mu" style="background:none;border:0;padding:0 4px" onclick="removeAct('${day}','${a.id}')">✕</button>`).join(", ")}</div>`:""}`;
 }
 let jobId=null, pickDayOpen=false;
 const SKIP_WHY=["Crook or sore","Flat out busy","Life got in the way","Did it another way"];
@@ -2036,8 +2160,10 @@ let toastT;
 function toast(msg,kind=""){ const el=document.getElementById("toast"); clearInterval(restT); el.className="toast "+kind; el.textContent=msg; requestAnimationFrame(()=>el.classList.add("on")); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("on"),4200) }
 function buzz(){ try{ navigator.vibrate && navigator.vibrate(30) }catch(e){} }
 
-const q=new URLSearchParams(location.search).get("tab");
+const q=new URLSearchParams(location.search).get("tab"), qr=new URLSearchParams(location.search).get("reply");
 go(["today","train","eat","progress","settings"].includes(q)?q:"today");
+if(qr){ history.replaceState(null,"",location.pathname); setTimeout(()=>openReply(qr),1000) }
+try{ navigator.serviceWorker && navigator.serviceWorker.addEventListener("message", e=>{ if(!e.data || e.data.type!=="open") return; const u=new URL(e.data.url, location.href), rr=u.searchParams.get("reply"), tb=u.searchParams.get("tab"); document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on")); go(["today","train","eat","progress","settings"].includes(tb)?tb:"today"); if(rr) setTimeout(()=>openReply(rr),250) }) }catch(e){}
 setTimeout(()=>document.getElementById("splash").classList.add("off"),850); setTimeout(()=>document.getElementById("splash").remove(),1400);
 setTimeout(checkBadges,1600);
 syncNow();
