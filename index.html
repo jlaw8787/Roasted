@@ -196,6 +196,11 @@ select{appearance:none;-webkit-appearance:none}
 .steps{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55}
 .steps li{margin-bottom:6px}
 .steps code{background:var(--s2);padding:1px 5px;border-radius:5px;font-size:12px}
+.coach{background:radial-gradient(120% 100% at 100% 0%,rgba(255,159,26,.2),transparent 60%),var(--s1);border-color:rgba(255,159,26,.35)}
+.coach .vd{font-family:Anton;font-size:30px;line-height:1;margin:6px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.coach .rq{font-size:16px;font-weight:700;line-height:1.35;margin:0 0 12px}
+.coach ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.5}
+.coach .win{font-size:13px;color:var(--green);margin:0 0 4px}
 .shake{animation:shake .5s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 </style>
@@ -261,7 +266,8 @@ select{appearance:none;-webkit-appearance:none}
 <!-- PROGRESS -->
 <section class="view" id="v-progress">
   <div class="h1 disp">Progress</div>
-  <p class="mu sm" style="margin:0 0 14px">Photos stay on this phone. Same spot, same light, same time of day. The numbers decide how hard you get hit.</p>
+  <p class="mu sm" style="margin:0 0 14px">Photos stay private to you. Same spot, same light, same time of day. The numbers decide how hard you get hit.</p>
+  <div class="card coach" id="coachCard"></div>
   <button class="btn fire" onclick="openCheckin()" style="margin-bottom:12px">📸 New check-in</button>
   <div id="verdict"></div>
   <div class="card" id="cmpCard" style="display:none">
@@ -442,7 +448,7 @@ select{appearance:none;-webkit-appearance:none}
     <div class="sec">Before photo</div>
     <label class="btn" style="margin-bottom:12px;position:relative;overflow:hidden">📷 Take your before photo<input type="file" accept="image/*" id="suPhoto" style="position:absolute;inset:0;opacity:0"></label>
     <img id="suPrev" style="display:none;width:100%;border-radius:16px;margin-bottom:12px;max-height:300px;object-fit:cover" alt="">
-    <p class="xs mu" style="margin:0 0 12px">Photos stay on this phone. Your times set the reminders, quiet hours and snack patrol.</p>
+    <p class="xs mu" style="margin:0 0 12px">Photos stay private to you. Your times set the reminders, quiet hours and snack patrol.</p>
     <button class="btn fire" onclick="saveSetup()">Lock it in</button>
   </div>
 </div>
@@ -827,6 +833,7 @@ function analyse(){
 }
 let cmpPick=[];
 async function renderProgress(){
+  renderCoach();
   const c=S.checkins, v=analyse();
   const titles={first:"The before",win:"Progress",stall:"Stalled",back:"Going backwards"};
   const sign=n=>n>0?`+${n}`:`${n}`;
@@ -1096,6 +1103,31 @@ function renderHealth(){
   const sg=document.getElementById("sStepGoal"); sg.onchange=()=>{ s.stepGoal=+sg.value; save() };
 }
 function copyTxt(t,msg){ if(!t){ toast("Not ready yet. Try again in a sec.","fire"); return } (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg,"good")).catch(()=>{ prompt("Copy this:",t) }) }
+let coachBusy=false;
+function renderCoach(){
+  const el=document.getElementById("coachCard"); if(!el) return;
+  if(!user){ el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">AI coach</div><span class="sync">Locked</span></div><p class="sm mu" style="margin:10px 0 12px">Sign in and the coach reads your weigh-ins, check-ins, steps and skipped jobs, then roasts you with the real numbers and writes your plan for the week.</p><button class="btn" onclick="document.getElementById('welcome').classList.add('on')">Sign in</button>`; return }
+  const c=S.coach;
+  const ago=c?.at?Math.round((Date.now()-c.at)/36e5):null;
+  el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">AI coach</div><span class="xs mu">${c?.at?(ago<1?"Just now":ago+"h ago"):"Not run yet"}</span></div>
+  ${c?`<div class="vd">${esc(c.verdict||"")}</div><p class="rq">${esc(c.roast||"")}</p>
+  ${(c.wins||[]).map(w=>`<p class="win">✓ ${esc(w)}</p>`).join("")}
+  ${(c.plan||[]).length?`<div class="xs mu" style="margin:10px 0 6px">This week's orders</div><ol>${c.plan.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+  ${c.focus?`<div class="sm" style="margin-bottom:12px"><b>Tomorrow:</b> ${esc(c.focus)}</div>`:""}`
+  :`<p class="sm mu" style="margin:10px 0 12px">The coach reads everything you've logged and tells you exactly how you're going. It won't be nice about it.</p>`}
+  <button class="btn fire" id="coachBtn" onclick="runCoach(${c?"true":"false"})">${coachBusy?"Reading your data...":c?"🔥 Roast me again":"🔥 Coach me"}</button>`;
+}
+async function runCoach(force){
+  if(coachBusy) return; coachBusy=true; renderCoach();
+  try{
+    await pushCloud();
+    const {data}=await sb.auth.getSession();
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"coach",jwt:data.session?.access_token,force})}).then(x=>x.json());
+    if(r.ok){ S.coach=r.coach; save(); if(r.cached) toast("Same verdict as earlier. Go earn a new one.","fire") }
+    else toast(r.error==="nokey"?"The coach isn't switched on yet. The Claude API key needs adding in Supabase.":r.error||"Coach failed. Try again.","fire");
+  }catch(e){ toast("Couldn't reach the coach. Check your signal.","fire") }
+  coachBusy=false; renderCoach();
+}
 function renderAcct(){
   const el=document.getElementById("acctBox"); if(!el) return;
   setSync(user?(cloudState==="off"?"ok":cloudState):"off");
