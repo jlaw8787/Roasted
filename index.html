@@ -201,11 +201,31 @@ select{appearance:none;-webkit-appearance:none}
 .coach .rq{font-size:16px;font-weight:700;line-height:1.35;margin:0 0 12px}
 .coach ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.5}
 .coach .win{font-size:13px;color:var(--green);margin:0 0 4px}
+#splash{position:fixed;inset:0;z-index:999;background:#09090b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s}
+#splash.off{opacity:0;pointer-events:none}
+#splash .fl{width:86px;height:86px;border-radius:26px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(255,90,30,.55);animation:pulse 1s ease-in-out infinite alternate}
+#splash .wm{font-family:Anton;font-size:40px;letter-spacing:1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes pulse{from{transform:scale(.94)}to{transform:scale(1.04)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal i{aspect-ratio:1;border-radius:7px;background:#17171b;display:block;position:relative}
+.cal i.full{background:var(--green)}.cal i.part{background:#ff9f1a}.cal i.miss{background:#5a1a16}
+.cal i.today{outline:2px solid #f4f4f6;outline-offset:1px}
+.cal .dl{font-size:10px;color:#5d5d66;text-align:center}
+.legend{display:flex;gap:12px;margin-top:10px;font-size:11px;color:#8a8a94}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bdg{background:#131316;border:1px solid #222228;border-radius:16px;padding:12px 6px;text-align:center}
+.bdg .e{font-size:28px;line-height:1;filter:grayscale(1) opacity(.3)}
+.bdg .n{font-size:12px;font-weight:700;margin-top:6px;color:#5d5d66}
+.bdg .r{font-size:10px;color:#5d5d66;margin-top:2px}
+.bdg.on{border-color:rgba(255,159,26,.45);background:radial-gradient(100% 100% at 50% 0%,rgba(255,159,26,.18),transparent 70%),#131316}
+.bdg.on .e{filter:none}.bdg.on .n{color:#f4f4f6}
 .shake{animation:shake .5s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="fl"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg></div><div class="wm">ROASTED</div></div>
 <header>
   <div class="logo disp">Roasted</div>
   <div class="hdr-r">
@@ -275,6 +295,8 @@ select{appearance:none;-webkit-appearance:none}
     <div class="cmp" id="cmp"><img id="cmpA" alt=""><img id="cmpB" class="top" alt=""><div class="bar" id="cmpBar"></div><span class="lb" style="left:10px" id="cmpLA"></span><span class="lb" style="right:10px" id="cmpLB"></span></div>
     <p class="sm mu" style="margin:10px 0 0">Tap two photos below to swap what's compared.</p>
   </div>
+  <div class="card" id="heatCard"></div>
+  <div class="card" id="badgeCard"></div>
   <div class="card" id="wCard" style="display:none"><div class="row between"><div class="h2 disp" style="margin:0">Weight</div><span class="sm mu" id="wNow"></span></div><div id="wChart"></div></div>
   <div class="card"><div class="h2 disp">Check-ins</div><div class="gal" id="gal"></div><div class="empty" id="galEmpty">No check-ins yet. Take your 'before'. It's meant to hurt.</div></div>
 </section>
@@ -338,7 +360,7 @@ select{appearance:none;-webkit-appearance:none}
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v3</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v3.1</p>
 </section>
 </main>
 
@@ -587,7 +609,7 @@ function load(){
   s.days = s.days || {}; s.since = s.since || new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Brisbane'}).format(new Date()); s.bench = s.bench || []; s.checkins = s.checkins || []; s.workouts = s.workouts || {};
   return s;
 }
-function save(){ S.updatedAt=Date.now(); try{ localStorage.setItem(K, JSON.stringify(S)) }catch(e){} queueSync(); queueCloud(); }
+function save(){ clearTimeout(window.__bT); window.__bT=setTimeout(()=>{ if(typeof checkBadges==="function") checkBadges() },4500); S.updatedAt=Date.now(); try{ localStorage.setItem(K, JSON.stringify(S)) }catch(e){} queueSync(); queueCloud(); }
 
 function nowParts(){
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -725,13 +747,13 @@ function renderBench(){
 }
 
 /* ---------- charts ---------- */
-function lineChart(vals, labels, lowerIsBetter){
-  const W=320,H=120,p=14, mn=Math.min(...vals), mx=Math.max(...vals), rg=(mx-mn)||1;
+function lineChart(vals, labels, lowerIsBetter, goal){
+  const W=320,H=120,p=14, all=goal?[...vals,goal]:vals, mn=Math.min(...all), mx=Math.max(...all), rg=(mx-mn)||1;
   const pts=vals.map((v,i)=>[p+i*(W-2*p)/(vals.length-1), H-22-(v-mn)/rg*(H-44)]);
   const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
   const good = lowerIsBetter ? vals.at(-1)<=vals[0] : vals.at(-1)>=vals[0];
   const c = good ? "#2fd27a" : "#ff3d2e";
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="lg${vals.length}${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${pts.at(-1)[0]} ${H-14} L${pts[0][0]} ${H-14} Z" fill="url(#lg${vals.length}${c.slice(1)})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${c}"/>`).join("")}<text x="${p}" y="${H-2}" fill="#5d5d66" font-size="10">${labels[0]}</text><text x="${W-p}" y="${H-2}" fill="#5d5d66" font-size="10" text-anchor="end">${labels.at(-1)}</text></svg>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="lg${vals.length}${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${pts.at(-1)[0]} ${H-14} L${pts[0][0]} ${H-14} Z" fill="url(#lg${vals.length}${c.slice(1)})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${c}"/>`).join("")}${goal?`<line x1="${p}" x2="${W-p}" y1="${(H-22-(goal-mn)/rg*(H-44)).toFixed(1)}" y2="${(H-22-(goal-mn)/rg*(H-44)).toFixed(1)}" stroke="#2fd27a" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7" vector-effect="non-scaling-stroke"/><text x="${W-p}" y="${(H-26-(goal-mn)/rg*(H-44)).toFixed(1)}" fill="#2fd27a" font-size="10" text-anchor="end">Goal ${goal}</text>`:""}<text x="${p}" y="${H-2}" fill="#5d5d66" font-size="10">${labels[0]}</text><text x="${W-p}" y="${H-2}" fill="#5d5d66" font-size="10" text-anchor="end">${labels.at(-1)}</text></svg>`;
 }
 
 /* ---------- eat ---------- */
@@ -833,7 +855,7 @@ function analyse(){
 }
 let cmpPick=[];
 async function renderProgress(){
-  renderCoach();
+  renderCoach(); checkBadges(); renderHeat(); renderBadges();
   const c=S.checkins, v=analyse();
   const titles={first:"The before",win:"Progress",stall:"Stalled",back:"Going backwards"};
   const sign=n=>n>0?`+${n}`:`${n}`;
@@ -853,7 +875,7 @@ async function renderProgress(){
   } else document.getElementById("cmpCard").style.display="none";
   const kgs=kgSeries();
   document.getElementById("wCard").style.display = kgs.length>=2?"block":"none";
-  if(kgs.length>=2){ document.getElementById("wNow").textContent=`Now ${kgs.at(-1).kg}kg`+(S.profile?.goalKg?` · Goal ${S.profile.goalKg}kg`:""); document.getElementById("wChart").innerHTML=lineChart(kgs.map(x=>x.kg),kgs.map(x=>x.date.slice(5)),true) }
+  if(kgs.length>=2){ document.getElementById("wNow").textContent=`Now ${kgs.at(-1).kg}kg`+(S.profile?.goalKg?` · Goal ${S.profile.goalKg}kg`:""); document.getElementById("wChart").innerHTML=lineChart(kgs.map(x=>x.kg),kgs.map(x=>x.date.slice(5)),true,S.profile?.goalKg||null) }
 }
 let lastTap={id:null,t:0};
 function galTap(id){
@@ -1103,6 +1125,53 @@ function renderHealth(){
   const sg=document.getElementById("sStepGoal"); sg.onchange=()=>{ s.stepGoal=+sg.value; save() };
 }
 function copyTxt(t,msg){ if(!t){ toast("Not ready yet. Try again in a sec.","fire"); return } (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg,"good")).catch(()=>{ prompt("Copy this:",t) }) }
+function bestStreak(){
+  const {day}=nowParts(); const ks=Object.keys(S.days).filter(d=>d<=day).sort(); if(!ks.length) return 0;
+  let best=0,run=0,d=ks[0];
+  while(d<=day){ if(isComplete(d)){ run++; best=Math.max(best,run) } else if(d<day) run=0; d=addDays(d,1) }
+  return best;
+}
+function badgeList(){
+  const p=S.profile||{}, now=latestKg(), lost=(p.startKg&&now)?+(p.startKg-now).toFixed(1):0, bs=bestStreak();
+  const beat=Object.values(S.days).reduce((a,r)=>a+(r.beat||0),0), photos=S.checkins.filter(c=>c.photo).length;
+  return [
+    {id:"weigh1",e:"⚖️",n:"First weigh-in",r:"Step on the scale",ok:kgSeries().length>=1},
+    {id:"photo1",e:"📸",n:"The before",r:"First photo",ok:photos>=1},
+    {id:"st3",e:"🔥",n:"3 days",r:"3 full days in a row",ok:bs>=3},
+    {id:"st7",e:"💪",n:"A week clean",r:"7 in a row",ok:bs>=7},
+    {id:"st14",e:"🥊",n:"Fortnight",r:"14 in a row",ok:bs>=14},
+    {id:"st30",e:"👑",n:"30 days",r:"30 in a row",ok:bs>=30},
+    {id:"kg2",e:"📉",n:"2 kg down",r:"From your start",ok:lost>=2},
+    {id:"kg5",e:"🏅",n:"5 kg down",r:"From your start",ok:lost>=5},
+    {id:"kg10",e:"🏆",n:"10 kg down",r:"From your start",ok:lost>=10},
+    {id:"beat10",e:"🛡️",n:"10 cravings beaten",r:"Resist 10 times",ok:beat>=10},
+    {id:"beat50",e:"🧱",n:"Iron gut",r:"Resist 50 times",ok:beat>=50},
+    {id:"goal",e:"🎯",n:"Goal weight",r:p.goalKg?`Hit ${p.goalKg}kg`:"Set a goal",ok:!!(p.goalKg&&now&&now<=p.goalKg)},
+  ];
+}
+function checkBadges(){
+  const got=S.badges||={}; let fresh=null;
+  for(const b of badgeList()) if(b.ok && !got[b.id]){ got[b.id]=nowParts().day; fresh=b }
+  if(fresh){ save(); buzz(); toast(`${fresh.e} Badge unlocked: ${fresh.n}. Don't let it go to your head, or your gut.`,"good") }
+}
+function renderBadges(){
+  const el=document.getElementById("badgeCard"); if(!el) return;
+  const l=badgeList(), got=S.badges||{}, n=l.filter(b=>got[b.id]||b.ok).length;
+  el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">Badges</div><span class="sm mu">${n} of ${l.length} · best streak ${bestStreak()}</span></div>
+  <div class="badges">${l.map(b=>`<div class="bdg ${got[b.id]||b.ok?"on":""}"><div class="e">${b.e}</div><div class="n">${b.n}</div><div class="r">${got[b.id]?new Date(got[b.id]+"T12:00:00").toLocaleDateString("en-AU",{day:"numeric",month:"short"}):b.r}</div></div>`).join("")}</div>`;
+}
+function renderHeat(){
+  const el=document.getElementById("heatCard"); if(!el) return;
+  const {day}=nowParts(), start=S.profile?.startDate||Object.keys(S.days).sort()[0]||day;
+  const end=addDays(day,6-dowOf(day)); let cells="", full=0, counted=0;
+  for(let i=34;i>=0;i--){ const d=addDays(end,-i); let c="";
+    if(d<=day && d>=start){ const r=S.days[d], ts=tasksFor(dowOf(d)), dn=r?ts.filter(t=>r.done[t.id]).length:0;
+      if(d<day||dn){ counted++; if(dn===ts.length){c="full";full++} else c=dn?"part":"miss" } }
+    cells+=`<i class="${c} ${d===day?"today":""}" title="${d}"></i>` }
+  el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">Last 5 weeks</div><span class="sm mu">${counted?Math.round(full/counted*100)+"% full days":"Starts today"}</span></div>
+  <div class="cal">${["S","M","T","W","T","F","S"].map(x=>`<div class="dl">${x}</div>`).join("")}${cells}</div>
+  <div class="legend"><span><b style="background:var(--green)"></b>All done</span><span><b style="background:#ff9f1a"></b>Some</span><span><b style="background:#5a1a16"></b>Nothing</span></div>`;
+}
 let coachBusy=false;
 function renderCoach(){
   const el=document.getElementById("coachCard"); if(!el) return;
@@ -1213,6 +1282,8 @@ function buzz(){ try{ navigator.vibrate && navigator.vibrate(30) }catch(e){} }
 
 const q=new URLSearchParams(location.search).get("tab");
 go(["today","train","eat","progress","settings"].includes(q)?q:"today");
+setTimeout(()=>document.getElementById("splash").classList.add("off"),850); setTimeout(()=>document.getElementById("splash").remove(),1400);
+setTimeout(checkBadges,1600);
 syncNow();
 initAuth();
 setInterval(()=>{ if(curView==="today") renderToday() },60000);
