@@ -92,7 +92,18 @@ nav svg{width:24px;height:24px;stroke:var(--mu2);fill:none;stroke-width:2;stroke
 .wd.today{border-color:var(--amber);background:rgba(255,159,26,.1)}
 .wd.sel{outline:2px solid var(--amber)}
 .ex{padding:14px;border-radius:16px;background:var(--s2);margin-bottom:8px}
-.ex .tip{font-size:12.5px;color:var(--mu);margin-top:4px}
+.ex .tip{font-size:12.5px;color:var(--mu);margin-top:6px}
+.howto{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.45}
+.howto li{margin-bottom:3px}
+.mhead{all:unset;display:flex;justify-content:space-between;gap:10px;width:100%;cursor:pointer;align-items:flex-start}
+.mhead .how{display:block;margin:3px 0 0}
+.chev{font-size:22px;line-height:1;color:var(--mu);font-weight:800;padding:0 2px}
+.recipe{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.recipe ul,.recipe ol{margin:4px 0 10px;padding-left:20px}
+.recipe li{margin-bottom:3px}
+.rh{text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.seg .cnt{opacity:.55;font-weight:700;margin-left:2px}
+.pill.hot{color:var(--tx)}
 .sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .set{min-width:48px;height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--line);font-weight:800;display:grid;place-items:center;background:var(--s1)}
 .set.on{background:var(--green);border-color:var(--green);color:#03170b}
@@ -257,7 +268,7 @@ select{appearance:none;-webkit-appearance:none}
 <!-- TRAIN -->
 <section class="view" id="v-train">
   <div class="h1 disp">Train</div>
-  <p class="mu sm" style="margin:0 0 14px">Walks, bench, bands, push-ups, sit-ups. Tap a day to look ahead, tap sets as you smash them.</p>
+  <p class="mu sm" style="margin:0 0 14px">Tap a day to see what's coming. On today's session, tap a numbered box each time you finish a set. A rest timer starts on its own.</p>
   <div class="week" id="week"></div>
   <div id="session"></div>
   <div class="card">
@@ -269,7 +280,7 @@ select{appearance:none;-webkit-appearance:none}
 <!-- EAT -->
 <section class="view" id="v-eat">
   <div class="h1 disp">Eat right</div>
-  <p class="mu sm" style="margin:0 0 14px">Chef-built, no-fuss, real food. Tap Log it and the meal ticks off today.</p>
+  <p class="mu sm" style="margin:0 0 14px">Real food, chef-built. Tap a meal to see the full recipe. Tap Log it when you've eaten it and it ticks off today. Protein and calories are rough guides per serve.</p>
   <div class="card">
     <div class="xs mu" style="margin-bottom:10px">The plate rule. Every meal.</div>
     <div class="plate">
@@ -360,7 +371,7 @@ select{appearance:none;-webkit-appearance:none}
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v3.1</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v3.2</p>
 </section>
 </main>
 
@@ -525,70 +536,225 @@ const DEFAULT_TASKS = [
   {id:"weekly", label:"Sunday photo and waist", due:"10:00", kind:"weekly", icon:"📸", act:"weekly", days:[0]}
 ];
 const PLAN = {
-  1:{name:"Push Day A", items:[
-    {n:"Bench press", s:4, r:"8", w:true, tip:"Bar to mid-chest, feet planted, shoulder blades squeezed. Last rep is a grind, not a fail."},
-    {n:"Push-ups", s:3, r:"Max", tip:"Chest to a fist off the floor. Stop 1 or 2 reps before your form dies."},
-    {n:"Band chest flyes", s:3, r:"12", tip:"Band behind your back, arms slightly bent, hug a big tree."},
-    {n:"Sit-ups", s:3, r:"15", tip:"Slow on the way down. No yanking your neck."}]},
-  2:{name:"Walk + Pull", items:[
-    {n:"Brisk walk", s:1, r:"30 min", tip:"Pace where talking is possible but annoying."},
-    {n:"Band rows", s:4, r:"12", tip:"Anchor at chest height. Elbows back, squeeze like you're cracking a walnut between your shoulder blades."},
-    {n:"Band face pulls", s:3, r:"15", tip:"Pull to your forehead, elbows high. Fixes bench-press shoulders."},
-    {n:"Band bicep curls", s:3, r:"12", tip:"Elbows pinned. No swinging, you're not ringing a bell."}]},
-  3:{name:"Legs + Core", items:[
-    {n:"Band squats", s:4, r:"15", tip:"Stand on the band, handles at shoulders. Sit back, chest up."},
-    {n:"Band Romanian deadlifts", s:3, r:"12", tip:"Soft knees, push your hips back until you feel the hamstrings."},
-    {n:"Glute bridges", s:3, r:"15", tip:"Squeeze at the top for 2 seconds."},
-    {n:"Sit-ups", s:4, r:"15", tip:"Controlled. Every rep counts, not just the first five."},
-    {n:"Plank", s:3, r:"30 sec", tip:"Brace like someone's about to punch you in the gut."}]},
-  4:{name:"Long Walk", items:[
-    {n:"Brisk walk", s:1, r:"45 min", tip:"Hills if you've got them. Headphones in, phone away."}]},
-  5:{name:"Push Day B", items:[
-    {n:"Bench press", s:5, r:"5", w:true, tip:"Heavier than Monday. 5 clean reps, rest 2 to 3 minutes."},
-    {n:"Close-grip push-ups", s:3, r:"10", tip:"Hands under shoulders, elbows tucked. Triceps on fire."},
-    {n:"Band overhead press", s:3, r:"12", tip:"Stand on the band, press straight up, don't arch your back."},
-    {n:"Band tricep pushdowns", s:3, r:"15", tip:"Anchor high, elbows glued to your sides."},
-    {n:"Sit-ups", s:3, r:"20", tip:"Last set is where the change happens."}]},
-  6:{name:"Walk + Ladder", items:[
-    {n:"Walk", s:1, r:"60 min", tip:"Long and steady. Take someone with you or a good podcast."},
-    {n:"Push-up + sit-up ladder", s:10, r:"1 to 10", tip:"Set 1: 1 push-up, 1 sit-up. Set 2: 2 and 2. Up to 10. 55 of each total."}]},
-  0:{name:"Recovery", items:[
-    {n:"Easy walk", s:1, r:"30 min", tip:"Easy pace. Recovery, not a day off from moving."},
-    {n:"Stretch", s:1, r:"10 min", tip:"Hips, hamstrings, chest, shoulders. Hold each 30 seconds."}]}
+  1:{name:"Push Day A", focus:"Chest, shoulders and arms. Bench is the main lift today, done at a weight you can lift 8 times.", items:[
+    {n:"Bench press", s:4, r:"8 reps", rest:120, w:true,
+     how:["Lie on the bench with your eyes under the bar and your feet flat on the floor.","Squeeze your shoulder blades together, grip just wider than your shoulders.","Lower the bar to the middle of your chest, touch, then press it straight back up."],
+     cue:"Pick a weight where rep 8 is hard but you can still finish it cleanly. If you can't, drop 2.5kg."},
+    {n:"Push-ups", s:3, r:"as many as you can", rest:90,
+     how:["Hands a bit wider than your shoulders, body in a straight line from head to heels.","Lower until your chest is about a fist off the floor, then push back up."],
+     cue:"Stop the set when your hips start sagging. Too hard? Do them with your knees on the floor."},
+    {n:"Band chest flyes", s:3, r:"12 reps", rest:60,
+     how:["Run the band behind your back at chest height, a handle in each hand.","Start with arms out wide, elbows slightly bent.","Bring your hands together in front of your chest, then let them back out slowly."],
+     cue:"Keep the bend in your elbows the same the whole time. It's a chest move, not a punch."},
+    {n:"Sit-ups", s:3, r:"15 reps", rest:60,
+     how:["Lie on your back, knees bent, feet flat.","Hands across your chest, curl up until you're sitting, then lower slowly."],
+     cue:"Don't pull on your neck. Take 2 seconds on the way down."}]},
+  2:{name:"Walk + Pull", focus:"A walk to burn fuel, then back and arms with the bands to balance out all the bench work.", items:[
+    {n:"Brisk walk", s:1, r:"30 minutes", rest:0,
+     how:["Walk at a pace where you can talk, but you'd rather not.","Swing your arms and keep going the full 30 minutes, no stopping at the shops."],
+     cue:"Tick it off when you're back home."},
+    {n:"Band rows", s:4, r:"12 reps", rest:60,
+     how:["Tie the band around something solid at chest height and step back until it's tight.","Pull the handles to your ribs, elbows going straight back.","Squeeze your shoulder blades together for a second, then let your arms straighten slowly."],
+     cue:"Stand tall. If you're leaning back to move the band, step closer."},
+    {n:"Band face pulls", s:3, r:"15 reps", rest:60,
+     how:["Band anchored at head height, hands palms down.","Pull the band towards your forehead, elbows up high and out to the sides.","Hold for a second, then go back slowly."],
+     cue:"Light band, slow reps. This one keeps your shoulders healthy for bench."},
+    {n:"Band bicep curls", s:3, r:"12 reps", rest:60,
+     how:["Stand on the middle of the band, a handle in each hand, palms facing forward.","Keep your elbows against your sides and curl your hands up to your shoulders.","Lower slowly."],
+     cue:"Only your forearms move. If your body is swinging, the band is too heavy."}]},
+  3:{name:"Legs + Core", focus:"Legs and stomach. Big muscles burn the most, so this day matters for fat loss.", items:[
+    {n:"Band squats", s:4, r:"15 reps", rest:75,
+     how:["Stand on the band with feet shoulder width apart, handles up at your shoulders.","Sit back and down like you're sitting on a low chair, chest up.","Go until your thighs are about level with the floor, then stand up."],
+     cue:"Knees follow your toes, heels stay on the ground."},
+    {n:"Band Romanian deadlifts", s:3, r:"12 reps", rest:75,
+     how:["Stand on the band, handles in front of your thighs, knees slightly bent.","Push your hips back and lower the handles down your legs, back flat.","Stop when you feel a stretch in the back of your legs, then stand back up by pushing your hips forward."],
+     cue:"Your back stays flat the whole way. Don't round it to reach lower."},
+    {n:"Glute bridges", s:3, r:"15 reps", rest:60,
+     how:["Lie on your back, knees bent, feet flat near your backside.","Push through your heels and lift your hips until your body is straight from knees to shoulders.","Squeeze your backside for 2 seconds at the top, then lower."],
+     cue:"Push through your heels, not your toes."},
+    {n:"Sit-ups", s:4, r:"15 reps", rest:60,
+     how:["Lie on your back, knees bent, feet flat.","Curl up to sitting, then lower slowly."],
+     cue:"Same speed on rep 15 as rep 1."},
+    {n:"Plank", s:3, r:"30 seconds", rest:45,
+     how:["Forearms on the floor, elbows under your shoulders, up on your toes.","Body in a straight line, stomach tight, hold still for 30 seconds."],
+     cue:"Hips level, not up in the air and not sagging. Breathe normally."}]},
+  4:{name:"Long Walk", focus:"Just a longer walk. Easy on the joints, good for burning fat and clearing your head.", items:[
+    {n:"Brisk walk", s:1, r:"45 minutes", rest:0,
+     how:["Same pace as Tuesday: you can talk, but you'd rather not.","Pick a route with hills if you can. Headphones in, phone in your pocket."],
+     cue:"Tick it off when you're back home."}]},
+  5:{name:"Push Day B", focus:"Bench again, heavier and fewer reps, plus shoulders and the back of your arms.", items:[
+    {n:"Bench press", s:5, r:"5 reps", rest:150, w:true,
+     how:["Same setup as Monday: eyes under the bar, feet flat, shoulder blades squeezed.","Use a heavier weight than Monday. Lower to mid-chest, press back up."],
+     cue:"5 clean reps per set. Rest the full time between sets, heavy sets need it."},
+    {n:"Close-grip push-ups", s:3, r:"10 reps", rest:75,
+     how:["Hands directly under your shoulders, a bit closer than normal push-ups.","Keep your elbows tucked in against your sides as you go down and up."],
+     cue:"These hit the back of your arms. Knees on the floor is fine if you can't get 10."},
+    {n:"Band overhead press", s:3, r:"12 reps", rest:60,
+     how:["Stand on the band, handles at your shoulders.","Press straight up until your arms are straight, then lower back to your shoulders."],
+     cue:"Squeeze your stomach and backside so your lower back doesn't arch."},
+    {n:"Band tricep pushdowns", s:3, r:"15 reps", rest:60,
+     how:["Anchor the band up high, like over the top of a door.","Elbows tucked in at your sides, push the handles down until your arms are straight.","Let them back up slowly to about chest height."],
+     cue:"Elbows stay still at your sides. Only your forearms move."},
+    {n:"Sit-ups", s:3, r:"20 reps", rest:60,
+     how:["Lie on your back, knees bent, feet flat.","Curl up to sitting, then lower slowly."],
+     cue:"Last set is the one that counts. Finish it."}]},
+  6:{name:"Walk + Ladder", focus:"A long walk, then a push-up and sit-up ladder: small sets that build up to 10.", items:[
+    {n:"Walk", s:1, r:"60 minutes", rest:0,
+     how:["Steady pace for the full hour. Doesn't need to be fast, just keep moving.","Good one to do with someone, or with a podcast."],
+     cue:"Tick it off when you're back home."},
+    {n:"Push-up and sit-up ladder", s:10, r:"1 up to 10", rest:30,
+     how:["Box 1: do 1 push-up and 1 sit-up. Box 2: 2 of each. Keep going up by one.","Box 10 is 10 push-ups and 10 sit-ups.","Tap each box when you finish that round."],
+     cue:"That's 55 push-ups and 55 sit-ups all up. Knee push-ups are fine once it gets hard."}]},
+  0:{name:"Recovery", focus:"Rest day for your muscles, not a day on the couch. Easy walk and a stretch.", items:[
+    {n:"Easy walk", s:1, r:"30 minutes", rest:0,
+     how:["Slow and easy. This is to loosen up, not to sweat."],
+     cue:"Tick it off when you're back home."},
+    {n:"Stretch", s:1, r:"10 minutes", rest:0,
+     how:["Hold each stretch for 30 seconds, no bouncing: hips, back of legs, chest, shoulders.","Breathe slowly. It should feel like a pull, not pain."],
+     cue:"Tick it off when you've done all four areas."}]}
 };
 const MEALS = {
   breakfast:[
-    {n:"Greek yoghurt power bowl", h:"Big scoop high-protein Greek yoghurt, handful of berries, 2 tbsp oats, cinnamon. Done in 90 seconds.", t:["Protein","2 min"]},
-    {n:"3-egg scramble on sourdough", h:"Low heat, pull them early, they finish on the plate. One slice sourdough, spinach and tomato on the side.", t:["Protein","8 min"]},
-    {n:"Protein overnight oats", h:"Half cup oats, scoop of protein powder, milk, frozen berries. Make 3 at once on Sunday.", t:["Prep ahead"]},
-    {n:"Smoked salmon crispbreads", h:"Rye crispbreads, cottage cheese, smoked salmon, cucumber, cracked pepper, squeeze of lemon.", t:["No cook"]}],
+    {n:"Greek yoghurt power bowl", d:"Ninety seconds, big protein, tastes like dessert.", ing:["200g high-protein Greek yoghurt","Handful of mixed berries (frozen is fine)","2 tbsp rolled oats","1 tsp honey","Pinch of cinnamon"], how:["Yoghurt in a bowl, berries and oats on top.","Drizzle the honey, dust with cinnamon. Eat."], p:24, kcal:330, t:["2 min","No cook"]},
+    {n:"3-egg scramble on sourdough", d:"Proper soft eggs, the chef way.", ing:["3 eggs","1 slice sourdough","Handful of baby spinach","1 tomato","Salt and pepper","Spray oil"], how:["Whisk the eggs with salt. Spray a non-stick pan, low heat.","Stir slowly with a spatula. Pull them off while still a bit wet, they finish on the plate.","Wilt the spinach in the same pan for 30 seconds. Toast, sliced tomato, done."], p:25, kcal:390, t:["8 min","Protein"]},
+    {n:"Protein overnight oats", d:"Make three on Sunday night and breakfast is done till Wednesday.", ing:["Half cup rolled oats","1 scoop protein powder","200ml light milk","Half cup frozen berries","1 tsp chia seeds"], how:["Mix everything in a jar or container.","Lid on, fridge overnight. Eat cold or microwave for 90 seconds."], p:32, kcal:400, t:["Prep ahead"]},
+    {n:"Smoked salmon crispbreads", d:"No cooking, feels fancy.", ing:["3 rye crispbreads","100g cottage cheese","60g smoked salmon","Half a Lebanese cucumber","Lemon, cracked pepper, dill if you have it"], how:["Spread cottage cheese on the crispbreads.","Top with salmon and sliced cucumber, squeeze of lemon, pepper."], p:27, kcal:330, t:["No cook","5 min"]},
+    {n:"Veggie egg muffins", d:"Bake 12 on Sunday, grab two each morning.", ing:["10 eggs","Half a capsicum, diced","Handful of spinach, chopped","2 shallots, sliced","50g feta","Salt and pepper"], how:["Oven to 180°C. Spray a 12-hole muffin tray.","Split the veg and feta between the holes, whisk the eggs with salt and pepper, pour over.","Bake 20 minutes. Cool, fridge for up to 4 days. 3 muffins is a serve."], p:21, kcal:260, t:["Prep ahead","Grab and go"]},
+    {n:"Bacon and egg roll, done right", d:"The servo classic without the servo.", ing:["2 short-cut bacon rashers, fat trimmed","1 egg","1 wholemeal roll","Rocket","1 tsp BBQ sauce"], how:["Dry pan, cook the bacon 2 minutes each side. Fry the egg in the same pan.","Roll, rocket, bacon, egg, a small squeeze of sauce."], p:28, kcal:420, t:["10 min","Weekend"]},
+    {n:"Cottage cheese and pineapple toast", d:"Sweet, salty, weirdly good.", ing:["1 slice wholegrain toast","150g cottage cheese","2 pineapple rings (tinned in juice)","Cracked pepper, mint if you have it"], how:["Toast, cottage cheese, pineapple on top.","Plenty of pepper. Trust it."], p:22, kcal:300, t:["3 min"]},
+    {n:"Breakfast burrito", d:"Big, filling, freezes well.", ing:["2 eggs plus 2 egg whites","1 wholemeal wrap","Quarter cup black beans","2 tbsp salsa","20g grated cheese","Handful of spinach"], how:["Scramble the eggs and whites.","Wrap, beans, eggs, spinach, salsa, cheese. Roll it tight and toast it seam-down in a dry pan."], p:33, kcal:450, t:["10 min","Freezes"]},
+    {n:"Protein pancakes", d:"Sunday treat that still does the job.", ing:["1 banana","2 eggs","1 scoop protein powder","2 tbsp oats","Berries and 1 tbsp yoghurt to serve"], how:["Blitz banana, eggs, protein and oats into a batter.","Small pancakes in a sprayed non-stick pan, medium heat, about 1 minute each side.","Berries and yoghurt on top. No syrup."], p:36, kcal:420, t:["15 min","Weekend"]},
+    {n:"Poached eggs and mushrooms", d:"Café breakfast for a fraction of the price.", ing:["2 eggs","150g mushrooms, sliced","1 slice sourdough","Garlic, thyme, spray oil","Splash of vinegar"], how:["Hot pan, mushrooms, garlic and thyme until golden, 5 minutes.","Simmering water with a splash of vinegar, crack the eggs in, 3 minutes.","Toast, mushrooms, eggs on top."], p:20, kcal:330, t:["12 min"]},
+    {n:"Weet-Bix and protein milk", d:"The two-minute fallback when you're running late.", ing:["3 Weet-Bix","250ml high-protein milk","Half a banana, sliced"], how:["Bowl, Weet-Bix, milk, banana. That's it."], p:22, kcal:360, t:["2 min","Late fallback"]},
+    {n:"Tuna and avo rice cakes", d:"Savoury, quick, keeps you full till lunch.", ing:["3 rice cakes","95g tin tuna in springwater, drained","Quarter of an avocado","Lemon, chilli flakes, salt"], how:["Mash the avo onto the rice cakes.","Tuna on top, lemon, chilli and salt."], p:24, kcal:300, t:["5 min","No cook"]},
+    {n:"Shakshuka for one", d:"Eggs baked in spiced tomato. Proper flavour.", ing:["2 eggs","Half a 400g tin crushed tomatoes","Half an onion and half a capsicum, sliced","1 garlic clove","Half tsp each cumin and smoked paprika","1 slice sourdough"], how:["Small pan, soften the onion and capsicum, add garlic and spices for 30 seconds.","Tomatoes in, simmer 5 minutes. Make two holes, crack the eggs in.","Lid on, 5 to 6 minutes until the whites are set. Toast to dip."], p:20, kcal:380, t:["15 min"]},
+    {n:"Ham, cheese and tomato toastie", d:"Lean version of a classic.", ing:["2 slices wholegrain bread","60g shaved lean ham","1 slice light cheese","1 tomato, sliced"], how:["Build it, spray the outside of the bread.","Sandwich press or pan until golden, about 4 minutes."], p:25, kcal:370, t:["6 min"]},
+    {n:"Chia pudding", d:"Make the night before, eat it on the run.", ing:["3 tbsp chia seeds","200ml light milk","1 scoop vanilla protein powder","Mango or berries"], how:["Whisk chia, milk and protein in a jar. Stir again after 5 minutes so it doesn't clump.","Fridge overnight. Fruit on top."], p:30, kcal:380, t:["Prep ahead"]},
+    {n:"Steak and eggs", d:"Steakhouse breakfast for the big training days.", ing:["120g lean rump or sirloin","2 eggs","1 tomato, halved","Salt, pepper, spray oil"], how:["Season the steak. Smoking hot pan, 2 minutes each side, rest it.","Tomato cut-side down in the same pan. Fry the eggs.","Slice the steak, everything on one plate."], p:45, kcal:430, t:["12 min","Big protein"]}],
   lunch:[
-    {n:"Chicken, rice and greens bowl", h:"Batch 4 at once. Grilled thigh, a fist of rice, broccoli, soy and chilli. Lunch sorted till Thursday.", t:["Meal prep","Protein"]},
-    {n:"Tuna and white bean salad", h:"Tin of tuna, tin of cannellini beans, red onion, parsley, lemon, olive oil. Proper filling.", t:["5 min","No cook"]},
-    {n:"Last night's dinner", h:"Cook double at dinner. Best lunch there is and costs nothing.", t:["Chef move"]},
-    {n:"Lean beef salad wrap", h:"Wholemeal wrap, lean beef strips, heaps of lettuce, tomato, a little tzatziki.", t:["10 min"]}],
+    {n:"Chicken, rice and greens bowl", d:"Batch 4 at once and lunch is done till Thursday.", ing:["600g chicken thigh, trimmed (makes 4)","1 cup uncooked jasmine rice (makes 4)","2 heads broccoli","Soy sauce, chilli, sesame seeds"], how:["Season the chicken, grill or pan-fry 5 to 6 minutes each side, rest and slice.","Cook the rice. Steam the broccoli 3 minutes.","Split into 4 containers: a fist of rice, a palm of chicken, two fists of greens. Soy and chilli when you eat."], p:38, kcal:480, t:["Meal prep","Protein"]},
+    {n:"Tuna and white bean salad", d:"Five minutes, no cooking, genuinely filling.", ing:["1 tin tuna (185g), drained","1 tin cannellini beans, rinsed","Half a red onion, finely sliced","Handful of parsley, cherry tomatoes","Lemon juice, 1 tsp olive oil, salt and pepper"], how:["Everything in a bowl.","Lemon, oil, salt and pepper. Toss."], p:42, kcal:450, t:["5 min","No cook"]},
+    {n:"Last night's dinner", d:"Cook double at dinner. Best lunch there is and costs nothing.", ing:["A second serve of whatever you cooked last night"], how:["Portion it straight into a container while you're serving dinner, before seconds happen."], p:0, kcal:0, t:["Chef move"]},
+    {n:"Lean beef salad wrap", d:"Quick lunch that holds up in a lunchbox.", ing:["1 wholemeal wrap","100g lean beef strips","Lettuce, tomato, cucumber","2 tbsp tzatziki","Oregano, salt and pepper"], how:["Season the beef with oregano, salt and pepper. Hot pan, 2 minutes.","Wrap, salad, beef, tzatziki. Roll tight."], p:32, kcal:420, t:["10 min"]},
+    {n:"Chicken Caesar, lightened up", d:"All the flavour, a third of the dressing.", ing:["120g cooked chicken breast","Cos lettuce","1 boiled egg","10g shaved parmesan","1 short-cut bacon rasher, cooked and crumbled","2 tbsp light Caesar dressing"], how:["Chop the cos, slice the chicken and egg.","Toss with the dressing, parmesan and bacon on top. No croutons."], p:45, kcal:400, t:["10 min"]},
+    {n:"Poke bowl", d:"Takeaway flavour, made at home.", ing:["120g sashimi salmon or cooked prawns","Half cup cooked brown rice","Edamame, cucumber, carrot, quarter of an avocado","Soy sauce, sesame oil, sriracha"], how:["Rice in the bowl, everything else on top in sections.","Splash of soy, a few drops of sesame oil, sriracha to taste."], p:32, kcal:520, t:["10 min"]},
+    {n:"Turkey and salad sandwich", d:"The packed lunch that doesn't let you down.", ing:["2 slices wholegrain bread","80g shaved turkey","Lettuce, tomato, beetroot, carrot","1 tsp mustard","1 slice light cheese"], how:["Mustard on the bread, then everything else.","Pat the beetroot dry first or it turns the bread pink and soggy."], p:28, kcal:380, t:["5 min"]},
+    {n:"Leftover roast chook salad", d:"Supermarket roast chicken is a weeknight cheat code.", ing:["150g roast chicken, skin off","Mixed leaves, cherry tomatoes, cucumber","Half cup chickpeas","Lemon, 1 tsp olive oil"], how:["Pull the chicken off the bone, skin off.","Toss with everything else, lemon and oil."], p:44, kcal:430, t:["5 min"]},
+    {n:"Egg fried rice, the clean version", d:"Uses up leftover rice and whatever veg is in the fridge.", ing:["1 cup cooked rice (cold is best)","2 eggs","1 cup frozen peas and corn","2 shallots","Soy sauce, garlic, chilli"], how:["Hot pan or wok, spray oil, scramble the eggs and take them out.","Garlic, veg and rice in, 3 minutes on high.","Eggs back in, soy and shallots."], p:22, kcal:460, t:["10 min"]},
+    {n:"Prawn and mango rice paper rolls", d:"Fresh, light, good in summer.", ing:["6 rice paper sheets","150g cooked prawns","Vermicelli noodles, small handful","Mango, cucumber, mint, lettuce","Sweet chilli and lime to dip"], how:["Soak each sheet in warm water for 10 seconds.","Fill, fold the sides, roll tight.","Sweet chilli with a squeeze of lime for dipping."], p:30, kcal:400, t:["15 min"]},
+    {n:"Chicken burrito bowl", d:"Mexican fix without the chips.", ing:["120g chicken breast","Half cup brown rice","Half cup black beans","Corn, tomato, lettuce","2 tbsp salsa, 1 tbsp light sour cream","Taco seasoning"], how:["Coat the chicken in taco seasoning, pan-fry 5 minutes each side, slice.","Build the bowl: rice, beans, salad, chicken, salsa, sour cream."], p:45, kcal:560, t:["15 min"]},
+    {n:"Pumpkin and lentil soup", d:"Big pot, freeze in portions.", ing:["1kg pumpkin, chopped (makes 4)","1 cup red lentils","1 onion, 2 garlic cloves","1L chicken or veg stock","Cumin, salt and pepper"], how:["Soften onion and garlic, add cumin.","Pumpkin, lentils and stock in. Simmer 25 minutes.","Blitz smooth. A spoon of Greek yoghurt on top."], p:16, kcal:330, t:["Batch","Freezes"]},
+    {n:"Salmon and quinoa salad", d:"Omega 3s and slow carbs.", ing:["1 tin red salmon (210g), drained","Half cup cooked quinoa","Rocket, cucumber, red onion","Lemon, dill, 1 tsp olive oil"], how:["Flake the salmon over the quinoa and salad.","Lemon, dill, oil, salt and pepper."], p:36, kcal:470, t:["5 min"]},
+    {n:"Steak sandwich, open", d:"Pub favourite, one slice of bread.", ing:["100g minute steak","1 slice sourdough","Rocket, tomato, beetroot","Caramelised onion, 1 tbsp (or quick fried onion)","Mustard"], how:["Season the steak, smoking hot pan, 1 minute each side.","Toast, mustard, salad, steak, onion on top."], p:32, kcal:410, t:["10 min"]},
+    {n:"Thai beef salad", d:"Hot, sour, salty, crunchy. No dressing guilt.", ing:["120g rump steak","Mixed leaves, cucumber, cherry tomatoes, red onion","Mint and coriander","Lime juice, fish sauce, pinch of sugar, chilli"], how:["Cook the steak medium-rare, rest 5 minutes, slice thin.","Mix lime, fish sauce, sugar and chilli for the dressing.","Toss everything together."], p:34, kcal:320, t:["15 min","Low carb"]},
+    {n:"Chicken noodle soup", d:"Sick-day food that's still on plan.", ing:["150g chicken breast","750ml chicken stock","Carrot, celery, a handful of thin noodles","Ginger, garlic, shallots"], how:["Simmer the chicken in the stock with ginger and garlic for 12 minutes, then shred it.","Veg and noodles in for 5 minutes. Chicken back in, shallots on top."], p:38, kcal:360, t:["20 min"]},
+    {n:"Haloumi and roast veg salad", d:"The meat-free one that doesn't feel like a punishment.", ing:["60g haloumi","Roast pumpkin, capsicum, zucchini (leftover is perfect)","Rocket, half cup chickpeas","Lemon, balsamic"], how:["Slice and dry-fry the haloumi until golden, 1 minute each side.","Toss with the veg, chickpeas and rocket, lemon and a splash of balsamic."], p:22, kcal:450, t:["10 min","Meat-free"]},
+    {n:"Sushi hand rolls at home", d:"Fun, quick, way cheaper than the shop.", ing:["2 nori sheets, halved","Half cup sushi rice (or any cooked rice with a splash of rice vinegar)","100g tuna, salmon or cooked prawns","Cucumber, avocado, carrot","Soy and wasabi"], how:["A spoon of rice on each half sheet, filling on top.","Roll into a cone. Dip and eat straight away."], p:26, kcal:420, t:["15 min"]}],
   dinner:[
-    {n:"Steak, roast veg and greens", h:"Palm-sized rump, rested properly. Pumpkin, zucchini and onion roasted hot. You ran a steakhouse, you know the drill.", t:["Protein","25 min"]},
-    {n:"Chicken stir-fry", h:"Wok screaming hot. Chicken, capsicum, broccoli, snow peas, garlic, ginger, soy. Fist of rice, max.", t:["15 min"]},
-    {n:"Baked salmon, spuds and broccolini", h:"Salmon skin down, 200°C for 12 min. Baby potatoes, broccolini, lemon.", t:["Omega 3","20 min"]},
-    {n:"Lean beef chilli", h:"Lean mince, kidney beans, tinned tomatoes, cumin, smoked paprika. Big pot, freeze half. No corn chips.", t:["Batch","Freezes"]},
-    {n:"Kangaroo fillet with slaw", h:"Leanest red meat going. Hot pan, 2 min a side, rest 5. Sweet potato and a crunchy slaw.", t:["Lean","15 min"]}],
+    {n:"Steak, roast veg and greens", d:"You ran a steakhouse. You know the drill.", ing:["150g rump, trimmed","Pumpkin, zucchini, red onion, chopped","Green beans or broccolini","Rosemary, garlic, salt and pepper, spray oil"], how:["Veg on a tray, spray oil, rosemary and salt. 220°C for 25 minutes.","Steak out of the fridge 20 minutes before. Smoking hot pan, 3 minutes a side for medium-rare, rest 5.","Beans steamed 3 minutes. Slice the steak against the grain."], p:45, kcal:520, t:["30 min","Protein"]},
+    {n:"Chicken stir-fry", d:"Faster than ordering in.", ing:["150g chicken breast, sliced","Capsicum, broccoli, snow peas, carrot","Garlic, ginger","2 tbsp soy, 1 tbsp oyster sauce","Half cup cooked rice"], how:["Wok on as high as it goes. Chicken in, 4 minutes, out.","Veg, garlic and ginger in, 3 minutes. Splash of water to steam.","Chicken back, sauces in, toss 1 minute. A fist of rice, max."], p:42, kcal:480, t:["15 min"]},
+    {n:"Baked salmon, spuds and broccolini", d:"Twenty minutes, one tray.", ing:["150g salmon fillet","200g baby potatoes, halved","1 bunch broccolini","Lemon, dill, salt and pepper"], how:["Potatoes on a tray, spray and salt, 200°C for 15 minutes.","Add the salmon skin-down and broccolini, 12 more minutes.","Lemon and dill to finish."], p:36, kcal:540, t:["30 min","Omega 3"]},
+    {n:"Lean beef chilli", d:"Big pot, freeze half. No corn chips.", ing:["500g lean beef mince (makes 4)","1 tin kidney beans, 2 tins tomatoes","1 onion, 1 capsicum, 2 garlic cloves","Cumin, smoked paprika, chilli","Half cup rice or a jacket potato per serve"], how:["Brown the mince hard, break it up.","Onion, capsicum, garlic and spices in for 3 minutes.","Tomatoes and beans in, simmer 30 minutes. Light sour cream and coriander on top."], p:38, kcal:510, t:["Batch","Freezes"]},
+    {n:"Kangaroo fillet with slaw", d:"The leanest red meat going.", ing:["150g kangaroo fillet","1 sweet potato","Quarter cabbage, carrot, shallots","Lemon, 1 tbsp light mayo"], how:["Sweet potato wedges, 200°C for 25 minutes.","Season the roo. Very hot pan, 2 minutes a side, rest 5. Don't cook past medium-rare, it goes tough.","Shred the cabbage and carrot, lemon and mayo for the slaw."], p:44, kcal:480, t:["30 min","Lean"]},
+    {n:"Chicken souvlaki plate", d:"Greek takeaway at home.", ing:["150g chicken thigh, cubed","Lemon, garlic, oregano","1 small pita","Tomato, cucumber, red onion","3 tbsp tzatziki"], how:["Marinate the chicken in lemon, garlic and oregano for 10 minutes or more.","Thread on skewers or just pan-fry, 8 minutes, turning.","Warm pita, salad, chicken, tzatziki."], p:40, kcal:520, t:["25 min"]},
+    {n:"Spaghetti bolognese, the lean one", d:"Family favourite, smaller pasta, more sauce.", ing:["500g lean mince (makes 4)","Onion, carrot, celery, grated","2 tins crushed tomatoes, 1 tbsp tomato paste","Garlic, Italian herbs","60g dry spaghetti per person","Parmesan"], how:["Brown the mince, add the grated veg and garlic, cook 5 minutes.","Paste, tomatoes and herbs in. Simmer 30 minutes.","60g pasta each, plenty of sauce, a little parmesan. Big side salad."], p:40, kcal:560, t:["Batch","Freezes"]},
+    {n:"Fish tacos", d:"Friday night food that's still on plan.", ing:["150g white fish (barramundi or flathead)","3 small corn tortillas","Red cabbage, lime, coriander","2 tbsp light sour cream with a squeeze of lime and sriracha"], how:["Season the fish with cumin, paprika and salt. Hot pan, 3 minutes a side, flake it.","Warm the tortillas in a dry pan.","Cabbage, fish, sauce, coriander, lime."], p:36, kcal:470, t:["20 min"]},
+    {n:"Pork cutlet with apple and greens", d:"Classic combo, quick to cook.", ing:["1 pork cutlet, fat trimmed (about 180g)","1 apple, sliced","Green beans, peas, mash of 1 potato with light milk","Sage, salt and pepper"], how:["Season the pork. Medium-high pan, 4 to 5 minutes a side, rest.","Apple slices in the same pan with sage, 2 minutes.","Potato mash, steamed greens."], p:40, kcal:520, t:["25 min"]},
+    {n:"Chicken and veg curry", d:"Curry night without the takeaway cream.", ing:["500g chicken thigh, cubed (makes 4)","2 tbsp curry paste (korma or butter chicken)","1 tin light coconut milk or 200g Greek yoghurt","Cauliflower, spinach, capsicum","Rice, a fist each"], how:["Brown the chicken, add the paste for 1 minute.","Veg and coconut milk in, simmer 20 minutes.","Spinach in at the end. Rice on the side, fist size."], p:38, kcal:560, t:["Batch","30 min"]},
+    {n:"Homemade burger, open style", d:"Burger night without blowing the week.", ing:["150g lean beef mince","1 wholemeal bun (use the bottom only, or both and skip the chips)","Lettuce, tomato, beetroot, onion","1 slice light cheese, mustard, pickles"], how:["Season the mince, form a thin patty. Hot pan, 3 minutes a side, cheese on for the last minute.","Build it with all the salad.","Side salad instead of chips."], p:42, kcal:550, t:["15 min","Fakeaway"]},
+    {n:"Prawn garlic linguine", d:"Restaurant dish, 15 minutes.", ing:["150g green prawns","70g dry linguine","3 garlic cloves, chilli flakes","Cherry tomatoes, rocket","Lemon, parsley, 1 tsp olive oil"], how:["Cook the pasta. Save a cup of the water.","Oil, garlic and chilli, 30 seconds. Prawns and tomatoes, 3 minutes.","Pasta in with a splash of the water, lemon, parsley, rocket."], p:38, kcal:530, t:["15 min"]},
+    {n:"Roast chicken traybake", d:"Sunday roast feel, one tray.", ing:["2 chicken marylands, skin off","Potato, carrot, pumpkin, red onion","Garlic, thyme, lemon","Steamed greens"], how:["Veg on the tray, chicken on top, garlic, thyme, lemon, salt.","200°C for 45 minutes.","Greens on the side, skip the gravy or use a little made from the pan juices."], p:44, kcal:560, t:["Weekend","Feeds 2"]},
+    {n:"Beef and broccoli", d:"Chinese takeaway classic, cleaned up.", ing:["150g rump, thinly sliced","2 heads broccoli","Garlic, ginger","2 tbsp oyster sauce, 1 tbsp soy, 1 tsp cornflour","Half cup rice"], how:["Toss the beef with cornflour. Very hot wok, sear 2 minutes, out.","Broccoli, garlic and ginger, splash of water, 3 minutes.","Beef back, sauces in, 1 minute."], p:40, kcal:500, t:["15 min"]},
+    {n:"Lamb backstrap and Greek salad", d:"Lean lamb cut, big salad.", ing:["150g lamb backstrap","Tomato, cucumber, capsicum, red onion, olives","30g feta","Oregano, lemon, 1 tsp olive oil"], how:["Season the lamb with oregano. Hot pan, 3 minutes a side, rest 5, slice.","Chunky Greek salad with feta, lemon and oil."], p:40, kcal:460, t:["20 min","Low carb"]},
+    {n:"San choy bow", d:"Mince in lettuce cups. Fun and light.", ing:["150g lean pork or chicken mince","Water chestnuts, carrot, shallots","Garlic, ginger","Soy, oyster sauce","Iceberg lettuce cups"], how:["Brown the mince with garlic and ginger.","Chopped veg in for 2 minutes, sauces in.","Spoon into lettuce cups."], p:34, kcal:350, t:["15 min","Low carb"]},
+    {n:"Barramundi with crushed potatoes", d:"Aussie fish, crispy skin.", ing:["160g barramundi fillet, skin on","200g baby potatoes","Asparagus or green beans","Lemon, capers, parsley"], how:["Boil the potatoes 15 minutes, crush with a fork, salt and pepper.","Score the fish skin, salt it. Hot pan skin-down for 4 minutes, press it flat, flip for 1 minute.","Greens steamed. Lemon and capers over the top."], p:38, kcal:450, t:["25 min"]},
+    {n:"Chicken parmi, oven baked", d:"Pub classic without the fryer.", ing:["1 chicken breast, butterflied (150g)","Panko crumbs, 1 egg","3 tbsp tomato passata, 1 slice ham, 20g mozzarella","Big salad"], how:["Egg, then panko. Spray and bake at 200°C for 15 minutes.","Passata, ham and cheese on top, back in for 8 minutes.","Big salad, no chips."], p:52, kcal:540, t:["30 min","Fakeaway"]},
+    {n:"Pad Thai, lighter", d:"Half the noodles, double the veg.", ing:["50g dry rice noodles","120g chicken or prawns","1 egg, bean sprouts, shallots","Tamarind paste, fish sauce, a little brown sugar, lime","Crushed peanuts, 1 tbsp"], how:["Soak the noodles in hot water for 8 minutes.","Cook the protein, push it aside, scramble the egg.","Noodles, sauce, sprouts and shallots, toss 2 minutes. Lime and peanuts on top."], p:36, kcal:520, t:["20 min"]},
+    {n:"Meatballs in tomato sauce", d:"Kids love it, freezes well.", ing:["500g lean beef mince (makes 4)","1 egg, garlic, parsley, parmesan","700ml passata, basil","Zucchini noodles or 60g pasta per person"], how:["Mix the mince, egg, garlic, parsley and parmesan. Roll 16 meatballs.","Brown them, passata in, simmer 15 minutes.","Over zoodles or a small serve of pasta."], p:38, kcal:480, t:["Batch","Freezes"]},
+    {n:"Teriyaki salmon and rice", d:"Sticky, sweet, done in 15.", ing:["150g salmon","2 tbsp soy, 1 tbsp honey, 1 tsp grated ginger","Half cup rice","Bok choy, sesame seeds"], how:["Mix soy, honey and ginger.","Salmon skin-down in a hot pan for 4 minutes, flip, sauce in, let it bubble and coat, 2 minutes.","Bok choy steamed, rice, sesame seeds."], p:36, kcal:560, t:["15 min"]},
+    {n:"Chicken fajitas", d:"Build-your-own night.", ing:["150g chicken breast, sliced","1 capsicum, 1 onion, sliced","Fajita seasoning","2 small wholemeal tortillas","Salsa, lettuce, 1 tbsp light sour cream"], how:["Hot pan, chicken and seasoning, 5 minutes.","Capsicum and onion in, 4 minutes.","Fill the tortillas, salsa and sour cream."], p:44, kcal:520, t:["20 min"]},
+    {n:"Beef and vegetable stew", d:"Winter, slow cooker, set and forget.", ing:["600g gravy beef, cubed (makes 4)","Carrot, celery, potato, onion, mushrooms","2 tbsp tomato paste, 500ml beef stock","Thyme, bay leaf"], how:["Brown the beef in batches.","Everything into a slow cooker, low for 8 hours, or a pot on low for 2.5 hours.","Serve with steamed greens."], p:40, kcal:450, t:["Slow cook","Freezes"]},
+    {n:"Tofu and veg stir-fry", d:"Meat-free night that still hits protein.", ing:["200g firm tofu, cubed and patted dry","Mixed stir-fry veg","Garlic, ginger, chilli","Soy, hoisin, 1 tbsp","Half cup rice"], how:["Hot pan, tofu until golden on all sides, 6 minutes, out.","Veg and aromatics, 3 minutes.","Tofu back, sauces in, toss."], p:28, kcal:470, t:["15 min","Meat-free"]},
+    {n:"Snapper in a bag", d:"Steamed in the oven, nothing to wash up.", ing:["160g snapper fillet","Ginger, shallots, chilli","1 tbsp soy, splash of sesame oil","Bok choy, half cup rice"], how:["Fish on a big square of foil, aromatics and soy on top, bok choy beside it.","Fold it into a sealed parcel. 200°C for 15 minutes.","Open at the table, rice on the side."], p:38, kcal:430, t:["20 min","Light"]},
+    {n:"Loaded sweet potato", d:"Jacket potato, filled properly.", ing:["1 medium sweet potato","100g leftover chilli or lean mince with taco spices","Light sour cream, shallots, 20g cheese"], how:["Prick and microwave 8 minutes, or bake at 200°C for 45.","Split, fill with the mince, cheese on, back in for 3 minutes.","Sour cream and shallots on top."], p:30, kcal:480, t:["Uses leftovers"]}],
   snacks:[
-    {n:"Boiled eggs", h:"Boil 6 on Sunday. Two with salt and pepper beats any packet.", t:["Protein"]},
-    {n:"Carrot and cucumber with hummus", h:"Crunch fixes most 'cravings'.", t:["Crunch"]},
-    {n:"Greek yoghurt and berries", h:"Tastes like dessert, isn't.", t:["Sweet fix"]},
-    {n:"Protein shake", h:"With water or milk when you're actually hungry between meals.", t:["Protein"]},
-    {n:"Air-popped popcorn", h:"Big bowl, plain or a pinch of salt. Volume for your mouth, not your gut.", t:["Volume"]},
-    {n:"One apple", h:"If you're not hungry enough to eat an apple, you're not hungry.", t:["The test"]}]
+    {n:"Boiled eggs", d:"Boil 6 on Sunday. Two with salt and pepper beats any packet.", ing:["2 eggs","Salt, pepper or chilli salt"], how:["Boil 8 minutes, into cold water, peel."], p:12, kcal:140, t:["Protein"]},
+    {n:"Carrot and cucumber with hummus", d:"Crunch fixes most cravings.", ing:["1 carrot, half a cucumber, in sticks","3 tbsp hummus"], how:["Cut them on Sunday and keep in water in the fridge, they stay crunchy."], p:5, kcal:160, t:["Crunch"]},
+    {n:"Greek yoghurt and berries", d:"Tastes like dessert, isn't.", ing:["170g tub high-protein yoghurt","Half cup frozen berries"], how:["Berries go a bit syrupy as they thaw. That's the good bit."], p:17, kcal:150, t:["Sweet fix"]},
+    {n:"Protein shake", d:"When you're actually hungry between meals.", ing:["1 scoop protein powder","300ml water or light milk","Ice"], how:["Shake it. Milk if it's replacing a meal, water if it's a snack."], p:25, kcal:130, t:["Protein"]},
+    {n:"Air-popped popcorn", d:"Big bowl, small damage.", ing:["3 cups air-popped popcorn","Pinch of salt or smoked paprika"], how:["Microwave plain kernels in a paper bag, about 2 minutes, or use a popper. No butter."], p:3, kcal:100, t:["Volume"]},
+    {n:"One apple", d:"If you're not hungry enough to eat an apple, you're not hungry.", ing:["1 apple"], how:["Eat it. Wait 15 minutes. Still hungry? Then have a real snack."], p:0, kcal:80, t:["The test"]},
+    {n:"Beef jerky", d:"Salty, chewy, high protein.", ing:["30g beef jerky (low sugar)"], how:["Check the label: under 10g sugar per 100g."], p:14, kcal:90, t:["Protein","Salty fix"]},
+    {n:"Cottage cheese and crackers", d:"Savoury snack with real protein.", ing:["100g cottage cheese","4 wholegrain crackers","Cracked pepper, tomato slices"], how:["Spread, pepper, tomato on top."], p:14, kcal:180, t:["Protein"]},
+    {n:"Tuna on rice cakes", d:"Filling, cheap, quick.", ing:["95g tin flavoured tuna","2 rice cakes"], how:["Tuna on rice cakes. Done."], p:20, kcal:170, t:["Protein"]},
+    {n:"Edamame", d:"Something to pick at while watching TV.", ing:["1 cup frozen edamame in pods","Sea salt, chilli flakes"], how:["Microwave 3 minutes, salt and chilli. Pop the beans out with your teeth."], p:11, kcal:120, t:["Pick-at","Protein"]},
+    {n:"Frozen grapes", d:"Like little sorbet balls.", ing:["1 cup grapes"], how:["Wash, dry, freeze on a tray. Grab a handful."], p:1, kcal:100, t:["Sweet fix"]},
+    {n:"Almonds, a measured handful", d:"Good fat, easy to overdo. Count them.", ing:["20 almonds (about 25g)"], how:["Count them into a small bowl. Never eat from the bag."], p:5, kcal:150, t:["Measured"]},
+    {n:"Protein bar", d:"For the car, the bag or the desk drawer.", ing:["1 protein bar with 20g+ protein and under 5g sugar"], how:["Check the label. Many 'protein bars' are chocolate bars with a gym membership."], p:20, kcal:200, t:["Emergency"]},
+    {n:"Chicken and mustard lettuce wraps", d:"Mini meal that kills hunger dead.", ing:["80g leftover chicken or shaved chicken","3 cos lettuce leaves","Mustard, pickles"], how:["Chicken in the leaves, mustard, pickle, roll."], p:20, kcal:120, t:["Protein","Low carb"]},
+    {n:"Hot chocolate, the cheat", d:"Night-time sweet craving killer.", ing:["250ml light milk","1 heaped tsp cocoa","Sweetener or half a tsp honey","Optional half scoop chocolate protein"], how:["Warm the milk, whisk in cocoa and sweetener."], p:12, kcal:130, t:["Sweet fix","Night"]},
+    {n:"Seaweed snacks", d:"Salty, crunchy, almost nothing in them.", ing:["1 pack roasted seaweed snacks"], how:["Open. Eat. Move on."], p:1, kcal:30, t:["Salty fix"]},
+    {n:"Yoghurt berry bark", d:"Freezer dessert. Snap off a piece.", ing:["500g Greek yoghurt (makes 8 pieces)","1 cup berries","1 tbsp honey"], how:["Spread the yoghurt on a lined tray, berries on top, drizzle honey.","Freeze 3 hours, snap into 8 pieces."], p:6, kcal:80, t:["Sweet fix","Prep ahead"]},
+    {n:"Cheese and apple", d:"Classic for a reason.", ing:["1 light cheese stick or 20g cheddar","1 small apple, sliced"], how:["Slice and eat together."], p:6, kcal:150, t:["Quick"]},
+    {n:"Pickles and olives", d:"For when you want something salty and sharp.", ing:["Handful of dill pickles","6 olives"], how:["Straight from the jar to a small bowl."], p:1, kcal:60, t:["Salty fix"]},
+    {n:"Microwave mug omelette", d:"Ninety-second hot snack.", ing:["2 eggs","Handful of spinach, a little ham, salt and pepper"], how:["Whisk in a sprayed mug. Microwave 45 seconds, stir, 45 more."], p:15, kcal:170, t:["Hot","2 min"]},
+    {n:"Watermelon", d:"Summer staple, mostly water.", ing:["2 big slices watermelon"], how:["Cold from the fridge. Squeeze of lime and mint if you're fancy."], p:1, kcal:90, t:["Volume","Summer"]},
+    {n:"Chocolate protein mousse", d:"Dessert that pays you back.", ing:["170g Greek yoghurt","Half scoop chocolate protein","1 tsp cocoa"], how:["Whisk hard until smooth. Fridge 10 minutes."], p:24, kcal:170, t:["Sweet fix","Protein"]},
+    {n:"Roasted chickpeas", d:"The chip replacement that actually crunches.", ing:["1 tin chickpeas, rinsed and dried (2 serves)","Spray oil, smoked paprika, salt"], how:["Dry them well with a tea towel. Spray, season.","200°C for 30 minutes, shake halfway."], p:7, kcal:160, t:["Crunch","Prep ahead"]},
+    {n:"Cup of soup", d:"Warm, savoury, almost nothing in it.", ing:["1 sachet cup-a-soup or a mug of homemade soup"], how:["Kettle. Mug. Stir. Good for the 3pm slump."], p:2, kcal:70, t:["Hot","Low cal"]}],
+  out:[
+    {n:"Pub: grilled fish or steak", d:"Best pub order there is.", ing:["Ask for salad or veg instead of chips","Sauce on the side"], how:["Grilled barra or a rump. Swap the chips for salad or veg, they always will."], p:45, kcal:600, t:["Pub"]},
+    {n:"Pub: chicken parmi survival", d:"If you have to have the parmi.", ing:["Salad instead of chips","Eat half, take half home"], how:["Ask for the salad swap. Cut it in half when it lands, box the rest. One schooner, not three."], p:45, kcal:700, t:["Pub","Damage control"]},
+    {n:"Maccas: the least bad order", d:"Sometimes it happens.", ing:["McChicken or a cheeseburger","Side salad or nothing","Diet drink or water"], how:["No meal deal. No fries. No upsize. Single burger, water, leave."], p:18, kcal:400, t:["Fast food"]},
+    {n:"KFC: the least bad order", d:"Survival mode.", ing:["2 pieces original, skin off","Corn cob or coleslaw","Water or diet drink"], how:["Pull the skin off. Yes, all of it. Skip the chips and the gravy."], p:35, kcal:400, t:["Fast food"]},
+    {n:"Subway: build it right", d:"Can be good, can be terrible.", ing:["6 inch wholemeal","Chicken breast, turkey or steak","All the salad","Mustard, sweet onion or a little sweet chilli"], how:["No cheese, no mayo, no cookie, no meal deal."], p:30, kcal:420, t:["Fast food"]},
+    {n:"Guzman / Zambrero: burrito bowl", d:"Ditch the tortilla, keep the good stuff.", ing:["Bowl, not burrito","Chicken or steak","Beans, salsa, lettuce","Half rice, no cheese, no sour cream"], how:["The tortilla alone is around 300 calories. Bowl it."], p:40, kcal:550, t:["Mexican"]},
+    {n:"Thai takeaway", d:"Stir-fry over curry.", ing:["Chicken or beef stir-fry with veg","Steamed rice, small","Larb or Thai beef salad if they have it"], how:["Skip the curries (coconut cream) and the fried stuff. Share a rice."], p:35, kcal:550, t:["Asian"]},
+    {n:"Chinese takeaway", d:"Steamed and stir-fried beats battered.", ing:["Chicken with cashews or beef with black bean","Steamed rice","San choy bow or steamed dumplings"], how:["Nothing sweet and sour, nothing battered, no fried rice. Half the rice."], p:35, kcal:600, t:["Asian"]},
+    {n:"Indian takeaway", d:"Tandoori is your friend.", ing:["Tandoori chicken or chicken tikka","Dal or a dry veg curry","Small rice, no naan"], how:["Skip the butter chicken, korma and naan. Raita on the side is fine."], p:45, kcal:600, t:["Indian"]},
+    {n:"Pizza night", d:"Can't avoid it? Manage it.", ing:["Thin crust","Chicken, ham or prawns, plenty of veg","2 slices plus a big salad"], how:["Eat the salad first. Two slices, then the box goes in the fridge."], p:30, kcal:600, t:["Damage control"]},
+    {n:"Servo on a road trip", d:"Long drive, no good options.", ing:["Cold roast chicken or a sandwich with protein","Beef jerky, nuts (small pack), banana","Water or Coke Zero"], how:["Walk past the pie warmer. Don't look at the sausage rolls. They can sense weakness."], p:30, kcal:450, t:["Road trip"]},
+    {n:"Bakery", d:"Hardest place in Australia to stay on plan.", ing:["Salad roll with ham or chicken","Or a small wholemeal roll with egg"], how:["Pies and sausage rolls are 400 to 600 calories of pastry. Order the roll."], p:22, kcal:400, t:["Damage control"]},
+    {n:"Sushi train", d:"Can be great if you pick well.", ing:["Sashimi plates","Salmon or tuna nigiri","Edamame, miso soup"], how:["Avoid anything tempura, crunchy or covered in mayo. Count the plates, stop at 5 or 6."], p:35, kcal:500, t:["Asian"]},
+    {n:"Kebab shop", d:"Late night danger zone.", ing:["Chicken or lamb HSP? No. Get the plate.","Meat, salad, tabouli, garlic sauce on the side"], how:["Plate with salad, no chips, no bread, sauce on the side."], p:45, kcal:600, t:["Late night"]},
+    {n:"Café brunch", d:"Weekend catch-up without undoing the week.", ing:["Eggs any way on one slice of toast","Side of smoked salmon, spinach or mushrooms","Long black or a skim flat white"], how:["Skip the hollandaise, the big brekkie and the banana bread."], p:30, kcal:450, t:["Café"]},
+    {n:"Footy, cricket or the races", d:"Day out, big temptations.", ing:["Eat a proper meal before you go","One hot chicken roll or a burger, no chips","Water between drinks"], how:["Decide your drinks before you go and stick to it. Light beer counts."], p:30, kcal:600, t:["Event"]},
+    {n:"BBQ at a mate's", d:"Easiest one to win.", ing:["1 sausage in bread or 2 without","Steak or chicken if it's going","Salads, go heavy"], how:["Fill half your plate with salad first. Skip the dips and chips table."], p:35, kcal:600, t:["Social"]},
+    {n:"Work drinks", d:"The calories you forget about.", ing:["Light beer, soda water or vodka soda lime","Eat dinner before or straight after"], how:["Every second drink is water. Leave before the late-night kebab idea arrives."], p:0, kcal:300, t:["Social"]},
+    {n:"Christmas and family dinners", d:"One day doesn't ruin you. A week does.", ing:["Roast meat and veg, plenty","One dessert, small"], how:["Enjoy the day. Back on plan at breakfast the next morning. No 'starting Monday'."], p:45, kcal:900, t:["Holidays"]},
+    {n:"Movie night out", d:"The candy bar is a trap.", ing:["Water or Coke Zero","Small popcorn, shared"], how:["Eat dinner before you go so you're not starving in there."], p:2, kcal:250, t:["Social"]}]
 };
 const SWAPS = [
-  ["Packet of chips","Big bowl of air-popped popcorn"],
-  ["Chocolate block","2 squares of dark choc, or frozen berries with yoghurt"],
-  ["Soft drink","Soda water, ice, fresh lime"],
-  ["Ice cream","Frozen Greek yoghurt and berry bark"],
+  ["Packet of chips","Big bowl of air-popped popcorn or roasted chickpeas"],
+  ["Chocolate block","2 squares of dark chocolate, or frozen berries with yoghurt"],
+  ["Soft drink","Soda water, ice and fresh lime, or a Coke Zero"],
+  ["Ice cream","Frozen yoghurt berry bark"],
   ["Uber Eats","15-minute stir-fry. You're a chef, act like one"],
-  ["Biscuits with a cuppa","Cuppa with a boiled egg or a handful of almonds"],
-  ["Late night toast","Glass of water and go to bed"]
+  ["Biscuits with a cuppa","Cuppa with a boiled egg or 10 almonds"],
+  ["Late night toast","Glass of water and go to bed"],
+  ["Meat pie","Chicken and salad wrap"],
+  ["Sausage roll","Boiled eggs and a piece of fruit"],
+  ["Full-cream latte","Long black, or a skim flat white"],
+  ["Iced coffee from the servo","Cold brew with light milk"],
+  ["Fried rice","Cauliflower rice with egg, or half rice, half veg"],
+  ["White bread","Wholegrain or sourdough, one slice"],
+  ["Mayo","Light Greek yoghurt with lemon and garlic"],
+  ["Sour cream","Greek yoghurt"],
+  ["Creamy pasta sauce","Tomato-based sauce"],
+  ["Beer","Light beer, or every second one a soda water"],
+  ["Wine every night","Two alcohol-free nights a week, then three"],
+  ["Lollies","Frozen grapes"],
+  ["Muesli bar","Protein bar with under 5g sugar"],
+  ["Doughnut at work","Protein bar from the desk drawer"],
+  ["Corn chips and dip","Carrot, cucumber and capsicum with salsa"],
+  ["Hot chips with dinner","Roast baby potatoes or a big salad"],
+  ["Fruit juice","The actual fruit"],
+  ["Cereal from the box","Weet-Bix or oats with protein milk"],
+  ["Big bowl of pasta","60g pasta, double the sauce and veg"],
+  ["Dessert after dinner","Chocolate protein mousse or a hot cocoa made with light milk"],
+  ["Fried chicken","Oven-baked crumbed chicken with panko"],
+  ["Burger and chips","Burger with a side salad, chips skipped"],
+  ["Eating in front of the TV","Eating at the table, phone away, then the TV"]
 ];
 
 /* ---------- state ---------- */
@@ -705,14 +871,15 @@ function renderTrain(){
   document.getElementById("week").innerHTML = order.map(d=>`<button class="wd ${d===dow?"today":""} ${d===selDow?"sel":""}" onclick="selDow=${d};renderTrain()">${names[d]}<b>${PLAN[d].name.split(" ")[0]}</b></button>`).join("");
   const p=PLAN[selDow], isToday=selDow===dow, w=isToday ? (S.workouts[day] ||= {}) : {};
   const last = S.bench[S.bench.length-1];
-  let html = `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div></div>${isToday&&dayRec(day).done.workout?'<span class="tag ok">Done</span>':""}</div><div style="margin-top:12px">`;
+  let html = `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div><div class="sm mu" style="margin-top:4px">${p.focus}</div></div>${isToday&&dayRec(day).done.workout?'<span class="tag ok">Done</span>':""}</div><div style="margin-top:12px">`;
   p.items.forEach((ex,i)=>{
     const sets = w[i]?.sets || [];
     let sug = "";
-    if(ex.w){ const lastFor = [...S.bench].reverse().find(b=>b.reps===ex.r); if(lastFor) sug = lastFor.complete ? `Last: ${lastFor.kg}kg, all sets. Go ${lastFor.kg+2.5}kg.` : `Last: ${lastFor.kg}kg. Beat it.` }
-    html += `<div class="ex"><div class="row between"><b>${ex.n}</b><span class="pill">${ex.s} × ${ex.r}</span></div><div class="tip">${ex.tip}</div>`;
-    if(ex.w) html += `<div class="wt"><input type="number" inputmode="decimal" step="2.5" placeholder="kg" value="${w[i]?.kg??""}" ${isToday?"":"disabled"} onchange="setKg(${i},this.value)"><span class="sm mu">${sug||"Log your working weight"}</span></div>`;
-    html += `<div class="sets">${Array.from({length:ex.s},(_,k)=>`<button class="set ${sets[k]?"on":""}" ${isToday?`onclick="tapSet(${i},${k})"`:"disabled"}>${ex.s===10?k+1:ex.s===1?"✓":k+1}</button>`).join("")}</div></div>`;
+    if(ex.w){ const lastFor = [...S.bench].reverse().find(b=>b.reps===ex.r); if(lastFor) sug = lastFor.complete ? `Last time: ${lastFor.kg}kg and you finished every set. Try ${lastFor.kg+2.5}kg today.` : `Last time: ${lastFor.kg}kg but you missed some reps. Stay at ${lastFor.kg}kg and finish every set.` }
+    const amt = ex.s===1 ? ex.r : ex.s===10&&/up to/.test(ex.r) ? `10 rounds, ${ex.r}` : `${ex.s} sets of ${ex.r}`;
+    html += `<div class="ex"><div class="row between" style="gap:8px;align-items:flex-start"><b>${ex.n}</b><span class="pill" style="white-space:nowrap">${amt}</span></div>${ex.rest?`<div class="xs mu" style="margin-top:3px">Rest ${ex.rest>=60?(ex.rest%60?`${Math.floor(ex.rest/60)} min ${ex.rest%60} sec`:`${ex.rest/60} min`):`${ex.rest} sec`} between sets</div>`:""}<ol class="howto">${ex.how.map(x=>`<li>${x}</li>`).join("")}</ol><div class="tip">👉 ${ex.cue}</div>`;
+    if(ex.w) html += `<div class="wt"><input type="number" inputmode="decimal" step="2.5" placeholder="kg" value="${w[i]?.kg??""}" ${isToday?"":"disabled"} onchange="setKg(${i},this.value)"><span class="sm mu">${sug||"Type the weight you're lifting, in kg"}</span></div>`;
+    html += `<div class="sets">${Array.from({length:ex.s},(_,k)=>`<button class="set ${sets[k]?"on":""}" ${isToday?`onclick="tapSet(${i},${k})" aria-label="Set ${k+1} done"`:"disabled"}>${ex.s===10?k+1:ex.s===1?"✓":k+1}</button>`).join("")}</div></div>`;
   });
   html += `</div>${isToday?`<button class="btn fire" style="margin-top:6px" onclick="finishWorkout()">Finish session</button>`:""}</div>`;
   document.getElementById("session").innerHTML = html;
@@ -721,7 +888,7 @@ function renderTrain(){
 function tapSet(i,k){
   const {day}=nowParts(), w=S.workouts[day] ||= {}; w[i] ||= {sets:[]};
   w[i].sets[k] = !w[i].sets[k]; save(); renderTrain(); buzz();
-  if(w[i].sets[k]) startRest();
+  if(w[i].sets[k]){ const r=PLAN[nowParts().dow].items[i]?.rest; if(r) startRest(r) }
 }
 function setKg(i,v){ const {day}=nowParts(), w=S.workouts[day] ||= {}; w[i] ||= {sets:[]}; w[i].kg = parseFloat(v)||null; save() }
 function finishWorkout(){
@@ -734,10 +901,10 @@ function finishWorkout(){
   buzz(); renderTrain();
 }
 let restT;
-function startRest(){
-  clearInterval(restT); let s=90;
+function startRest(sec){
+  clearInterval(restT); let s=sec||90;
   const el=document.getElementById("toast"); el.className="toast on";
-  const tick=()=>{ el.innerHTML=`⏱ Rest ${s}s <span class="mu sm" style="float:right" onclick="clearInterval(restT);document.getElementById('toast').className='toast'">skip</span>`; if(s--<=0){ clearInterval(restT); el.textContent="Rest's over. Back under it."; buzz(); setTimeout(()=>el.className="toast",2500) } };
+  const tick=()=>{ el.innerHTML=`⏱ Rest ${s}s <span class="mu sm" style="float:right" onclick="clearInterval(restT);document.getElementById('toast').className='toast'">skip</span>`; if(s--<=0){ clearInterval(restT); el.textContent="Rest's over. Next set."; buzz(); setTimeout(()=>el.className="toast",2500) } };
   tick(); restT=setInterval(tick,1000);
 }
 function renderBench(){
@@ -757,13 +924,19 @@ function lineChart(vals, labels, lowerIsBetter, goal){
 }
 
 /* ---------- eat ---------- */
-let eatTab="breakfast";
+let eatTab="breakfast", eatOpen=null;
 function renderEat(){
-  const tabs=[["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snacks","Approved snacks"],["swaps","Swaps"]];
-  document.getElementById("eatSeg").innerHTML = tabs.map(([k,l])=>`<button class="${k===eatTab?"on":""}" onclick="eatTab='${k}';renderEat()">${l}</button>`).join("");
+  const tabs=[["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snacks","Snacks"],["out","Eating out"],["swaps","Swaps"]];
+  document.getElementById("eatSeg").innerHTML = tabs.map(([k,l])=>`<button class="${k===eatTab?"on":""}" onclick="eatTab='${k}';eatOpen=null;renderEat()">${l} <span class="cnt">${k==="swaps"?SWAPS.length:MEALS[k].length}</span></button>`).join("");
   const {day}=nowParts(), r=dayRec(day);
-  if(eatTab==="swaps"){ document.getElementById("eatList").innerHTML = SWAPS.map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join(""); return }
-  document.getElementById("eatList").innerHTML = MEALS[eatTab].map(m=>`<div class="meal"><b>${m.n}</b><div class="how">${m.h}</div><div class="row between"><div>${m.t.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${eatTab!=="snacks"?(r.done[eatTab]?`<span class="tag ok">Logged</span>`:`<button class="btn sm fire" onclick="logMeal('${eatTab}')">Log it</button>`):""}</div></div>`).join("");
+  if(eatTab==="swaps"){ document.getElementById("eatList").innerHTML = `<p class="sm mu" style="margin:0 0 10px">Left is what you want. Right is what you have instead.</p>`+SWAPS.map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join(""); return }
+  const canLog = ["breakfast","lunch","dinner"].includes(eatTab);
+  const intro = eatTab==="out" ? `<p class="sm mu" style="margin:0 0 10px">You'll eat out sometimes. Here's what to order so it doesn't undo the week.</p>` : eatTab==="snacks" ? `<p class="sm mu" style="margin:0 0 10px">Only if you're actually hungry. Bored doesn't count.</p>` : "";
+  document.getElementById("eatList").innerHTML = intro + MEALS[eatTab].map((m,i)=>{const open=eatOpen===i;
+    const mac=[m.p?`${m.p}g protein`:"",m.kcal?`about ${m.kcal} cal`:""].filter(Boolean).join(" · ");
+    return `<div class="meal ${open?"open":""}"><button class="mhead" onclick="eatOpen=${open?"null":i};renderEat()" aria-expanded="${open}"><span><b>${m.n}</b><span class="how">${m.d}</span></span><span class="chev">${open?"−":"+"}</span></button>
+    ${open?`<div class="recipe"><div class="xs mu rh">${eatTab==="out"?"Order":"You need"}</div><ul>${m.ing.map(x=>`<li>${x}</li>`).join("")}</ul><div class="xs mu rh">${eatTab==="out"?"How to play it":"How to make it"}</div><ol>${m.how.map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}
+    <div class="row between" style="margin-top:8px;gap:8px;align-items:flex-end"><div style="display:flex;flex-wrap:wrap;gap:4px 0">${mac?`<span class="pill hot">${mac}</span>`:""}${m.t.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${canLog?(r.done[eatTab]?`<span class="tag ok">Logged</span>`:`<button class="btn sm fire" style="flex:none" onclick="logMeal('${eatTab}')">Log it</button>`):""}</div></div>`}).join("");
 }
 function logMeal(k){ const {day}=nowParts(); dayRec(day).done[k]=Date.now(); save(); toast(fill(fresh(ROASTS.done),{task:S.settings.tasks.find(t=>t.id===k).label}),"good"); renderEat(); buzz() }
 
