@@ -79,6 +79,20 @@ section.view.on{display:block}
 .jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .jgrid.two{grid-template-columns:1fr 1fr}
 .jgrid .btn{margin:0}
+.achips{display:flex;flex-wrap:wrap;gap:6px}
+.ach{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:99px;background:var(--s2);border:1px solid var(--line);font-weight:700;font-size:13px;color:inherit}
+.ach.on{border-color:var(--amber);background:rgba(255,159,26,.14)}
+.daybtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.daybtns .btn{margin:0;font-size:14px}
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 14px}
+.wk7 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:11px;font-weight:700;color:inherit;min-height:66px}
+.wk7 button b{font-size:15px}
+.wk7 button .ic{font-size:13px;line-height:1.2;min-height:16px}
+.wk7 button.on{border-color:var(--amber);background:rgba(255,159,26,.14)}
+.alist{display:flex;flex-direction:column;gap:6px;margin:8px 0 2px}
+.arow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:14px}
+.arow .x{margin-left:auto;background:none;border:0;color:var(--mu);font-size:18px;padding:0 4px}
+.also{font-size:12.5px;color:var(--mu);margin:6px 2px 0}
 .swapcard select{width:100%}
 .tmeta{font-size:12px;color:var(--mu)}
 .tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:var(--s2);color:var(--mu);white-space:nowrap}
@@ -421,6 +435,9 @@ select{appearance:none;-webkit-appearance:none}
 </div>
 
 <!-- CHECK-IN MODAL -->
+<div class="modal" id="mAct" onclick="if(event.target===this)closeM('mAct')">
+  <div class="sheet"><div class="grab"></div><div id="actBody"></div></div>
+</div>
 <div class="modal" id="mJob" onclick="if(event.target===this)closeM('mJob')">
   <div class="sheet"><div class="grab"></div><div id="jobBody"></div></div>
 </div>
@@ -956,6 +973,77 @@ const XPLAN = {
     {n:"Short easy walk, only if you're up to it", s:1, r:"10 minutes", rest:0, how:["Slow pace, fresh air, back home."], cue:"Feeling rough? Skip it and rest. That's the right call today."}
   ]}
 };
+/* ---------- real life activities: golf, shopping, whatever the day turns into ---------- */
+const ACTS = {
+  golf18:{label:"Golf, 18 holes walking", icon:"⛳", covers:["walk","workout"], start:"06:30", mins:270, toast:"18 holes on foot. That's your walk and your session. Carry the bag, skip the pie at the turn."},
+  golf9:{label:"Golf, 9 holes walking", icon:"⛳", covers:["walk"], start:"06:30", mins:135, toast:"Nine holes walking. That's your walk sorted. Session still stands, so don't get excited."},
+  golfcart:{label:"Golf in a cart", icon:"🛺", covers:[], start:"06:30", mins:240, toast:"A cart. You sat in a little car for four hours and hit a ball now and then. Walk and session still stand."},
+  shop:{label:"Shopping on my feet", icon:"🛍️", covers:["walk"], start:"10:00", mins:120, toast:"Walking the shops counts as your walk. Walking past the food court counts as a win. Walking into it doesn't."},
+  walk:{label:"Long walk or hike", icon:"🥾", covers:["walk"], start:"07:00", mins:60, toast:"Long walk logged. That's your walk done, legend."},
+  yard:{label:"Yard work or a big clean", icon:"🧹", covers:["walk"], start:"08:00", mins:90, toast:"Yard work counts as your walk. Mow it like you mean it."},
+  swim:{label:"Swim", icon:"🏊", covers:["workout"], start:"07:00", mins:45, toast:"Swim counts as your session. Floating doesn't. You know the difference."},
+  bike:{label:"Bike ride", icon:"🚴", covers:["walk","workout"], start:"07:00", mins:60, toast:"Bike ride covers the walk and the session. Pedal like the bakery's behind you."},
+  sport:{label:"Sport or a kick around", icon:"⚽", covers:["workout"], start:"16:00", mins:60, toast:"Sport counts as your session. Run for the ball, don't wait for it to come to you."},
+  other:{label:"Something else", icon:"✨", covers:["walk"], start:"09:00", mins:60, toast:"Logged. It counts. Don't make me regret it."}
+};
+const COVERS = [["walk","Walk"],["workout","Session"]];
+const coverTxt = c => !c.length ? "nothing, it's just logged" : c.map(x=>x==="walk"?"your walk":"your session").join(" and ");
+const dayActs = d => (S.days[d]||{}).acts || [];
+const sessionAct = d => dayActs(d).find(a=>(a.covers||[]).includes("workout"));
+const planLabel = d => { const a=sessionAct(d); return a ? a.label : planOf(planKey(d)).name };
+const shortDay = (d,today) => d===today ? "Today" : d===addDays(today,1) ? "Tmrw" : new Date(d+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short"});
+let actF=null;
+function openLog(){ const {day}=nowParts(); actF={mode:"log", k:null, covers:[], days:[day], due:nowHM(), sel:day}; renderAct(); openM("mAct") }
+function openPlan(d){ const {day}=nowParts(); actF={mode:"plan", k:null, covers:[], days:[d||day], due:"", sel:d||day}; renderAct(); openM("mAct") }
+function actPick(k){ const a=ACTS[k]; actF.k=k; actF.covers=[...a.covers]; if(actF.mode==="plan") actF.due=a.start; renderAct() }
+function actCover(c){ const i=actF.covers.indexOf(c); i<0?actF.covers.push(c):actF.covers.splice(i,1); renderAct() }
+function actDay(d){ const i=actF.days.indexOf(d); i<0?actF.days.push(d):actF.days.length>1&&actF.days.splice(i,1); renderAct() }
+function planSel(d){ actF.sel=d; if(!actF.k) actF.days=[d]; renderAct() }
+function setTypeFor(d,k){
+  const {day}=nowParts();
+  if(d===day){ setDayType(k); renderAct(); return }
+  const r=dayRec(d); r.type = r.type===k ? null : k; save(); renderAct(); renderToday();
+  toast(r.type ? `${shortDay(d,day)}: ${DAYTYPES[k].label.toLowerCase()}. Locked in.` : `${shortDay(d,day)} back to a normal day.`,"good");
+}
+function removeAct(d,id){ const r=S.days[d]; if(!r||!r.acts) return; r.acts=r.acts.filter(a=>a.id!==id); if(r.done) delete r.done[id]; if(r.over) delete r.over[id]; if(r.skip) delete r.skip[id]; save(); renderToday(); if(document.getElementById("mAct").classList.contains("on")) renderAct() }
+function saveAct(){
+  if(!actF.k){ toast("Pick what you're doing first.","fire"); return }
+  const a=ACTS[actF.k], {day}=nowParts(), log=actF.mode==="log";
+  const label=(actF.k==="other" ? (document.getElementById("actName").value||"").trim() : "") || a.label;
+  const t=document.getElementById("actTime").value;
+  const start=/^\d\d:\d\d$/.test(t) ? t : (log ? nowHM() : a.start);
+  actF.days.forEach((d,i)=>{
+    const r=dayRec(d), id="a"+Date.now().toString(36)+i;
+    (r.acts ||= []).push({id, k:actF.k, label, icon:a.icon, covers:[...actF.covers], start, due: log ? start : addMin(start,a.mins)});
+    if(log) r.done[id]=Date.now();
+  });
+  save(); renderToday(); if(typeof renderTrain==="function" && curView==="train") renderTrain(); buzz();
+  if(log){ closeM("mAct"); const same=actF.covers.slice().sort().join()===a.covers.slice().sort().join(); toast(same && actF.k!=="other" ? a.toast : actF.covers.length ? `${label} logged. Counts as ${coverTxt(actF.covers)}. Fair play.` : `${label} logged. Walk and session still stand, so don't get comfy.`, actF.covers.length?"good":"fire") }
+  else { toast(actF.days.length>1 ? `${label} added to ${actF.days.length} days. The roasts will follow it.` : `${label} planned. Counts as ${coverTxt(actF.covers)}.`, "good"); actF.k=null; actF.covers=[]; actF.days=[actF.sel]; renderAct() }
+}
+function renderAct(){
+  const {day}=nowParts(), f=actF, log=f.mode==="log", week=Array.from({length:7},(_,i)=>addDays(day,i));
+  const chips=Object.entries(ACTS).map(([k,v])=>`<button class="ach ${f.k===k?"on":""}" onclick="actPick('${k}')">${v.icon} ${v.label}</button>`).join("");
+  const form = `<div class="xs mu rh" style="margin:14px 0 6px">${log?"What did you do?":"Add an activity"}</div><div class="achips">${chips}</div>
+  ${f.k==="other"?`<div class="field" style="margin-top:10px"><label>What is it?</label><input id="actName" placeholder="e.g. Christmas shopping, beach with the kids"></div>`:""}
+  ${f.k?`<div class="xs mu rh" style="margin:14px 0 6px">Counts as</div><div class="achips">${COVERS.map(([c,l])=>`<button class="ach ${f.covers.includes(c)?"on":""}" onclick="actCover('${c}')">${f.covers.includes(c)?"✓ ":""}${l}</button>`).join("")}</div>
+  <p class="xs mu" style="margin:6px 2px 0">${f.covers.length?`Replaces ${coverTxt(f.covers)} for the day.`:"Covers nothing. Your walk and session stay on the list."}</p>
+  ${log?"":`<div class="xs mu rh" style="margin:14px 0 6px">Which days</div><div class="achips">${week.map(d=>`<button class="ach ${f.days.includes(d)?"on":""}" onclick="actDay('${d}')">${shortDay(d,day)} ${new Date(d+"T12:00:00").getDate()}</button>`).join("")}</div>`}
+  <div class="row" style="gap:8px;margin-top:14px;align-items:center"><span class="sm mu" style="flex:none">${log?"Finished around":"Starting around"}</span><input type="time" id="actTime" value="${f.due||ACTS[f.k].start}" style="flex:1"></div>
+  <button class="btn fire" style="margin-top:14px" onclick="saveAct()">${log?"Log it":f.days.length>1?`Add to ${f.days.length} days`:"Add it"}</button>`:""}`;
+  if(log){
+    document.getElementById("actBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">Log something you did</div><p class="sm mu" style="margin:0">Golf, a big walk round the shops, whatever. If it covers your walk or session, those come off the list.</p>${form}`;
+    return;
+  }
+  const r=S.days[f.sel]||{}, acts=r.acts||[], tsel=r.type||"";
+  document.getElementById("actBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">Plan ahead</div><p class="sm mu" style="margin:0 0 12px">Set up the next week around your life. The app and the roasts follow whatever you put here.</p>
+  <div class="wk7">${week.map(d=>{ const x=S.days[d]||{}, ic=(DAYTYPES[x.type]&&x.type!=="normal"?DAYTYPES[x.type].icon:"")+(x.acts||[]).map(a=>a.icon).join(""); return `<button class="${d===f.sel?"on":""}" onclick="planSel('${d}')">${shortDay(d,day)}<b>${new Date(d+"T12:00:00").getDate()}</b><span class="ic">${ic||"·"}</span></button>` }).join("")}</div>
+  <div class="card" style="margin:0;padding:14px"><div class="h2 disp" style="margin:0 0 8px;font-size:17px">${new Date(f.sel+"T12:00:00").toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"short"})}</div>
+  <div class="achips">${Object.entries(DAYTYPES).map(([k,v])=>`<button class="ach ${tsel===k?"on":""}" onclick="setTypeFor('${f.sel}','${k}')">${v.icon} ${v.label}</button>`).join("")}</div>
+  ${acts.length?`<div class="alist">${acts.map(a=>`<div class="arow"><span style="font-size:18px">${a.icon}</span><span><b>${esc(a.label)}</b><span class="dsub" style="display:block">${fmtTime(a.start)}, counts as ${coverTxt(a.covers||[])}</span></span><button class="x" onclick="removeAct('${f.sel}','${a.id}')" aria-label="Remove">✕</button></div>`).join("")}</div>`:`<p class="xs mu" style="margin:10px 0 0">Nothing planned. Add golf, shopping or anything else below.</p>`}
+  <p class="xs mu" style="margin:10px 0 0">Session: ${esc(planLabel(f.sel))}</p></div>
+  ${form}`;
+}
 const addMin = (t,n) => { const m=Math.max(0,Math.min(1439,toMin(t)+n)); return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0") };
 const nowHM = () => { const {mins}=nowParts(); return String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0") };
 const graceMin = () => S.settings.timing==="exact" ? 0 : 60;
@@ -968,6 +1056,10 @@ function effTasks(d){
   if(type==="crook"){ ts=ts.filter(t=>!["walk","weigh","weekly"].includes(t.kind)); ts.forEach(t=>{ if(t.id==="workout") t.label="Easy stretch" }) }
   if(type==="out") ts.forEach(t=>{ if(t.id==="workout" && toMin(t.due)>1050) t.due="17:30"; if(t.id==="dinner"){ t.label="Eat out, order smart"; t.due="21:30" } if(t.id==="checkin") t.due="21:40" });
   if(type==="away"){ ts=ts.filter(t=>t.kind!=="weigh"); ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Get your steps in"; t.due="19:00" } if(t.id==="workout") t.label="Hotel room session" }) }
+  const acts=(r.acts||[]).filter(a=>(a.covers||[]).length), cov=new Set(acts.flatMap(a=>a.covers));
+  if(cov.has("walk")) ts=ts.filter(t=>t.kind!=="walk");
+  if(cov.has("workout")) ts=ts.filter(t=>t.id!=="workout");
+  acts.forEach(a=>ts.push({id:a.id, label:a.label, due:a.due||"12:00", kind:a.covers.includes("workout")?"workout":"walk", icon:a.icon, isAct:1}));
   ts.forEach(t=>{ if(over[t.id]){ t.due=over[t.id]; t.moved=1 } if(skip[t.id]) t.skip=skip[t.id] });
   return ts.sort((a,b)=>toMin(a.due)-toMin(b.due));
 }
@@ -990,6 +1082,8 @@ function renderDayCard(){
   } else {
     el.innerHTML=`<button class="daychip" onclick="pickDayOpen=true;renderToday()"><span style="font-size:20px">${dt.icon}</span><span class="grow"><b>${dt.label}</b><span class="dsub" style="display:block">${dt.sub}</span></span><span class="xs" style="color:var(--amber);font-weight:800">Change</span></button>`;
   }
+  const extra=dayActs(day).filter(a=>!(a.covers||[]).length);
+  el.innerHTML += `<div class="daybtns"><button class="btn" onclick="openLog()">➕ Log something I did</button><button class="btn" onclick="openPlan()">📅 Plan ahead</button></div>${extra.length?`<div class="also">Also today: ${extra.map(a=>`${a.icon} ${esc(a.label)} <button class="xs mu" style="background:none;border:0;padding:0 4px" onclick="removeAct('${day}','${a.id}')">✕</button>`).join(", ")}</div>`:""}`;
 }
 let jobId=null, pickDayOpen=false;
 const SKIP_WHY=["Crook or sore","Flat out busy","Life got in the way","Did it another way"];
@@ -1005,7 +1099,8 @@ function openJob(id){
   ${t.moved?`<button class="btn sm" style="margin-top:8px;width:100%" onclick="resetJob()">Back to the usual time (${fmtTime(usual?usual.due:t.due)})</button>`:""}
   <div class="xs mu rh" style="margin:16px 0 6px">Skip it today</div>
   <div class="jgrid two">${SKIP_WHY.map(w=>`<button class="btn sm" onclick="skipJob('${w}')">${w}</button>`).join("")}</div>
-  <p class="sm mu" style="margin:10px 0 0">A skip with a reason won't get you roasted or break your streak, but it shows in your history. Be honest.</p>`}`;
+  <p class="sm mu" style="margin:10px 0 0">A skip with a reason won't get you roasted or break your streak, but it shows in your history. Be honest.</p>`}
+  ${t.isAct?`<button class="btn sm" style="margin-top:12px;width:100%" onclick="closeM('mJob');removeAct('${day}','${t.id}')">Plans changed, take it off today (walk and session come back)</button>`:""}`;
   openM("mJob");
 }
 function jobDone(msg,kind){ closeM("mJob"); save(); renderToday(); if(msg) toast(msg,kind||"good"); buzz() }
@@ -1016,10 +1111,12 @@ function skipJob(w){ const {day}=nowParts(), r=dayRec(day); (r.skip ||= {})[jobI
   jobDone(n>=3?"That's three skips today. That's not life getting in the way, mate. That's you.":n===2?`Skipped: ${w.toLowerCase()}. Two today. Watch that.`:`Fair enough. Skipped: ${w.toLowerCase()}. Don't make a habit of it.`, n>=2?"fire":"good") }
 function unskipJob(){ const {day}=nowParts(), r=dayRec(day); if(r.skip) delete r.skip[jobId]; jobDone("Back on the list. Good man.") }
 function swapPlan(v){ const {day}=nowParts(), r=dayRec(day); r.plan=v===""?null:(isNaN(+v)?v:+v); S.workouts[day]={}; save(); renderTrain(); renderToday(); toast(`Today's session is now ${todayPlan().name}.`,"good") }
-function todaySync(){
-  const {day}=nowParts(), t=dayType(day), dt=DAYTYPES[t], s=S.settings;
-  return {day, type:t, tasks:reqTasks(day).map(x=>({id:x.id,label:x.label,due:x.due,kind:x.kind,moved:x.moved?1:0})), maxHeat:Math.min(s.maxHeat, dt.heat||5), spots:dt.spots ?? s.spots, patrol:dt.patrol===false?false:s.patrol};
+function daySync(day){
+  const t=dayType(day), dt=DAYTYPES[t], s=S.settings;
+  return {day, type:t, plan:planLabel(day), tasks:reqTasks(day).map(x=>({id:x.id,label:x.label,due:x.due,kind:x.kind,moved:x.moved?1:0})), maxHeat:Math.min(s.maxHeat, dt.heat||5), spots:dt.spots ?? s.spots, patrol:dt.patrol===false?false:s.patrol};
 }
+const todaySync = () => daySync(nowParts().day);
+function aheadSync(){ const {day}=nowParts(), out={}; for(let i=1;i<=7;i++){ const d=addDays(day,i), r=S.days[d]; if(r && (r.type || (r.acts||[]).length || (r.plan!=null && r.plan!==""))) out[d]=daySync(d) } return out }
 
 function kgSeries(){ const m={}; for(const c of S.checkins) if(c.kg) m[c.date]=c.kg; for(const [d,k] of Object.entries(S.weights||{})) if(k) m[d]=k; return Object.keys(m).sort().map(d=>({date:d,kg:m[d]})) }
 function latestKg(){ const a=kgSeries(); return a.length ? a.at(-1).kg : null }
@@ -1061,7 +1158,7 @@ function renderToday(){
   document.getElementById("sDone").textContent = `${dn}/${tasks.length}`;
   document.getElementById("sBeat").textContent = r.beat||0;
   document.getElementById("sCaved").textContent = r.caves||0;
-  document.getElementById("planName").textContent = tp.name;
+  document.getElementById("planName").textContent = planLabel(day);
   const h = currentHeat();
   [...document.querySelectorAll("#heatBar i")].forEach((el,i)=>el.classList.toggle("on", i<h.lvl));
   document.getElementById("heatName").textContent = h.lvl ? ROASTS.tiers[h.lvl-1] : (dn===tasks.length ? "Untouchable" : "Calm before the storm");
@@ -1071,7 +1168,7 @@ function renderToday(){
   let q;
   if(dn===tasks.length) q = fresh(ROASTS.alldone);
   else if(h.lvl) q = fill(h.lvl>=3 && ROASTS.task[h.t.kind] && Math.random()<.3 ? fresh(ROASTS.task[h.t.kind]) : fresh(ROASTS.overdue[h.lvl]), {task:h.t.label, late:fmtLate(h.late), streak:st, caves:r.caves});
-  else q = fill(fresh(ROASTS.morning), {plan:tp.name, streak:st});
+  else q = fill(fresh(ROASTS.morning), {plan:planLabel(day), streak:st});
   if(!yc && dn<tasks.length) q += " " + ROASTS.grudge[new Date().getDate()%ROASTS.grudge.length];
   hq.textContent=q; }
   
@@ -1085,7 +1182,8 @@ function renderToday(){
   renderArm();
 }
 function toggleTask(id){
-  const {day}=nowParts(), r=dayRec(day), t=S.settings.tasks.find(x=>x.id===id);
+  const {day}=nowParts(), r=dayRec(day), t=S.settings.tasks.find(x=>x.id===id) || effTasks(day).find(x=>x.id===id);
+  if(!t) return;
   if(id==="workout" && !r.done[id]){ go("train"); toast("Tick your sets. Finish the session and it ticks itself.","fire"); return }
   if(t.act==="weigh" && !r.done[id]){ openWeigh(); return }
   if(t.act==="checkin" && !r.done[id]){ openEve(); return }
@@ -1103,7 +1201,9 @@ function renderTrain(){
   const isToday=selDow===dow, p=isToday?todayPlan():PLAN[selDow], w=isToday ? (S.workouts[day] ||= {}) : {};
   const last = S.bench[S.bench.length-1];
   const pk=planKey(day), sel=(S.days[day]||{}).plan;
-  let html = isToday ? `<div class="card swapcard"><div class="xs mu" style="margin-bottom:6px">Not feeling ${esc(p.name)} today? Swap it.</div><select onchange="swapPlan(this.value)"><option value="" ${sel==null||sel===""?"selected":""}>Planned for today</option>${order.map(d=>`<option value="${d}" ${sel===d?"selected":""}>${names[d]}: ${PLAN[d].name}</option>`).join("")}${Object.entries(XPLAN).map(([k,v])=>`<option value="${k}" ${sel===k?"selected":""}>${v.name}</option>`).join("")}</select></div>` : "";
+  const sa=isToday && sessionAct(day);
+  let html = sa ? `<div class="card swapcard"><div class="h2 disp" style="margin:0 0 4px;font-size:17px">${sa.icon} Today's session is ${esc(sa.label)}</div><div class="sm mu">Tick it on the Today screen when you're done. The gym plan's below if you want extra, but it's not on the list today.</div></div>` : "";
+  html += isToday && !sa ? `<div class="card swapcard"><div class="xs mu" style="margin-bottom:6px">Not feeling ${esc(p.name)} today? Swap it.</div><select onchange="swapPlan(this.value)"><option value="" ${sel==null||sel===""?"selected":""}>Planned for today</option>${order.map(d=>`<option value="${d}" ${sel===d?"selected":""}>${names[d]}: ${PLAN[d].name}</option>`).join("")}${Object.entries(XPLAN).map(([k,v])=>`<option value="${k}" ${sel===k?"selected":""}>${v.name}</option>`).join("")}</select></div>` : "";
   html += `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div><div class="sm mu" style="margin-top:4px">${p.focus}</div></div>${isToday&&dayRec(day).done.workout?'<span class="tag ok">Done</span>':""}</div><div style="margin-top:12px">`;
   p.items.forEach((ex,i)=>{
     const sets = w[i]?.sets || [];
@@ -1799,7 +1899,7 @@ let syncT;
 function queueSync(){ clearTimeout(syncT); syncT=setTimeout(()=>syncNow(),1200) }
 async function syncNow(subscription){
   const {day,dow}=nowParts(), r=dayRec(day);
-  const body={action:"sync", tz:TZ, settings:{...S.settings, stats:stats(), today:todaySync(), grace:graceMin()}, state:{day, done:r.done, caves:r.caves||0, streak:streak(), plan:todayPlan().name, yesterdayComplete:yesterdayComplete()}};
+  const body={action:"sync", tz:TZ, settings:{...S.settings, stats:stats(), today:todaySync(), ahead:aheadSync(), grace:graceMin()}, state:{day, done:r.done, caves:r.caves||0, streak:streak(), plan:planLabel(day), yesterdayComplete:yesterdayComplete()}};
   if(user && sb){ try{ const {data}=await sb.auth.getSession(); if(data.session) body.jwt=data.session.access_token }catch(e){} }
   if(subscription) body.subscription=subscription;
   else { const s=await getSub(); if(s) body.subscription=s.toJSON() }
