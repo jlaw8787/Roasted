@@ -64,6 +64,22 @@ section.view.on{display:block}
 .task.done .tname{text-decoration:line-through;color:var(--mu)}
 .task.late{border-color:rgba(255,61,46,.55);background:linear-gradient(90deg,rgba(255,61,46,.12),var(--s1) 70%)}
 .tname{font-weight:700}
+.trow{display:flex;gap:6px;align-items:stretch;margin-bottom:8px}
+.trow .task{margin:0;flex:1;min-width:0}
+.tmore{flex:none;width:46px;border-radius:16px;background:var(--s1);border:1px solid var(--line);color:var(--mu);font-size:20px;font-weight:800}
+.task.skipped{opacity:.55}
+.task.skipped .tname{text-decoration:line-through}
+.daychip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin:12px 0 4px}
+.daypick{margin-top:12px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dopt{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.dopt b{font-size:14px}
+.dsub{font-size:12px;line-height:1.35;color:var(--mu);font-weight:500}
+.dopt.on{border-color:var(--amber);background:rgba(255,159,26,.12)}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jgrid.two{grid-template-columns:1fr 1fr}
+.jgrid .btn{margin:0}
+.swapcard select{width:100%}
 .tmeta{font-size:12px;color:var(--mu)}
 .tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:var(--s2);color:var(--mu);white-space:nowrap}
 .tag.hot{background:rgba(255,61,46,.18);color:#ff7466}
@@ -262,6 +278,7 @@ select{appearance:none;-webkit-appearance:none}
   </div>
   <div class="card" id="goalCard"></div>
   <div class="card arm" id="armCard" style="display:none"></div>
+  <div id="dayCard"></div>
   <div class="stats3">
     <div class="stat"><span class="xs mu">Done</span><b id="sDone">0/6</b></div>
     <div class="stat"><span class="xs mu">Cravings beat</span><b id="sBeat">0</b></div>
@@ -337,6 +354,7 @@ select{appearance:none;-webkit-appearance:none}
   </div>
   <div class="card">
     <div class="h2 disp">Daily deadlines</div>
+    <div class="row between tline"><div><b>Rough times</b><div class="sm mu">Shows "This morning" instead of exact times and gives you an hour before the heat starts. Moved jobs keep the exact time you picked.</div></div><button class="switch" id="swRough"></button></div>
     <div id="timeList"></div>
   </div>
   <div class="card">
@@ -403,6 +421,9 @@ select{appearance:none;-webkit-appearance:none}
 </div>
 
 <!-- CHECK-IN MODAL -->
+<div class="modal" id="mJob" onclick="if(event.target===this)closeM('mJob')">
+  <div class="sheet"><div class="grab"></div><div id="jobBody"></div></div>
+</div>
 <div class="modal" id="mCheck" onclick="if(event.target===this)closeM('mCheck')">
   <div class="sheet">
     <div class="grab"></div>
@@ -881,7 +902,7 @@ function load(){
   s = s || {};
   s.id = s.id || crypto.randomUUID();
   s.token = s.token || (crypto.randomUUID()+crypto.randomUUID()).replace(/-/g,"");
-  s.settings = Object.assign({maxHeat:5, morning:"06:30", patrol:true, patrolTimes:["20:30","21:30"], quietStart:"21:45", quietEnd:"06:30", tasks:DEFAULT_TASKS, nag:30, pre:true, spots:3, waterNag:true, midday:true, middayAt:"12:30", wrap:true, weekly:true}, s.settings||{});
+  s.settings = Object.assign({maxHeat:5, morning:"06:30", patrol:true, patrolTimes:["20:30","21:30"], quietStart:"21:45", quietEnd:"06:30", tasks:DEFAULT_TASKS, nag:30, pre:true, spots:3, waterNag:true, midday:true, middayAt:"12:30", wrap:true, weekly:true, timing:"rough"}, s.settings||{});
   for(const t of DEFAULT_TASKS) if(!s.settings.tasks.some(x=>x.id===t.id)) s.settings.tasks.push(JSON.parse(JSON.stringify(t)));
   for(const t of s.settings.tasks){ const d=DEFAULT_TASKS.find(x=>x.id===t.id); if(d&&d.act&&!t.act) t.act=d.act }
   const _m=t=>{ const [h,m]=(t||"0:0").split(":").map(Number); return h*60+m };
@@ -907,6 +928,99 @@ const fmtTime = t => { let [h,m]=t.split(":").map(Number); const ap=h>=12?"pm":"
 const fmtLate = m => m<60?`${m} min`:m<120?(m-60<5?"an hour":`an hour and ${m-60} min`):`${Math.floor(m/60)} hours`;
 const dowOf = d => new Date(d+"T12:00:00").getDay();
 function tasksFor(dow){ return S.settings.tasks.filter(t=>!Array.isArray(t.days)||t.days.includes(dow)) }
+/* ---------- life mode ---------- */
+const DAYTYPES = {
+  normal:{label:"Normal day", icon:"☀️", sub:"The usual. Full day, full session.", toast:"Normal day. Good. No excuses then."},
+  work:{label:"Big work day", icon:"💼", sub:"Quick 20 minute session. Walk any time before 5:30. Fewer spot checks.", heat:4, spots:1, plan:"quick", toast:"Big day at work. Fair enough. Twenty minutes still counts, so don't you dare skip it."},
+  off:{label:"Day off", icon:"🏖️", sub:"Have the sleep-in. Morning jobs pushed back 90 minutes.", toast:"Day off. Enjoy the sleep-in. The jobs got pushed back, not cancelled."},
+  crook:{label:"Crook or sore", icon:"🤒", sub:"No walk, no weigh-in. Easy stretch instead of training. Heat capped at 2.", heat:2, spots:0, plan:"stretch", toast:"Crook, eh. Rest up and eat properly. I'll go easy on you. Today only."},
+  out:{label:"Out tonight", icon:"🍻", sub:"Train by 5:30. Dinner becomes eat-out-smart. No night patrol.", patrol:false, toast:"Out tonight. Train early, order smart, and every second drink is water."},
+  away:{label:"Away", icon:"🧳", sub:"No scale. Hotel room session. Step goal instead of the walk.", heat:4, plan:"hotel", toast:"On the road. No scale, hotel room session, and get your steps in."}
+};
+const XPLAN = {
+  quick:{name:"Quick 20", focus:"Twenty minutes, no gear, no excuses. Do it in the lounge room before or after work.", items:[
+    {n:"Push-ups", s:3, r:"as many as you can", rest:45, how:["Hands a bit wider than your shoulders, body straight from head to heels.","Chest down to about a fist off the floor, then push up."], cue:"Knees on the floor is fine. Stopping early is not."},
+    {n:"Bodyweight squats", s:3, r:"15 reps", rest:45, how:["Feet shoulder width, sit back like there's a chair behind you.","Thighs to parallel, then stand up tall."], cue:"Heels stay down. Slow on the way down."},
+    {n:"Band rows", s:3, r:"12 reps", rest:45, how:["Band round something solid at chest height.","Pull your elbows back and squeeze your shoulder blades together."], cue:"No band? Do towel rows off a door handle."},
+    {n:"Plank", s:3, r:"30 seconds", rest:30, how:["Forearms on the floor, body in a straight line.","Squeeze your bum and your gut, breathe."], cue:"Hips sagging means the set's over."}
+  ]},
+  hotel:{name:"Hotel Room", focus:"No gym, no problem. A full body circuit using the floor, a chair and the bed.", items:[
+    {n:"Push-ups", s:4, r:"as many as you can", rest:60, how:["Hands a bit wider than your shoulders, body straight.","Chest down, push up."], cue:"Feet up on the bed if they're getting easy."},
+    {n:"Chair dips", s:3, r:"12 reps", rest:60, how:["Hands on the edge of a solid chair behind you, legs out.","Bend your elbows to 90 degrees, push back up."], cue:"Use a chair that won't roll. Not the office one."},
+    {n:"Split squats", s:3, r:"10 each leg", rest:60, how:["One foot forward, one back, like a big step.","Drop the back knee towards the floor, drive back up."], cue:"Back foot up on the bed to make it nastier."},
+    {n:"Glute bridges", s:3, r:"15 reps", rest:45, how:["Lie on your back, knees bent, feet flat.","Drive your hips up, squeeze, lower slowly."], cue:"Pause at the top for a second each rep."},
+    {n:"Plank", s:3, r:"40 seconds", rest:30, how:["Forearms down, body straight, squeeze everything."], cue:"Watch the clock, not your phone."}
+  ]},
+  stretch:{name:"Easy Stretch", focus:"You're crook or sore. Move a little, then rest. No heroics today.", items:[
+    {n:"Gentle full body stretch", s:1, r:"10 minutes", rest:0, how:["Neck rolls, shoulder rolls, hamstrings, hips, lower back.","Hold each stretch 30 seconds and breathe slowly."], cue:"If anything hurts sharp, stop. Sore is fine, pain isn't."},
+    {n:"Short easy walk, only if you're up to it", s:1, r:"10 minutes", rest:0, how:["Slow pace, fresh air, back home."], cue:"Feeling rough? Skip it and rest. That's the right call today."}
+  ]}
+};
+const addMin = (t,n) => { const m=Math.max(0,Math.min(1439,toMin(t)+n)); return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0") };
+const nowHM = () => { const {mins}=nowParts(); return String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0") };
+const graceMin = () => S.settings.timing==="exact" ? 0 : 60;
+const dayType = d => { const t=(S.days[d]||{}).type; return DAYTYPES[t] ? t : "normal" };
+function effTasks(d){
+  const r=S.days[d]||{}, type=dayType(d), over=r.over||{}, skip=r.skip||{};
+  let ts=tasksFor(dowOf(d)).map(t=>({...t}));
+  if(type==="off") ts.forEach(t=>{ if(toMin(t.due)<720) t.due=addMin(t.due,90) });
+  if(type==="work") ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Walk, any time today"; t.due="17:30" } if(t.id==="workout") t.label="Quick 20 session" });
+  if(type==="crook"){ ts=ts.filter(t=>!["walk","weigh","weekly"].includes(t.kind)); ts.forEach(t=>{ if(t.id==="workout") t.label="Easy stretch" }) }
+  if(type==="out") ts.forEach(t=>{ if(t.id==="workout" && toMin(t.due)>1050) t.due="17:30"; if(t.id==="dinner"){ t.label="Eat out, order smart"; t.due="21:30" } if(t.id==="checkin") t.due="21:40" });
+  if(type==="away"){ ts=ts.filter(t=>t.kind!=="weigh"); ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Get your steps in"; t.due="19:00" } if(t.id==="workout") t.label="Hotel room session" }) }
+  ts.forEach(t=>{ if(over[t.id]){ t.due=over[t.id]; t.moved=1 } if(skip[t.id]) t.skip=skip[t.id] });
+  return ts.sort((a,b)=>toMin(a.due)-toMin(b.due));
+}
+const reqTasks = d => effTasks(d).filter(t=>!t.skip);
+function planKey(d){ const r=S.days[d]||{}; if(r.plan!=null && r.plan!=="") return r.plan; return DAYTYPES[dayType(d)].plan ?? dowOf(d) }
+function planOf(k){ return XPLAN[k] || PLAN[k] || PLAN[1] }
+const todayPlan = () => planOf(planKey(nowParts().day));
+const whenLbl = due => { const m=toMin(due); return m<660?"This morning":m<870?"Around lunch":m<1050?"This arvo":"Tonight" };
+function setDayType(k){
+  const {day}=nowParts(), r=dayRec(day), was=r.plan;
+  r.type=k; if(was==null || was==="") S.workouts[day]={};
+  save(); renderToday(); toast(DAYTYPES[k].toast, k==="normal"?"fire":"good"); buzz();
+}
+function renderDayCard(){
+  const {day,mins}=nowParts(), r=dayRec(day), el=document.getElementById("dayCard");
+  if(!el) return;
+  const t=dayType(day), dt=DAYTYPES[t];
+  if((!r.type && mins<840) || pickDayOpen){
+    el.innerHTML=`<div class="card daypick"><div class="row between"><div class="h2 disp" style="margin:0">What's today look like?</div>${r.type?`<button class="xs mu" onclick="pickDayOpen=false;renderToday()">Close</button>`:""}</div><p class="sm mu" style="margin:4px 0 12px">Pick one and the day reshapes itself around it.</p><div class="dgrid">${Object.entries(DAYTYPES).map(([k,v])=>`<button class="dopt ${k===t&&r.type?"on":""}" onclick="pickDayOpen=false;setDayType('${k}')"><span style="font-size:22px">${v.icon}</span><b>${v.label}</b><span class="dsub">${v.sub}</span></button>`).join("")}</div></div>`;
+  } else {
+    el.innerHTML=`<button class="daychip" onclick="pickDayOpen=true;renderToday()"><span style="font-size:20px">${dt.icon}</span><span class="grow"><b>${dt.label}</b><span class="dsub" style="display:block">${dt.sub}</span></span><span class="xs" style="color:var(--amber);font-weight:800">Change</span></button>`;
+  }
+}
+let jobId=null, pickDayOpen=false;
+const SKIP_WHY=["Crook or sore","Flat out busy","Life got in the way","Did it another way"];
+function openJob(id){
+  jobId=id; const {day}=nowParts(), t=effTasks(day).find(x=>x.id===id); if(!t) return;
+  const r=dayRec(day), usual=tasksFor(dowOf(day)).find(x=>x.id===id);
+  document.getElementById("jobBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">${t.icon||""} ${esc(t.label)}</div>
+  <p class="sm mu" style="margin:0 0 14px">${t.skip?`Skipped today: ${esc(t.skip)}.`:`Due ${fmtTime(t.due)}${t.moved?" (you moved it)":""}.`} Life happens. Change it here.</p>
+  ${t.skip?`<button class="btn green" onclick="unskipJob()">Undo the skip</button>`:`
+  <div class="jgrid"><button class="btn" onclick="snoozeJob(30)">⏰ 30 min</button><button class="btn" onclick="snoozeJob(60)">⏰ 1 hour</button><button class="btn" onclick="snoozeJob(120)">⏰ 2 hours</button></div>
+  <div class="xs mu rh" style="margin:14px 0 6px">Move it to</div>
+  <div class="row" style="gap:8px"><input type="time" id="jobTime" value="${t.due}" style="flex:1"><button class="btn fire" style="flex:none;width:auto;padding:0 18px" onclick="moveJob(document.getElementById('jobTime').value)">Move</button></div>
+  ${t.moved?`<button class="btn sm" style="margin-top:8px;width:100%" onclick="resetJob()">Back to the usual time (${fmtTime(usual?usual.due:t.due)})</button>`:""}
+  <div class="xs mu rh" style="margin:16px 0 6px">Skip it today</div>
+  <div class="jgrid two">${SKIP_WHY.map(w=>`<button class="btn sm" onclick="skipJob('${w}')">${w}</button>`).join("")}</div>
+  <p class="sm mu" style="margin:10px 0 0">A skip with a reason won't get you roasted or break your streak, but it shows in your history. Be honest.</p>`}`;
+  openM("mJob");
+}
+function jobDone(msg,kind){ closeM("mJob"); save(); renderToday(); if(msg) toast(msg,kind||"good"); buzz() }
+function snoozeJob(n){ const {day}=nowParts(), r=dayRec(day), t=effTasks(day).find(x=>x.id===jobId), base=t&&toMin(t.due)>toMin(nowHM())?t.due:nowHM(); (r.over ||= {})[jobId]=addMin(base,n); jobDone(n<60?"Snoozed 30 minutes. I'll be back, and I'll be ruder.":`Snoozed ${n/60} hour${n>60?"s":""}. Clock's ticking.`) }
+function moveJob(v){ if(!/^\d\d:\d\d$/.test(v||"")) return; const {day}=nowParts(), r=dayRec(day); (r.over ||= {})[jobId]=v; jobDone(`Moved to ${fmtTime(v)}. You picked the time, so no grace period. Be there.`) }
+function resetJob(){ const {day}=nowParts(), r=dayRec(day); if(r.over) delete r.over[jobId]; jobDone("Back to the usual time.") }
+function skipJob(w){ const {day}=nowParts(), r=dayRec(day); (r.skip ||= {})[jobId]=w; const n=Object.keys(r.skip).length;
+  jobDone(n>=3?"That's three skips today. That's not life getting in the way, mate. That's you.":n===2?`Skipped: ${w.toLowerCase()}. Two today. Watch that.`:`Fair enough. Skipped: ${w.toLowerCase()}. Don't make a habit of it.`, n>=2?"fire":"good") }
+function unskipJob(){ const {day}=nowParts(), r=dayRec(day); if(r.skip) delete r.skip[jobId]; jobDone("Back on the list. Good man.") }
+function swapPlan(v){ const {day}=nowParts(), r=dayRec(day); r.plan=v===""?null:(isNaN(+v)?v:+v); S.workouts[day]={}; save(); renderTrain(); renderToday(); toast(`Today's session is now ${todayPlan().name}.`,"good") }
+function todaySync(){
+  const {day}=nowParts(), t=dayType(day), dt=DAYTYPES[t], s=S.settings;
+  return {day, type:t, tasks:reqTasks(day).map(x=>({id:x.id,label:x.label,due:x.due,kind:x.kind,moved:x.moved?1:0})), maxHeat:Math.min(s.maxHeat, dt.heat||5), spots:dt.spots ?? s.spots, patrol:dt.patrol===false?false:s.patrol};
+}
+
 function kgSeries(){ const m={}; for(const c of S.checkins) if(c.kg) m[c.date]=c.kg; for(const [d,k] of Object.entries(S.weights||{})) if(k) m[d]=k; return Object.keys(m).sort().map(d=>({date:d,kg:m[d]})) }
 function latestKg(){ const a=kgSeries(); return a.length ? a.at(-1).kg : null }
 function kgOnOrBefore(day){ const a=kgSeries().filter(x=>x.date<=day); return a.length ? a.at(-1).kg : null }
@@ -914,7 +1028,7 @@ const fmtD = d => new Date(d+"T12:00:00").toLocaleDateString("en-AU",{day:"numer
 function stats(){ const p=S.profile||{}, {day}=nowParts(); return {startKg:p.startKg||null, goalKg:p.goalKg||null, nowKg:latestKg(), weekAgoKg:kgOnOrBefore(addDays(day,-7)), target:p.target||null} }
 function dayRec(d){ return S.days[d] ||= {done:{}, caves:0, beat:0} }
 function addDays(d,n){ const x=new Date(d+"T12:00:00"); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10) }
-function isComplete(d){ const r=S.days[d]; return !!r && tasksFor(dowOf(d)).every(t=>r.done[t.id]) }
+function isComplete(d){ const r=S.days[d]; return !!r && reqTasks(d).every(t=>r.done[t.id]) }
 function streak(){
   const {day}=nowParts(); let n=0, d=addDays(day,-1);
   while(isComplete(d)){ n++; d=addDays(d,-1) }
@@ -925,7 +1039,7 @@ function yesterdayComplete(){ const {day}=nowParts(); const y=addDays(day,-1); r
 
 /* ---------- heat ---------- */
 function taskHeat(t, mins, yc){
-  const late = mins - toMin(t.due);
+  const late = mins - toMin(t.due) - (t.moved?0:graceMin());
   if(late < 0) return {lvl:0, late:0};
   let lvl = Math.min(5, Math.floor(late/30)+1) + (yc?0:1);
   return {lvl: Math.max(1, Math.min(lvl, S.settings.maxHeat)), late};
@@ -933,21 +1047,21 @@ function taskHeat(t, mins, yc){
 function currentHeat(){
   const {day,mins}=nowParts(), r=dayRec(day), yc=yesterdayComplete();
   let best={lvl:0};
-  for(const t of tasksFor(dowOf(day))){ if(r.done[t.id]) continue; const h=taskHeat(t,mins,yc); if(h.lvl>best.lvl) best={...h,t} }
+  for(const t of reqTasks(day)){ if(r.done[t.id]) continue; const h=taskHeat(t,mins,yc); if(h.lvl>best.lvl) best={...h,t} }
   return best;
 }
 
 /* ---------- render: today ---------- */
 function renderToday(){
-  const {day,mins,dow}=nowParts(), r=dayRec(day), tasks=tasksFor(dow), yc=yesterdayComplete();
-  renderGoal();
+  const {day,mins,dow}=nowParts(), r=dayRec(day), tasks=reqTasks(day), all=effTasks(day), yc=yesterdayComplete(), tp=todayPlan(), rough=graceMin()>0;
+  renderGoal(); renderDayCard();
   const dn = tasks.filter(t=>r.done[t.id]).length, st=streak();
   document.getElementById("todayDate").textContent = new Date(day+"T12:00:00").toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});
   document.getElementById("streakN").textContent = st;
   document.getElementById("sDone").textContent = `${dn}/${tasks.length}`;
   document.getElementById("sBeat").textContent = r.beat||0;
   document.getElementById("sCaved").textContent = r.caves||0;
-  document.getElementById("planName").textContent = PLAN[dow].name;
+  document.getElementById("planName").textContent = tp.name;
   const h = currentHeat();
   [...document.querySelectorAll("#heatBar i")].forEach((el,i)=>el.classList.toggle("on", i<h.lvl));
   document.getElementById("heatName").textContent = h.lvl ? ROASTS.tiers[h.lvl-1] : (dn===tasks.length ? "Untouchable" : "Calm before the storm");
@@ -957,15 +1071,16 @@ function renderToday(){
   let q;
   if(dn===tasks.length) q = fresh(ROASTS.alldone);
   else if(h.lvl) q = fill(h.lvl>=3 && ROASTS.task[h.t.kind] && Math.random()<.3 ? fresh(ROASTS.task[h.t.kind]) : fresh(ROASTS.overdue[h.lvl]), {task:h.t.label, late:fmtLate(h.late), streak:st, caves:r.caves});
-  else q = fill(fresh(ROASTS.morning), {plan:PLAN[dow].name, streak:st});
+  else q = fill(fresh(ROASTS.morning), {plan:tp.name, streak:st});
   if(!yc && dn<tasks.length) q += " " + ROASTS.grudge[new Date().getDate()%ROASTS.grudge.length];
   hq.textContent=q; }
   
-  document.getElementById("taskList").innerHTML = tasks.map(t=>{
-    const done=r.done[t.id], th=taskHeat(t,mins,yc);
-    const tag = done ? `<span class="tag ok">Done</span>` : th.lvl ? `<span class="tag hot">Heat ${th.lvl}</span>` : `<span class="tag">by ${fmtTime(t.due)}</span>`;
-    const sub = t.id==="workout" ? PLAN[dow].name : done ? `Ticked ${new Date(done).toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"})}` : th.lvl ? `${fmtLate(th.late)} late` : `Due ${fmtTime(t.due)}`;
-    return `<button class="task ${done?"done":""} ${!done&&th.lvl?"late":""}" onclick="toggleTask('${t.id}')"><span class="tick">${done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03170b" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg>':""}</span><span style="font-size:22px">${t.icon||"✅"}</span><span class="grow"><div class="tname">${esc(t.label)}</div><div class="tmeta">${esc(sub)}</div></span>${tag}</button>`;
+  document.getElementById("taskList").innerHTML = all.map(t=>{
+    const done=r.done[t.id], th=t.skip?{lvl:0}:taskHeat(t,mins,yc);
+    const when = rough && !t.moved ? whenLbl(t.due) : `by ${fmtTime(t.due)}`;
+    const tag = done ? `<span class="tag ok">Done</span>` : t.skip ? `<span class="tag">Skipped</span>` : th.lvl ? `<span class="tag hot">Heat ${th.lvl}</span>` : `<span class="tag">${when}</span>`;
+    const sub = t.skip ? `Skipped: ${t.skip}` : t.id==="workout" && !done && t.label==="Today's session" ? tp.name : done ? `Ticked ${new Date(done).toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"})}` : th.lvl ? `${fmtLate(th.late)} late` : t.moved ? `Moved to ${fmtTime(t.due)}` : rough ? `Heat starts ${fmtTime(addMin(t.due,graceMin()))}` : `Due ${fmtTime(t.due)}`;
+    return `<div class="trow"><button class="task ${done?"done":""} ${t.skip?"skipped":""} ${!done&&th.lvl?"late":""}" onclick="${t.skip?`openJob('${t.id}')`:`toggleTask('${t.id}')`}"><span class="tick">${done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03170b" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg>':""}</span><span style="font-size:22px">${t.icon||"✅"}</span><span class="grow"><div class="tname">${esc(t.label)}</div><div class="tmeta">${esc(sub)}</div></span>${tag}</button>${done?"":`<button class="tmore" onclick="openJob('${t.id}')" aria-label="Move, snooze or skip ${esc(t.label)}">⋯</button>`}</div>`;
   }).join("");
   renderArm();
 }
@@ -976,7 +1091,7 @@ function toggleTask(id){
   if(t.act==="checkin" && !r.done[id]){ openEve(); return }
   if(t.act==="weekly" && !r.done[id]){ openCheckin(); return }
   if(r.done[id]){ delete r.done[id]; toast("Unticked. Changed your mind or lied the first time?","fire") }
-  else { r.done[id]=Date.now(); const all=tasksFor(nowParts().dow).every(x=>r.done[x.id]); toast(all?fresh(ROASTS.alldone):fill(fresh(ROASTS.done),{task:t.label}), "good"); buzz() }
+  else { r.done[id]=Date.now(); const all=reqTasks(nowParts().day).every(x=>r.done[x.id]); toast(all?fresh(ROASTS.alldone):fill(fresh(ROASTS.done),{task:t.label}), "good"); buzz() }
   save(); renderToday();
 }
 
@@ -984,10 +1099,12 @@ function toggleTask(id){
 let selDow = nowParts().dow;
 function renderTrain(){
   const {dow,day}=nowParts(); const order=[1,2,3,4,5,6,0], names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  document.getElementById("week").innerHTML = order.map(d=>`<button class="wd ${d===dow?"today":""} ${d===selDow?"sel":""}" onclick="selDow=${d};renderTrain()">${names[d]}<b>${PLAN[d].name.split(" ")[0]}</b></button>`).join("");
-  const p=PLAN[selDow], isToday=selDow===dow, w=isToday ? (S.workouts[day] ||= {}) : {};
+  document.getElementById("week").innerHTML = order.map(d=>`<button class="wd ${d===dow?"today":""} ${d===selDow?"sel":""}" onclick="selDow=${d};renderTrain()">${names[d]}<b>${(d===dow?todayPlan():PLAN[d]).name.split(" ")[0]}</b></button>`).join("");
+  const isToday=selDow===dow, p=isToday?todayPlan():PLAN[selDow], w=isToday ? (S.workouts[day] ||= {}) : {};
   const last = S.bench[S.bench.length-1];
-  let html = `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div><div class="sm mu" style="margin-top:4px">${p.focus}</div></div>${isToday&&dayRec(day).done.workout?'<span class="tag ok">Done</span>':""}</div><div style="margin-top:12px">`;
+  const pk=planKey(day), sel=(S.days[day]||{}).plan;
+  let html = isToday ? `<div class="card swapcard"><div class="xs mu" style="margin-bottom:6px">Not feeling ${esc(p.name)} today? Swap it.</div><select onchange="swapPlan(this.value)"><option value="" ${sel==null||sel===""?"selected":""}>Planned for today</option>${order.map(d=>`<option value="${d}" ${sel===d?"selected":""}>${names[d]}: ${PLAN[d].name}</option>`).join("")}${Object.entries(XPLAN).map(([k,v])=>`<option value="${k}" ${sel===k?"selected":""}>${v.name}</option>`).join("")}</select></div>` : "";
+  html += `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div><div class="sm mu" style="margin-top:4px">${p.focus}</div></div>${isToday&&dayRec(day).done.workout?'<span class="tag ok">Done</span>':""}</div><div style="margin-top:12px">`;
   p.items.forEach((ex,i)=>{
     const sets = w[i]?.sets || [];
     let sug = "";
@@ -1004,11 +1121,11 @@ function renderTrain(){
 function tapSet(i,k){
   const {day}=nowParts(), w=S.workouts[day] ||= {}; w[i] ||= {sets:[]};
   w[i].sets[k] = !w[i].sets[k]; save(); renderTrain(); buzz();
-  if(w[i].sets[k]){ const r=PLAN[nowParts().dow].items[i]?.rest; if(r) startRest(r) }
+  if(w[i].sets[k]){ const r=todayPlan().items[i]?.rest; if(r) startRest(r) }
 }
 function setKg(i,v){ const {day}=nowParts(), w=S.workouts[day] ||= {}; w[i] ||= {sets:[]}; w[i].kg = parseFloat(v)||null; save() }
 function finishWorkout(){
-  const {day,dow}=nowParts(), p=PLAN[dow], w=S.workouts[day]||{};
+  const {day,dow}=nowParts(), p=todayPlan(), w=S.workouts[day]||{};
   const total=p.items.reduce((a,e)=>a+e.s,0), got=p.items.reduce((a,e,i)=>a+(w[i]?.sets||[]).filter(Boolean).length,0);
   if(got < Math.ceil(total*.75)){ toast(`${got} of ${total} sets. That's not a session, that's a warm-up with ambition. Finish it.`,"fire"); document.getElementById("session").classList.add("shake"); setTimeout(()=>document.getElementById("session").classList.remove("shake"),500); return }
   p.items.forEach((ex,i)=>{ if(ex.w && w[i]?.kg){ S.bench = S.bench.filter(b=>!(b.date===day&&b.reps===ex.r)); S.bench.push({date:day,kg:w[i].kg,reps:ex.r,complete:(w[i].sets||[]).filter(Boolean).length>=ex.s}) } });
@@ -1248,14 +1365,14 @@ async function saveCheckin(){
   const id="p"+Date.now(); if(pendingPhoto) await putPhoto(id,pendingPhoto);
   S.checkins.push({id, date, kg, waist, photo:!!pendingPhoto}); S.checkins.sort((a,b)=>a.date.localeCompare(b.date));
   if(kg) S.weights[date]=kg;
-  if(date===nowParts().day){ const r=dayRec(date); if(pendingPhoto && tasksFor(nowParts().dow).some(t=>t.id==="weekly")) r.done.weekly=Date.now(); if(kg && !r.done.weigh) r.done.weigh=Date.now() }
+  if(date===nowParts().day){ const r=dayRec(date); if(pendingPhoto && effTasks(nowParts().day).some(t=>t.id==="weekly")) r.done.weekly=Date.now(); if(kg && !r.done.weigh) r.done.weigh=Date.now() }
   save();
   closeM("mCheck"); cmpPick=[]; await renderProgress();
   const v=analyse(); toast(v.line, v.kind==="win"?"good":"fire"); buzz();
 }
 function consistency(days){
   const {day}=nowParts(); let tot=0,got=0,caves=0;
-  for(let i=1;i<=days;i++){ const d=addDays(day,-i), r=S.days[d], ts=tasksFor(dowOf(d)); if(d<S.since) break; tot+=ts.length; if(r){ got+=ts.filter(t=>r.done[t.id]).length; caves+=r.caves||0 } }
+  for(let i=1;i<=days;i++){ const d=addDays(day,-i), r=S.days[d], ts=reqTasks(d); if(d<S.since) break; tot+=ts.length; if(r){ got+=ts.filter(t=>r.done[t.id]).length; caves+=r.caves||0 } }
   return {pct: tot?Math.round(got/tot*100):100, caves};
 }
 function analyse(){
@@ -1341,7 +1458,7 @@ function renderGoal(){
   <div class="row between sm"><b class="${lost>0?"dn":lost<0?"up":""}">${lost>0?lost+" kg down":lost<0?Math.abs(lost)+" kg up. Shameful.":"Nothing gone yet"}</b><span class="mu">${pct}% there · ${toGo} kg to go</span></div>
   ${pace?`<div class="sm mu" style="margin-top:6px">${pace}</div>`:""}
   ${HEALTH[day] ? `<div class="hstrip"><div><b>${(HEALTH[day].steps||0).toLocaleString()}</b>steps</div><div><b>${Math.round(HEALTH[day].active_kcal||0)}</b>active kcal</div><div><b>${Math.round(HEALTH[day].exercise_min||0)}</b>exercise min</div></div>` : ""}
-  ${!wToday && tasksFor(nowParts().dow).some(t=>t.id==="weigh") ? `<button class="btn sm" style="margin-top:12px;width:100%" onclick="openWeigh()">⚖️ Weigh in now</button>` : ""}`;
+  ${!wToday && reqTasks(nowParts().day).some(t=>t.id==="weigh") ? `<button class="btn sm" style="margin-top:12px;width:100%" onclick="openWeigh()">⚖️ Weigh in now</button>` : ""}`;
 }
 async function shrink(f){
   const img=await createImageBitmap(f).catch(()=>null); if(!img) return f;
@@ -1434,6 +1551,7 @@ function renderSettings(){
   bind("tQ2",()=>s.quietEnd,v=>s.quietEnd=v);
   const sw=document.getElementById("swPatrol"); sw.classList.toggle("on",s.patrol); sw.onclick=()=>{ s.patrol=!s.patrol; sw.classList.toggle("on",s.patrol); save() };
   const bsw=(id,key)=>{ const el=document.getElementById(id); el.classList.toggle("on",!!s[key]); el.onclick=()=>{ s[key]=!s[key]; el.classList.toggle("on",s[key]); save() } };
+  { const el=document.getElementById("swRough"); el.classList.toggle("on",s.timing!=="exact"); el.onclick=()=>{ s.timing=s.timing==="exact"?"rough":"exact"; el.classList.toggle("on",s.timing!=="exact"); save() } }
   bsw("swPre","pre"); bsw("swWater","waterNag"); bsw("swMid","midday"); bsw("swWrap","wrap"); bsw("swWeekly","weekly");
   bind("sNag",()=>String(s.nag||30),v=>s.nag=+v); bind("sSpots",()=>String(s.spots??3),v=>s.spots=+v);
   renderAcct(); renderHealth();
@@ -1588,7 +1706,7 @@ function renderHeat(){
   const {day}=nowParts(), start=S.profile?.startDate||Object.keys(S.days).sort()[0]||day;
   const end=addDays(day,6-dowOf(day)); let cells="", full=0, counted=0;
   for(let i=34;i>=0;i--){ const d=addDays(end,-i); let c="";
-    if(d<=day && d>=start){ const r=S.days[d], ts=tasksFor(dowOf(d)), dn=r?ts.filter(t=>r.done[t.id]).length:0;
+    if(d<=day && d>=start){ const r=S.days[d], ts=reqTasks(d), dn=r?ts.filter(t=>r.done[t.id]).length:0;
       if(d<day||dn){ counted++; if(dn===ts.length){c="full";full++} else c=dn?"part":"miss" } }
     cells+=`<i class="${c} ${d===day?"today":""}" title="${d}"></i>` }
   el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">Last 5 weeks</div><span class="sm mu">${counted?Math.round(full/counted*100)+"% full days":"Starts today"}</span></div>
@@ -1681,7 +1799,7 @@ let syncT;
 function queueSync(){ clearTimeout(syncT); syncT=setTimeout(()=>syncNow(),1200) }
 async function syncNow(subscription){
   const {day,dow}=nowParts(), r=dayRec(day);
-  const body={action:"sync", tz:TZ, settings:{...S.settings, stats:stats()}, state:{day, done:r.done, caves:r.caves||0, streak:streak(), plan:PLAN[dow].name, yesterdayComplete:yesterdayComplete()}};
+  const body={action:"sync", tz:TZ, settings:{...S.settings, stats:stats(), today:todaySync(), grace:graceMin()}, state:{day, done:r.done, caves:r.caves||0, streak:streak(), plan:todayPlan().name, yesterdayComplete:yesterdayComplete()}};
   if(user && sb){ try{ const {data}=await sb.auth.getSession(); if(data.session) body.jwt=data.session.access_token }catch(e){} }
   if(subscription) body.subscription=subscription;
   else { const s=await getSub(); if(s) body.subscription=s.toJSON() }
