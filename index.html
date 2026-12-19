@@ -1047,7 +1047,7 @@ async function replySend(){
     let jwt=null; try{ const {data}=await sb.auth.getSession(); jwt=data.session?.access_token||null }catch(e){}
     const res=await api({action:"replan", jwt, text:txt, about, ctx:dayCtx()});
     if(res.ok) plan=res.plan;
-    else note = res.error==="nokey" ? "Smart replies switch on once the API key's in. This is what I could pick up on my own." : "Couldn't reach the planner, so this is what I could pick up on my own.";
+    else note = res.error==="nokey" ? "Smart replies switch on once the API key's in. This is what I could pick up on my own." : `The planner hiccupped (${String(res.error||"no reply").slice(0,80)}), so this is what I could pick up on my own. Hit Undo and try again.`;
   }catch(e){ note="No signal to the planner, so this is what I could pick up on my own." }
   if(!plan) plan=localReplan(txt, rp.id);
   rp.busy=false;
