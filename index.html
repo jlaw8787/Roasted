@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#09090b;--s1:#121215;--s2:#1a1a1f;--line:#26262d;--tx:#f4f4f6;--mu:#8e8e98;--mu2:#5d5d66;
+  --bg:#09090b;--s1:#121215;--s2:#1a1a1f;--line:#26262d;--tx:#f4f4f6;--mu:#a0a0aa;--mu2:#7e7e89;
   --fire:#ff3d2e;--amber:#ff9f1a;--green:#2fd27a;--blue:#4da3ff;
   --grad:linear-gradient(135deg,#ff3d2e 0%,#ff7a1a 60%,#ffb21a 100%);
   --safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top);
@@ -280,6 +280,57 @@ select{appearance:none;-webkit-appearance:none}
 .bdg .r{font-size:10px;color:#5d5d66;margin-top:2px}
 .bdg.on{border-color:rgba(255,159,26,.45);background:radial-gradient(100% 100% at 50% 0%,rgba(255,159,26,.18),transparent 70%),#131316}
 .bdg.on .e{filter:none}.bdg.on .n{color:#f4f4f6}
+.chiprow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 0;padding:0 2px}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow .ach{flex:none;min-height:44px}
+.dchip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-weight:700;font-size:13px}
+.hero .quote{font-size:18px;margin:8px 0 14px}
+.nx{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.nxi{font-size:30px;line-height:1}
+.nxn{font-family:Anton,Impact,sans-serif;font-size:23px;line-height:1.12;text-transform:uppercase;letter-spacing:.02em;margin:2px 0}
+.nxb{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;gap:8px;margin-top:12px}
+.nxb .btn{padding:0 6px;min-height:50px;font-size:14.5px}
+.tell{display:flex;gap:8px;align-items:flex-end;background:var(--s1);border:1.5px solid rgba(255,159,26,.55);border-radius:20px;padding:7px 7px 7px 16px}
+.tell:focus-within{border-color:var(--amber)}
+.tell textarea{flex:1;min-width:0;background:none;border:0;outline:none;color:inherit;font:inherit;font-size:16px;line-height:1.4;padding:11px 0;resize:none;max-height:140px}
+.tell textarea::placeholder{color:var(--mu)}
+.tell button{flex:none;width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center}
+.tellw{margin-bottom:12px}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.rg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+.rg:active{transform:scale(.95)}
+.rgw{position:relative;width:62px;height:62px;margin-bottom:4px}
+.rgw svg{width:100%;height:100%;display:block}
+.rgw circle{transition:stroke-dashoffset .6s}
+.rgw i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:20px}
+.rg.hit .rgw i{font-weight:800;font-size:22px}
+.rg b{font-size:13.5px}.rg small{font-size:11.5px;color:var(--mu);font-weight:600}
+.rg.blown small{color:#ff7466}
+.wkrow{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:8px;padding:4px 0}
+.dots{display:flex;gap:5px}.dots i{height:9px;flex:1;max-width:44px;border-radius:9px;background:var(--s2)}.dots i.on{background:var(--c)}
+.wk7 button.won{border-color:rgba(47,210,122,.5);background:rgba(47,210,122,.12)}.wk7 button.won .ic{color:var(--green)}
+.wk7 button.some .ic{color:var(--amber)}
+.nocap{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:500!important}
+.mini{padding:0}.minib{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;font-size:13px}.minib .disp{font-size:20px}.minib .gbar{display:block}.minib .grow{display:block}
+.foldb{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:0 16px;margin:4px 0 8px;border-radius:14px;border:1px dashed var(--line);color:var(--mu);font-weight:700;font-size:13.5px}
+.task.opt{opacity:.62;border-style:dashed}
+.gapc{border-color:rgba(255,159,26,.35)}
+.gap{padding:12px 0;border-top:1px solid var(--line)}.gap b{display:block;margin-bottom:8px;font-size:14px}
+.gap .ach,.achips .ach{min-height:42px}
+.grow4{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.addg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.addg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;border-radius:18px;background:var(--s2);border:1px solid var(--line);font-weight:700;font-size:13px}
+.addg button:active{border-color:var(--amber)}.addg span{font-size:27px;line-height:1}
+.nw{display:grid;gap:14px}.nw>div{display:flex;gap:12px}.nw span{font-size:24px}.nw p{margin:0;font-size:14px;color:var(--mu)}.nw b{display:block;color:var(--tx);font-size:15px}
+.pcs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.pcs::-webkit-scrollbar{display:none}
+.pc{flex:none;min-height:50px;padding:6px 14px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-weight:700;font-size:13.5px;text-align:left}
+.pc small{display:block;font-size:11px;color:var(--amber)}.pc.sel{border-color:var(--amber);background:rgba(255,159,26,.12)}
+details.adv{margin-bottom:12px}details.adv>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);font-weight:800;margin-bottom:12px;cursor:pointer}
+details.adv>summary::-webkit-details-marker{display:none}details.adv>summary:after{content:"+";font-size:22px;color:var(--mu)}details.adv[open]>summary:after{content:"−"}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg3 button{padding:12px 4px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-weight:800;font-size:14px}.seg3 small{display:block;font-weight:600;font-size:11.5px;color:var(--mu);margin-top:2px}.seg3 button.on{border-color:var(--amber);background:rgba(255,159,26,.14)}
+.uw{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.uw button{padding:8px 0;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:11px;font-weight:700}.uw span{display:block;font-size:18px;margin-top:4px}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .shake{animation:shake .5s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 </style>
@@ -297,29 +348,31 @@ select{appearance:none;-webkit-appearance:none}
 <main>
 <!-- TODAY -->
 <section class="view" id="v-today">
+  <div class="card arm" id="armCard" style="display:none"></div>
   <div class="hero">
-    <div class="row between"><span class="xs mu" id="todayDate"></span><span class="xs" id="heatName" style="color:#ff7466"></span></div>
+    <div class="row between"><span class="sm" id="todayDate" style="font-weight:700"></span><span id="dayCard"></span></div>
+    <div id="dayPick"></div>
     <div class="quote" id="heroQuote"></div>
     <div class="heat" id="heatBar"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="heatlbl sm mu"><span>Heat level</span><span id="heatPct"></span></div>
+    <div class="xs" id="heatName" style="color:#ff7466;margin-top:8px"></div>
+    <div id="nextBox"></div>
   </div>
-  <div class="card" id="goalCard"></div>
-  <div class="card arm" id="armCard" style="display:none"></div>
-  <div id="dayCard"></div>
-  <div class="stats3">
-    <div class="stat"><span class="xs mu">Done</span><b id="sDone">0/6</b></div>
-    <div class="stat"><span class="xs mu">Cravings beat</span><b id="sBeat">0</b></div>
-    <div class="stat"><span class="xs mu">Caved</span><b id="sCaved">0</b></div>
+  <div class="tellw">
+    <div class="tell"><textarea id="tellIn" rows="1" placeholder="What's going on? Tell me." aria-label="Tell me what's going on" oninput="tellSize()" enterkeyhint="send" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();tellGo()}"></textarea><button onclick="tellGo()" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#170500" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+    <div class="chiprow"><button class="ach" onclick="openBusy()">⏸️ Tied up</button><button class="ach" onclick="openFood()">🍽️ Ate something</button><button class="ach" onclick="openLog()">⛳ Did something</button><button class="ach" onclick="openCouch()">🛋️ Quick win</button></div>
   </div>
-  <div class="row between" style="margin:16px 2px 10px"><div class="h2 disp" style="margin:0">Today's orders</div><span class="sm mu" id="planName"></span></div>
+  <div class="card"><div class="row between" id="goalHead"></div><div class="rings" id="rings"></div></div>
+  <div id="gapBox"></div>
   <div id="taskList"></div>
+  <div class="card" id="weekCard" style="margin-top:12px"></div>
+  <div class="card" id="goalMini"></div>
 </section>
 
 <!-- TRAIN -->
 <section class="view" id="v-train">
   <div class="h1 disp">Train</div>
-  <p class="mu sm" style="margin:0 0 14px">Tap a day to see what's coming. On today's session, tap a numbered box each time you finish a set. A rest timer starts on its own.</p>
-  <div class="week" id="week"></div>
+  <p class="mu sm" style="margin:0 0 14px" id="trainSub"></p>
+  <div id="week" style="margin-bottom:12px"></div>
   <div id="session"></div>
   <div class="card">
     <div class="row between"><div class="h2 disp" style="margin:0">Bench log</div><span class="sm mu" id="benchBest"></span></div>
@@ -348,6 +401,7 @@ select{appearance:none;-webkit-appearance:none}
 <section class="view" id="v-progress">
   <div class="h1 disp">Progress</div>
   <p class="mu sm" style="margin:0 0 14px">Photos stay private to you. Same spot, same light, same time of day. The numbers decide how hard you get hit.</p>
+  <div class="card" id="goalCard"></div>
   <div class="card coach" id="coachCard"></div>
   <button class="btn fire" onclick="openCheckin()" style="margin-bottom:12px">📸 New check-in</button>
   <div id="verdict"></div>
@@ -375,18 +429,38 @@ select{appearance:none;-webkit-appearance:none}
   </div>
   <div class="card" id="healthCard"></div>
   <div class="card">
+    <div class="h2 disp">Your week</div>
+    <div class="grid2">
+      <div class="field"><label>Sessions a week</label><select id="sWkT"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      <div class="field"><label>Days moving a week</label><select id="sWkM"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    </div>
+    <div class="field" style="margin-bottom:6px"><label>What each day usually is. Tap to change.</label><div class="uw" id="usualWk"></div></div>
+    <p class="sm mu" style="margin:0" id="usualKey"></p>
+  </div>
+  <div class="card">
+    <div class="h2 disp">Notifications</div>
+    <div class="seg3" id="volSeg"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="field"><label>First roast of the day</label><input type="time" id="tMorning"></div>
+      <div class="field"><label>Go quiet at</label><input type="time" id="tQ1"></div>
+    </div>
+    <p class="sm mu" style="margin:0 0 12px">On days off, holidays, trips and sick days I leave you alone until 8am.</p>
+    <div class="btns"><button class="btn" onclick="armPush()">🔔 Arm roasts</button><button class="btn fire" onclick="testPush()">🔥 Test push</button></div>
+    <p class="sm mu" id="pushState" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card">
     <div class="h2 disp">Max heat</div>
     <input type="range" min="1" max="5" step="1" id="maxHeat">
     <div class="row between"><span class="sm mu">How nasty it's allowed to get</span><b id="maxHeatLbl"></b></div>
   </div>
+  <details class="adv"><summary>Fine tuning</summary>
   <div class="card">
-    <div class="h2 disp">Daily deadlines</div>
-    <div class="row between tline"><div><b>Rough times</b><div class="sm mu">Shows "This morning" instead of exact times and gives you an hour before the heat starts. Moved jobs keep the exact time you picked.</div></div><button class="switch" id="swRough"></button></div>
+    <div class="h2 disp">Job times</div>
+    <div class="row between tline"><div><b>Times that follow you</b><div class="sm mu">Jobs get a wide window, and it learns when you usually do them. Turn it off to set exact deadlines yourself.</div></div><button class="switch" id="swRough"></button></div>
     <div id="timeList"></div>
   </div>
   <div class="card">
-    <div class="h2 disp">Notifications</div>
-    <div class="field"><label>Morning wake-up roast</label><input type="time" id="tMorning"></div>
+    <div class="h2 disp">Which pushes you get</div>
     <div class="row between tline"><div><b>Night snack patrol</b><div class="sm mu">Two pushes in the evening to keep you out of the pantry</div></div><button class="switch" id="swPatrol"></button></div>
     <div class="grid2" style="margin-top:10px">
       <div class="field"><label>Patrol 1</label><input type="time" id="tP1"></div>
@@ -398,17 +472,12 @@ select{appearance:none;-webkit-appearance:none}
       <div class="field"><label>Random spot checks</label><select id="sSpots"><option value="0">None</option><option value="1">1 a day</option><option value="2">2 a day</option><option value="3">3 a day</option><option value="4">4 a day</option><option value="5">5 a day</option></select></div>
     </div>
     <div class="row between tline"><div><b>Live roasts</b><div class="sm mu">Claude writes each push from your actual day: your excuses, what you ate, how long you've been still. Off means the stock lines only.</div></div><button class="switch" id="swLive"></button></div>
-    <div class="row between tline"><div><b>Heads-up</b><div class="sm mu">A push before each job is due</div></div><button class="switch" id="swPre"></button></div>
+    <div class="row between tline"><div><b>Heads-up</b><div class="sm mu">A last call 15 minutes before a job goes late</div></div><button class="switch" id="swPre"></button></div>
     <div class="row between tline"><div><b>Water nags</b><div class="sm mu">Every 2 hours from 10am until the water's ticked</div></div><button class="switch" id="swWater"></button></div>
     <div class="row between tline"><div><b>Midday report card</b><div class="sm mu">How you're tracking at lunchtime</div></div><button class="switch" id="swMid"></button></div>
     <div class="row between tline"><div><b>Night verdict</b><div class="sm mu">Your score, 30 minutes before quiet time</div></div><button class="switch" id="swWrap"></button></div>
     <div class="row between tline" style="margin-bottom:12px"><div><b>Sunday weekly report</b><div class="sm mu">What the scale did this week, at 6pm</div></div><button class="switch" id="swWeekly"></button></div>
-    <div class="grid2">
-      <div class="field"><label>Quiet from</label><input type="time" id="tQ1"></div>
-      <div class="field"><label>Quiet until</label><input type="time" id="tQ2"></div>
-    </div>
-    <div class="btns"><button class="btn" onclick="armPush()">🔔 Arm roasts</button><button class="btn fire" onclick="testPush()">🔥 Test push</button></div>
-    <p class="sm mu" id="pushState" style="margin:10px 0 0"></p>
+    <div class="field"><label>Stay quiet until</label><input type="time" id="tQ2"></div>
   </div>
   <div class="card">
     <div class="h2 disp">Couch check</div>
@@ -419,6 +488,7 @@ select{appearance:none;-webkit-appearance:none}
     <div class="sec">Weekends and days off</div>
     <div class="grid2"><div class="field"><label>From</label><input type="time" id="tCe1"></div><div class="field"><label>Until</label><input type="time" id="tCe2"></div></div>
   </div>
+  </details>
   <div class="card">
     <div class="h2 disp">Install on iPhone</div>
     <ol class="sm mu" style="margin:0;padding-left:18px">
@@ -432,14 +502,14 @@ select{appearance:none;-webkit-appearance:none}
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v3.2</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.0</p>
 </section>
 </main>
 
 <nav id="nav">
   <button data-v="today" onclick="go('today')"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Today</button>
   <button data-v="train" onclick="go('train')"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>Train</button>
-  <button class="crave" onclick="openCrave()"><span class="b"><svg viewBox="0 0 24 24" stroke-width="2.4"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg></span>Craving</button>
+  <button class="crave" onclick="openAdd()"><span class="b"><svg viewBox="0 0 24 24" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span>Log it</button>
   <button data-v="eat" onclick="go('eat')"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Eat</button>
   <button data-v="progress" onclick="go('progress')"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Progress</button>
 </nav>
@@ -591,7 +661,7 @@ select{appearance:none;-webkit-appearance:none}
 <div class="toast" id="toast"></div>
 
 <script>
-const ROASTS = {"tiers": ["Warm Up", "Pulled Up", "Off The Leash", "No Mercy", "Kill Tony Mode"], "overdue": {"1": ["{task} is due. Not urgent. Just your entire personality riding on it.", "Friendly reminder about {task}. Enjoy the friendly part, it has a short shelf life.", "{task} o'clock. You know this. You set the time. Past you trusted you. Weird call by past you.", "Hey. {task}. I'm asking nicely, which is a thing I almost never do, so take the deal.", "{task} is on. Do it now and I go away. Wait and I bring friends.", "{task}. You've done harder things hungover at 6am on a Saturday prep shift. This is nothing.", "Not to be dramatic, but {task} is due and you're the only employee here.", "{task}. Quick one. Faster than the time you'll spend negotiating with yourself about it.", "Ticket's up: {task}. In a kitchen this would already be walking to the table.", "{task}. You don't need motivation. You need to stand up. Motivation shows up halfway."], "2": ["{task}, {late} late. What's the plan here? Wait it out until it expires like milk?", "\"I'll do it in a minute.\" That was {late} ago. Your minutes are longer than a golf round.", "{late} late on {task}. You'd write up a cook for this. Write yourself up.", "{task} is {late} overdue and you're still doing whatever this is. Is it worth it? It's not.", "{late} on {task}. If you called a supplier this late they'd drop you. Don't drop yourself.", "You run an on-call phone 24/7 and can't answer one alarm about {task}? {late}. Pick up.", "{task}, {late} late. This is the part where you say 'after this.' There's always an 'after this.'", "{late} late. {task} is sitting there like a card you swore you'd list on eBay three weeks ago.", "{task}. {late} late. You're not busy, you're buffering.", "{late} on {task}, and every minute you wait the excuse gets more creative. Save the creativity. Go."], "3": ["{late} late on {task}. You're not procrastinating anymore, you're doing it professionally. Go pro at something else.", "\"I deserve a rest.\" From what? {task} is {late} late and you've been resting since lunch.", "{task}, {late} overdue. You're losing an argument to furniture. The couch hasn't even said anything.", "{late} on {task}. You've got the follow-through of a guy who says 'we should grab a beer sometime.'", "Proud of you. {late} without doing {task}. That's real consistency. Wrong direction, great consistency.", "{late} late. You'd walk 18 holes chasing a ball you hit badly but you won't do {task} for the guy in the mirror.", "{task}. {late}. Your excuse right now is fresher than anything you cooked this week.", "{late} on {task}, you lazy prick. Get up before your ass and the cushion legally merge.", "You used to run a pass with forty tickets on the rail. One job, {task}, and it's {late} late. Fire it.", "{late} overdue. At this point {task} isn't a job, it's a hostage, and you're negotiating badly."], "4": ["{late} late on {task}. You told yourself this year was different. This year is wearing last year's pants.", "\"Tomorrow I'll go hard.\" Tomorrow-you is sick of carrying today-you. {task}, {late} late.", "{task}, {late} overdue. Your willpower has the shelf life of a cut avocado.", "{late} on {task}. You're not tired. Tired people did something. You did fuck all at a steady pace.", "Big fella. {late} late on {task}. The fridge has seen you more today than daylight has.", "{late}. If dodging {task} burned calories you'd be on a magazine cover. It doesn't. You're on the couch.", "{task}, {late} late. Every hour you sit there is a vote for the guy you hate in photos. Stop voting for him.", "You built businesses from nothing. You can't build 20 minutes for {task}? {late} late. Embarrassing, chef.", "{late} late. I've run out of polite. {task}, now, you soft bastard.", "{task}. {late}. Your gut's been waiting so long it started a podcast."], "5": ["{late} late on {task}. You fat, lying bastard. You promised. Get up and make it true.", "Kill Tony Mode. {late} on {task}. If you were a contestant, the band would've played you off an hour ago.", "{late}. You're not a work in progress, you're a work in stalling. {task}, right fucking now.", "{task}, {late} late. Your couch has a better body than you and it's made of foam and regret.", "{late} overdue. Picture six months from now if you keep this up. Same couch, bigger dent. {task}. Go.", "\"I'll start Monday.\" You've said that so many times Monday changed its number. {task}, {late} late.", "{late} late. You'd fire you. I'd fire you. Even the fridge is thinking about it. {task}.", "You absolute buffet of excuses. {late} on {task}. Close the kitchen and move.", "{late}. I've called you everything. You know what you are right now. {task} is how you stop being it.", "{task}. {late}. You've got the discipline of a seagull at a chip shop. Prove me wrong in the next ten minutes."]}, "task": {"walk": ["It's a walk. Toddlers do it. Drunks do it at 2am in flip-flops. You can do it.", "Your longest walk today was to the fridge. That's not a step count, that's a cry for help.", "Shoes on, door open, one foot after the other. It's not a fucking Mensa test.", "The footpath won't wear itself out. Get out there, you lazy prick.", "Your arse needs a change of scenery. Take it round the block.", "Ten minutes in, you'll feel better. You always do. You just never remember that bit."], "workout": ["Twenty push-ups. Can't do twenty? Well, that's exactly the fucking point, isn't it.", "The bench is collecting dust and you're collecting chins. Fair trade, I suppose.", "That bar's not going to press itself, princess.", "Your resistance bands have more tension in them than your whole week has.", "Bench, bands or push-ups. Pick one, you jelly-armed prick, and get started.", "Your muscles have filed a missing persons report. Go find them."], "meal": ["You were an exec chef. You know exactly what real food looks like. You're just choosing violence against yourself.", "Fifteen years running restaurants and you're eating like a 19-year-old at a gas station at 2am. Come on.", "You'd sack a cook who plated the shit you've been eating this week, chef.", "Clean meal. Not clean-ish. Clean. You of all people know the difference.", "Cook yourself something you'd actually be proud to send out of a kitchen."], "water": ["Drink some water. It's free, it comes out of the wall, and you're somehow still failing at it.", "Your piss looks like a Jack and Coke. Drink some water.", "Half your hunger is thirst, genius. Have a big glass and then see if you still want the chips.", "You're about 60 percent water and 40 percent excuses. Top up the right one.", "Water. The cheapest fix you'll ever ignore."], "weigh": ["Step on the scale, you coward. The number's the number whether you look at it or not.", "Avoiding the scale doesn't make you lighter. It just makes you a chicken.", "Before breakfast, after the toilet, no clothes, no excuses. On you get.", "The scale isn't judging you. I am. Get on it."], "checkin": ["Rate your day. And be honest, because I already know about the chips.", "Thirty seconds for the check-in. Even you can manage thirty seconds.", "If you're dodging the check-in, it's because today was rubbish. Log it anyway.", "Check in, dickhead. Hiding a shit day from an app is a new low, even for you."], "weekly": ["Sunday photo. Shirt off, same spot, same light. It's meant to hurt a bit. That's the point.", "Tape round the gut and a photo. The tape measure doesn't lie, unlike some people I know.", "Photo day. If you're hiding from the camera, it's because you already know what it'll show.", "Shirt off, photo, tape measure. Two minutes of honesty a week. You can handle that."]}, "snack": {"1": ["Hungry, or bored? Glass of water, ten minutes, then decide like an adult.", "That's not hunger. That's boredom with a mouth. Water first.", "You're a grown man negotiating with a packet of chips. And losing.", "Will this be worth it on the scale tomorrow? You know the answer. Close the cupboard.", "You just ate. Your stomach's fine. Your head's the one that's empty."], "2": ["Back again? Nothing in there changed in the last ten minutes. Neither did you.", "Second lap of the kitchen. You're not shopping, you're pacing.", "You opened the cupboard and stared at it like it owes you money. Walk out.", "You'd never let a cook graze the walk-in like this. Out."], "3": ["Third trip. You're losing a fight to a bag of fucking chips.", "Close the cupboard. Nothing in there fixes your day.", "Every 'just one' is the exact reason you downloaded this app.", "Third time. The pantry's not a therapist and it doesn't take your insurance."], "4": ["Fourth trip. You're not snacking, you're grazing like a big sad cow.", "Put it back, you human garbage disposal.", "You don't need it. You want it. Wanting it is how we got here.", "Step away from the snacks. The guy in the mirror is watching and he's not impressed."], "5": ["Five trips. Your stomach isn't a storage unit, you bottomless pit.", "Drop it. Every bite goes straight to the bit you hate in photos.", "I'm not even mad, I'm impressed. Five trips. Athlete, wrong sport.", "You'll eat that and feel like shit in twenty minutes. Skip to the end. Don't eat it."]}, "caved": ["Caved. You folded faster than a cheap camp chair.", "That's {caves} today. The snacks are training you now, not the other way round.", "Caved again. I'll be bringing this up at 6am. Loudly.", "{caves} caves. Self-control of a labrador at a barbecue.", "Logged. At least you're honest. Honest and full of chips.", "Gutless. Logged. Tomorrow's walk just got an extra lap."], "resisted": ["Beat it. That's a rep for your head. Look at you being a functioning adult.", "Craving killed. Lowkey proud of you. Don't make it weird.", "Pantry nil, Josh one. Keep that scoreboard ticking.", "Walked away from the cupboard. Do that a hundred times and you're a different guy.", "Willpower. Didn't even know you stocked it.", "Small win. Stack enough of them and they stop being small."], "patrol": ["Kitchen's closed. You of all people know what that means. Lights off, walk away.", "Snack patrol. Nothing good has ever come out of a pantry after 8pm. Not once.", "Caves today: {caves}. Don't make it a hat trick on the way to bed.", "Evening patrol. If you're standing in front of the fridge right now, I can see you. Close it.", "You're not hungry, you're bored and it's dark. Water, then bed.", "Remote down, kitchen closed. Tomorrow's scale is listening."], "ghost": ["Days without opening me. You've quit, haven't you, you gutless prick. Prove me wrong.", "Ghosting your own goals now? Typical. Open the app, coward.", "You disappeared faster than the free food at a staff party. Get back here.", "Radio silence. You're either dead or eating, and you don't look dead. Check in."], "morning": ["Morning. Today is {plan}. Streak's at {streak}. Don't be the guy who kills it before lunch.", "Up. {plan} today. Get it done early, before your brain wakes up and starts lawyering.", "New day, same big bastard, new chance. {plan} today. Let's make the bastard smaller.", "Morning. Weigh in, water, walk. {plan} later. Easy jobs first, then no excuses.", "Rise and grind. Mostly rise. {plan} today, streak {streak}. Go.", "Morning. You ran breakfast service for years. Run your own. {plan} today."], "done": ["{task}, done. Look at that. You're capable. Who knew.", "Ticked. Don't get cocky, the day's not over yet.", "{task} done. Bare minimum for a functioning adult, but I'll take it.", "Good. Now do the next one before you go soft again.", "{task}, done. See? It didn't kill you. Do the rest.", "Ticked off. Even a broken clock gets it right twice a day."], "alldone": ["Every box ticked. That's the bloke you said you'd be. Same again tomorrow.", "Full day, no excuses, streak's alive. Go to bed proud, you animal."], "grudge": ["And don't think I've forgotten about yesterday.", "Yesterday was a write-off. Today won't be.", "You still owe me for yesterday. Pay it back today.", "Yesterday you folded. Today you don't."], "progress": {"first": ["First check-in logged. This is your before. Make sure there's an after, or it's just a sad photo of a bloke in his kitchen."], "win": ["Down {kg} kg. The mirror's starting to owe you an apology.", "Actual progress. I'm almost speechless. Almost. Don't get comfortable.", "Moving the right way. Keep stacking days like this and you'll be buying new jeans for the right reason.", "Numbers are dropping. Shut up and keep going. And don't celebrate with a pizza, I know you."], "stall": ["{weeks} weeks and the scale hasn't moved. It's not broken. You are.", "Same body, different date. Are you just re-uploading the old photo?", "Flat as. Congratulations on maintaining the problem.", "Nothing's changing because nothing's changing. Look at your ticks. Then look at the snacks.", "Plateau? Bro, you're not on a plateau, you're on a couch.", "The scale's not broken. It's just honest, which is more than I can say for your food log.", "{weeks} weeks and nothing's moved, except the snacks from the cupboard to your gob.", "Same photo, same gut, same excuses. Are you trying, or are you just modelling for the before shot?", "{weeks} weeks flat. Something you're doing isn't working, and I think you already know what it is. It's the snacks. It's always the snacks."], "back": ["Up {kg} kg. Going backwards at a pace that'd impress a reversing truck.", "Your pants didn't shrink in the wash, bro. You grew.", "You're bulking. By accident. With Tim Tams.", "Put the photos side by side and tell me with a straight face you've been trying.", "Up {kg} kg. You paid for that with every 'just one' you said this week.", "You're not losing weight, you're collecting it.", "The scale saw you coming and braced itself.", "Up {kg} kg. You're not losing the war, you're catering for the other side.", "Heavier than last time. Your scale should be on danger money.", "Up {kg} kg. You're going the wrong way so fast you'll lap yourself."]}, "pre": ["{task} in {mins} minutes. Start getting ready now so you can't pretend you forgot.", "Heads up. {task} in {mins}. This is the only polite message you get.", "{mins} minutes till {task}. Put the snack down, find your shoes.", "{task} in {mins}. Mise en place, chef. Get set before the ticket prints.", "{mins} minutes. If you're sitting, stand. If you're eating, stop. {task} is coming.", "Warning shot: {task} in {mins}. Miss it and I start swinging.", "{task} in {mins} minutes. Future you is begging present you. Listen to him for once."], "spot": ["Spot check. What are you doing right now? If the answer starts with 'just', get up.", "Random inspection. Ten squats. Now. I'll know if you don't, because you'll know.", "Spot check. If your hand is in a packet, take it out and put it on a dumbbell.", "Quick audit: {done} of {total} done. In a kitchen that's a sinking service. Pick up a ticket.", "When did you last move? If you have to think about it, it's been too long.", "Spot check. Stand up, suck the gut in, walk one lap of the house. Wobble with purpose.", "Inspection. Drop and give me ten push-ups. Knees are fine. Lying there isn't.", "You're {toGo} kg from your goal and you're horizontal. Bold strategy. Let's see if it pays off.", "Spot check. Walk to the letterbox and back. The bar is on the floor. Step over it.", "Random audit. You've gone quiet. Quiet usually means snacks. Prove me wrong.", "Spot check. Drink a glass of water and do one job. Two minutes. Go."], "waternag": ["Water. It's free, it comes out of the wall, and you're still losing to it.", "Big glass of water. Half your 'hunger' is thirst wearing a disguise.", "Had actual water today, or just Coke Zero and vibes? Drink.", "Water, you dried-out sultana. One big glass. Then another.", "Fish manage two liters a day with no hands. Get it done.", "Drink some water before you go looking for something to eat. Then see if you still want it."], "midday": {"good": ["Midday: on track. Don't get cocky. The afternoon is where you usually fold like a lawn chair.", "Half the day gone, nothing late. Shocking. Keep going before you remember who you are.", "{done} of {total}, all on time. Somebody check on Josh, he's acting weird."], "bad": ["Midday: {done} of {total}. You're behind, and lunch is not the comeback you think it is.", "{done} of {total} by lunch. That's a fail. Pull your finger out.", "Half the day gone, half the jobs ignored. The afternoon won't save you, but getting up might.", "{done} of {total}. You're running today like a Denny's at 3am. Clean it up."], "zero": ["Midday report: zero. A dead pot plant has done more today.", "Lunchtime and nothing ticked. Did you even get out of bed, or are you texting from it?", "Zero by midday. Impressive commitment to nothing. Redirect it."]}, "wrap": {"good": ["Every job ticked. That's the guy you said you'd be. Same again tomorrow.", "Clean sweep. Don't get used to the praise. I'm back at sunrise.", "All done. Go to bed proud, you animal. Then do it again."], "bad": ["Today: {done} of {total}. You lost today. Go to bed thinking about it, then win tomorrow.", "Final score: {done} of {total} and {caves} caves. Tomorrow starts at heat two.", "You talked big and did a little. Tomorrow, flip that.", "{done} of {total}. If today was a job interview, security would be walking you out.", "Half the day dodged. Those jobs will be waiting at 6am, and so will I.", "{done} of {total}. The excuses won. Tomorrow they don't get a seat."]}, "weekly": {"down": ["Down {kg} kg this week. That's real. Now do it again, and don't celebrate with a pizza.", "Down {kg} kg. {toGo} to go. The bloke in the mirror's starting to owe you an apology.", "Down {kg} kg. Proof it works when you stop being a sook. Keep stacking.", "Down {kg} kg this week. Holy shit. Do it again and I might stop calling you a fat prick. Might."], "up": ["Up {kg} kg this week. You went backwards, you greedy bastard. Fix it.", "Up {kg} kg. That's not water weight. That's Oreo weight.", "Heavier than last Sunday, with {toGo} kg still to go. You're walking the wrong way."], "flat": ["Flat. A whole week and nothing to show for it. Congrats on maintaining the problem.", "No change. Seven days of effort, or seven days of bullshit? The scale knows.", "Same as last week. You're not losing it, you're babysitting it."], "none": ["No weigh-ins this week. Hiding from the scale doesn't make you lighter, you gutless prick.", "Can't grade your week because you didn't weigh in, coward. That's a fail by default."]}, "weighin": {"first": ["{kg} kg. That's your line in the sand. Everything from here gets judged against it.", "Starting weight logged. No more hiding from the number, big fella."], "down": ["Down {kg} kg since last time. {toGo} to go. Don't let it go to your head, or your gut.", "Lighter. Look at that, the scale finally has something nice to say.", "Down {kg}. That's {lost} kg gone since day one. You're starting to look like you meant it.", "{toGo} kg to go. Celebrate with a walk, not a sausage roll.", "Down {kg}. The big bastard's actually doing it. Don't muck it up today."], "up": ["Up {kg} kg. What did you eat last night, a wedding cake?", "Heavier than last time. The scale's not broken. You are.", "Up {kg}. That's the snacks talking. Tell them to shut up today.", "Up again, with {toGo} kg still to go. You're adding to the pile, genius.", "Up {kg} kg. Your scale needs counselling after that one."], "same": ["Same as last time. 'Holding steady' is just a nice way of saying stuck.", "No change. The scale's as bored of your bullshit as I am."], "milestone": ["That's {lost} kg gone since you started. Proper milestone. Don't you dare ruin it.", "{lost} kg down from day one. The before photo's starting to look like a different bloke."]}, "evening": {"good": ["Solid day. You're slowly turning into someone I don't have to yell at.", "Good score. Remember it, because you'll forget it tomorrow at 3pm.", "You ate clean and you moved. Who are you? Keep it up."], "mid": ["Average day. You half-arsed it with your full arse. Do better tomorrow.", "Three out of five. Not a disaster, not a win, just mediocre. Pick a side.", "Middling. Middling gets you a middling gut. Lift tomorrow."], "bad": ["Bad day and you know it. That eating score is a crime scene.", "You rated it low because it was shit. Remember this feeling next time the pantry calls.", "Garbage day. You ate like a skip bin and moved like a parked car. Tomorrow, clean."]}, "setup": ["Starting point locked in. No more pretending you don't know the numbers.", "That's your before. From now on everything gets measured against it, and so do you."], "health": {"good": ["{steps} steps. Finally. Your Watch is proud, even if your gut isn't yet.", "{steps} steps and {kcal} active calories. Look at that, the lazy prick can move.", "{steps} steps, goal smashed. Don't celebrate with a pie.", "{steps} steps. Walk's ticked off for you. Keep this up and your shoes might even survive."], "mid": ["{steps} steps. Half-arsed. The goal's {goal}. Go finish it.", "{steps} of {goal}. You did half the job, like a contractor on a Friday afternoon. Finish it.", "{steps} steps. Not nothing, not enough. Close the gap before bed."], "bad": ["{steps} steps. A pot plant moves more than you. Go for a walk.", "{steps} steps? Your Watch thinks you've died. Get up and prove it wrong.", "{steps} steps. That's not a step count, that's a cry for help.", "{steps} steps all day. You've walked further in your dreams, you lazy prick."], "none": ["Health data synced, but no steps came through. Either your phone's broken or you didn't move.", "Synced. Now go do something worth tracking."]}, "food": {"clean": ["{food}. Clean. Look at you eating like a guy who used to run a kitchen.", "Logged. That's a real meal. Do it again next time and I'll shut up for an hour.", "Clean plate, clean conscience. Don't ruin it at 3pm in front of the pantry.", "Now that's food. Your gut's confused, but it'll get used to it.", "{food}. Proper. You'd send that out of a kitchen without blushing."], "decent": ["{food}. Not bad, not great. A solid six out of ten, like your short game.", "Decent. The bread's doing a lot of heavy lifting there, but I'll allow it.", "Passable. Next one's cleaner, chef. You know exactly how.", "Fine. Not a win, not a felony. The next meal better be better.", "{food}. Middle of the road. Middle of the road is how you stay the same size."], "off": ["{food}. That's off track and you know it. Logged, so at least you're honest.", "Off the plan. Fifteen years running kitchens and that's what you went with? Come on, chef.", "Off track. One bad meal doesn't kill the day. Two does. Next one's clean.", "Logged it, didn't hide it. Good. Now go for a walk and make the next one count.", "That's the kind of meal that turns a quick bite into a second chin.", "{food}. You didn't slip. You took a running start and cannonballed."], "feral": ["{food}. Disgusting. Your arteries just filed a class action.", "Jesus Christ. That's not a meal, that's a cry for help with sauce on it.", "You ate that like the scale owed you money. Next meal clean, no arguments.", "That went straight to the gut, pulled up a lawn chair and cracked a beer.", "You greedy bastard. Logged. Drink a big glass of water and get the next one right.", "Own it, move on, and don't you dare go back for seconds."], "wrap": ["Off-track meals today: {off}. Tomorrow that number's zero.", "And {off} off-track meals logged. Don't think I didn't notice.", "Plus {off} off-track meals. Honest, but still shit. Clean it up tomorrow."]}, "excuse": {"weak": ["\"Tired.\" You've been tired since 2009. Moved, and it's in the file.", "\"Can't be bothered.\" Finally, honesty. Still has to happen, just later, and now you get roasted twice.", "\"Forgot.\" Your phone screamed at you. Moved. Don't forget again.", "That's not a reason, that's a mood. Moved, and the next push is going to hurt.", "Weak excuse plus a delay. Two for one. Your record's getting thick.", "Tired is what people say after they did something. Moved. Logged."], "fair": ["Fair. Moved to {time}. You picked it, so no grace period.", "Real reason. {time}. Don't make me come looking for you.", "Accepted. {time}. Life happens. Excuses don't.", "Noted. {time} it is. Be late to your own reschedule and I'll lose my mind."], "skip": ["Fine. Skipped: {why}. It's on the record, and the record doesn't forget.", "Skipped: {why}. Legit, so no roast. This time.", "Okay, {why}. Skipped. Tomorrow it's back on the rail."], "weakskip": ["Skipped because \"{why}\"? That's not a reason, that's a confession. Logged.", "\"{why}\". Somewhere a big guy who actually did it is laughing at you.", "Skipped for \"{why}\". Write that on your headstone. Actually, let's not need one yet."]}, "couch": {"1": ["{idle} without moving. Not judging. Okay, a little. Get up and do one small thing.", "{idle} on the couch. Your legs called. They want to know if they're still employed.", "Couch check. {idle} still. Stand up, stretch, pick a quick win. Five minutes, tops.", "{idle} parked. That's not rest, that's marinating. Flip yourself.", "Hey. {idle}. The couch is great. It'll still be there in ten minutes. Go do something."], "2": ["{idle} on the couch. You're not watching TV anymore. The TV is watching you, and it looks worried.", "\"Just one more episode.\" That was {idle} ago. Netflix is asking if you're still alive.", "{idle} still. Lions sleep 20 hours a day too. Lions also hunt. You hunted a remote.", "{idle}. If you sit any longer the cushion is filing for joint custody.", "{idle} without moving. Your step count looks like a typo. Fix it."], "3": ["{idle} on the couch, you lazy fuck. Get up and do something. Anything with a pulse.", "{idle} still. You're not a couch potato, you're the whole sack, and it's starting to sprout.", "{idle}. You've been horizontal so long your phone switched to landscape.", "{idle} parked. Plants move more than you and they're stuck in a pot.", "\"I'm just resting my eyes.\" Your eyes have been resting for {idle}. Take your legs for a walk instead."], "4": ["{idle}. The remote's had more of a workout today than you have.", "{idle} still. You're not tired, you're comfortable being a disappointment. Change one of those.", "{idle} on that couch. It's not furniture anymore, it's life support, and I'm pulling the plug.", "{idle}. You'd never let a kitchen sit idle this long during service. Your body's the kitchen. Fire something.", "{idle}. You soft, sitting bastard. One quick win. That's all I want."], "5": ["{idle}. You fat, lazy fuck. Off the couch. Right now. I'm not stopping.", "{idle}. If laziness burned calories you'd be a fucking supermodel. It doesn't. Move.", "Kill Tony Mode. {idle} on your ass. Even the dent in the couch is embarrassed for you.", "{idle}. You human beanbag. Stand up before they have to cut you out of it.", "{idle} still. The guy you want to be isn't on that couch. You are. Swap places."]}, "wins": ["🏋️ 20 squats", "💪 10 push-ups, knees are fine", "🚶 Walk round the block", "🧹 Tidy one room, 10 minutes", "🧘 Stretch for 5 minutes", "🍽️ Do the dishes properly", "🪜 Stairs, up and down 5 times", "🌱 15 minutes in the yard", "🗑️ Bins out and a lap of the yard", "🧺 Hang out or fold a load of washing", "🚗 Clean out the car, 10 minutes", "🏃 Walk to the shops instead of driving", "⏱️ 2 minute plank, broken up is fine", "🐕 Walk the dog, or pretend you have one", "🦵 30 calf raises while you brush your teeth", "🧽 Wipe down the kitchen", "🎒 Carry something heavy round the house twice", "📦 Sort one cupboard or drawer", "🚿 Hose the driveway or wash the car", "🔁 Stand up and sit down 15 times"], "couchwin": ["Up and moving. See? The couch didn't even notice you left.", "Quick win done. One more of those and you're basically an athlete. A slow one.", "Look at you, vertical. Feels weird, right? That's called effort.", "Done. That's how it works. Small thing, then another small thing. Don't sit straight back down.", "Ticked. Your couch is sad. Good.", "Off the couch and something got done. Write that on the fridge. Don't open the fridge."], "couchbusy": {"fair": ["Fair. I'll leave you alone for {mins} minutes. Then we talk.", "Real reason. Back off for {mins}. Don't make me regret it.", "Fine. {mins} minutes. The couch timer keeps running though."], "weak": ["That's not busy, that's lying down with extra steps. I'll be back in {mins} minutes.", "Weak. Logged. You get {mins} minutes and then I get louder.", "Nice try. {mins} minutes, then you're doing a quick win whether you like it or not."]}};
+const ROASTS = {"tiers": ["Warm Up", "Pulled Up", "Off The Leash", "No Mercy", "Kill Tony Mode"], "overdue": {"1": ["{task} is due. Not urgent. Just your entire personality riding on it.", "Friendly reminder about {task}. Enjoy the friendly part, it has a short shelf life.", "{task} o'clock. You know this. You set the time. Past you trusted you. Weird call by past you.", "Hey. {task}. I'm asking nicely, which is a thing I almost never do, so take the deal.", "{task} is on. Do it now and I go away. Wait and I bring friends.", "{task}. You've done harder things hungover at 6am on a Saturday prep shift. This is nothing.", "Not to be dramatic, but {task} is due and you're the only employee here.", "{task}. Quick one. Faster than the time you'll spend negotiating with yourself about it.", "Ticket's up: {task}. In a kitchen this would already be walking to the table.", "{task}. You don't need motivation. You need to stand up. Motivation shows up halfway."], "2": ["{task}, {late} late. What's the plan here? Wait it out until it expires like milk?", "\"I'll do it in a minute.\" That was {late} ago. Your minutes are longer than a golf round.", "{late} late on {task}. You'd write up a cook for this. Write yourself up.", "{task} is {late} overdue and you're still doing whatever this is. Is it worth it? It's not.", "{late} on {task}. If you called a supplier this late they'd drop you. Don't drop yourself.", "You run an on-call phone 24/7 and can't answer one alarm about {task}? {late}. Pick up.", "{task}, {late} late. This is the part where you say 'after this.' There's always an 'after this.'", "{late} late. {task} is sitting there like a card you swore you'd list on eBay three weeks ago.", "{task}. {late} late. You're not busy, you're buffering.", "{late} on {task}, and every minute you wait the excuse gets more creative. Save the creativity. Go."], "3": ["{late} late on {task}. You're not procrastinating anymore, you're doing it professionally. Go pro at something else.", "\"I deserve a rest.\" From what? {task} is {late} late and you've been resting since lunch.", "{task}, {late} overdue. You're losing an argument to furniture. The couch hasn't even said anything.", "{late} on {task}. You've got the follow-through of a guy who says 'we should grab a beer sometime.'", "Proud of you. {late} without doing {task}. That's real consistency. Wrong direction, great consistency.", "{late} late. You'd walk 18 holes chasing a ball you hit badly but you won't do {task} for the guy in the mirror.", "{task}. {late}. Your excuse right now is fresher than anything you cooked this week.", "{late} on {task}, you lazy prick. Get up before your ass and the cushion legally merge.", "You used to run a pass with forty tickets on the rail. One job, {task}, and it's {late} late. Fire it.", "{late} overdue. At this point {task} isn't a job, it's a hostage, and you're negotiating badly."], "4": ["{late} late on {task}. You told yourself this year was different. This year is wearing last year's pants.", "\"Tomorrow I'll go hard.\" Tomorrow-you is sick of carrying today-you. {task}, {late} late.", "{task}, {late} overdue. Your willpower has the shelf life of a cut avocado.", "{late} on {task}. You're not tired. Tired people did something. You did fuck all at a steady pace.", "Big fella. {late} late on {task}. The fridge has seen you more today than daylight has.", "{late}. If dodging {task} burned calories you'd be on a magazine cover. It doesn't. You're on the couch.", "{task}, {late} late. Every hour you sit there is a vote for the guy you hate in photos. Stop voting for him.", "You built businesses from nothing. You can't build 20 minutes for {task}? {late} late. Embarrassing, chef.", "{late} late. I've run out of polite. {task}, now, you soft bastard.", "{task}. {late}. Your gut's been waiting so long it started a podcast."], "5": ["{late} late on {task}. You fat, lying bastard. You promised. Get up and make it true.", "Kill Tony Mode. {late} on {task}. If you were a contestant, the band would've played you off an hour ago.", "{late}. You're not a work in progress, you're a work in stalling. {task}, right fucking now.", "{task}, {late} late. Your couch has a better body than you and it's made of foam and regret.", "{late} overdue. Picture six months from now if you keep this up. Same couch, bigger dent. {task}. Go.", "\"I'll start Monday.\" You've said that so many times Monday changed its number. {task}, {late} late.", "{late} late. You'd fire you. I'd fire you. Even the fridge is thinking about it. {task}.", "You absolute buffet of excuses. {late} on {task}. Close the kitchen and move.", "{late}. I've called you everything. You know what you are right now. {task} is how you stop being it.", "{task}. {late}. You've got the discipline of a seagull at a chip shop. Prove me wrong in the next ten minutes."]}, "task": {"walk": ["It's a walk. Toddlers do it. Drunks do it at 2am in flip-flops. You can do it.", "Your longest walk today was to the fridge. That's not a step count, that's a cry for help.", "Shoes on, door open, one foot after the other. It's not a fucking Mensa test.", "The footpath won't wear itself out. Get out there, you lazy prick.", "Your arse needs a change of scenery. Take it round the block.", "Ten minutes in, you'll feel better. You always do. You just never remember that bit."], "workout": ["Twenty push-ups. Can't do twenty? Well, that's exactly the fucking point, isn't it.", "The bench is collecting dust and you're collecting chins. Fair trade, I suppose.", "That bar's not going to press itself, princess.", "Your resistance bands have more tension in them than your whole week has.", "Bench, bands or push-ups. Pick one, you jelly-armed prick, and get started.", "Your muscles have filed a missing persons report. Go find them."], "meal": ["You were an exec chef. You know exactly what real food looks like. You're just choosing violence against yourself.", "Fifteen years running restaurants and you're eating like a 19-year-old at a gas station at 2am. Come on.", "You'd sack a cook who plated the shit you've been eating this week, chef.", "Clean meal. Not clean-ish. Clean. You of all people know the difference.", "Cook yourself something you'd actually be proud to send out of a kitchen."], "water": ["Drink some water. It's free, it comes out of the wall, and you're somehow still failing at it.", "Your piss looks like a Jack and Coke. Drink some water.", "Half your hunger is thirst, genius. Have a big glass and then see if you still want the chips.", "You're about 60 percent water and 40 percent excuses. Top up the right one.", "Water. The cheapest fix you'll ever ignore."], "weigh": ["Step on the scale, you coward. The number's the number whether you look at it or not.", "Avoiding the scale doesn't make you lighter. It just makes you a chicken.", "Before breakfast, after the toilet, no clothes, no excuses. On you get.", "The scale isn't judging you. I am. Get on it."], "checkin": ["Rate your day. And be honest, because I already know about the chips.", "Thirty seconds for the check-in. Even you can manage thirty seconds.", "If you're dodging the check-in, it's because today was rubbish. Log it anyway.", "Check in, dickhead. Hiding a shit day from an app is a new low, even for you."], "weekly": ["Sunday photo. Shirt off, same spot, same light. It's meant to hurt a bit. That's the point.", "Tape round the gut and a photo. The tape measure doesn't lie, unlike some people I know.", "Photo day. If you're hiding from the camera, it's because you already know what it'll show.", "Shirt off, photo, tape measure. Two minutes of honesty a week. You can handle that."]}, "snack": {"1": ["Hungry, or bored? Glass of water, ten minutes, then decide like an adult.", "That's not hunger. That's boredom with a mouth. Water first.", "You're a grown man negotiating with a packet of chips. And losing.", "Will this be worth it on the scale tomorrow? You know the answer. Close the cupboard.", "You just ate. Your stomach's fine. Your head's the one that's empty."], "2": ["Back again? Nothing in there changed in the last ten minutes. Neither did you.", "Second lap of the kitchen. You're not shopping, you're pacing.", "You opened the cupboard and stared at it like it owes you money. Walk out.", "You'd never let a cook graze the walk-in like this. Out."], "3": ["Third trip. You're losing a fight to a bag of fucking chips.", "Close the cupboard. Nothing in there fixes your day.", "Every 'just one' is the exact reason you downloaded this app.", "Third time. The pantry's not a therapist and it doesn't take your insurance."], "4": ["Fourth trip. You're not snacking, you're grazing like a big sad cow.", "Put it back, you human garbage disposal.", "You don't need it. You want it. Wanting it is how we got here.", "Step away from the snacks. The guy in the mirror is watching and he's not impressed."], "5": ["Five trips. Your stomach isn't a storage unit, you bottomless pit.", "Drop it. Every bite goes straight to the bit you hate in photos.", "I'm not even mad, I'm impressed. Five trips. Athlete, wrong sport.", "You'll eat that and feel like shit in twenty minutes. Skip to the end. Don't eat it."]}, "caved": ["Caved. You folded faster than a cheap camp chair.", "That's {caves} today. The snacks are training you now, not the other way round.", "Caved again. I'll be bringing this up at 6am. Loudly.", "{caves} caves. Self-control of a labrador at a barbecue.", "Logged. At least you're honest. Honest and full of chips.", "Gutless. Logged. Tomorrow's walk just got an extra lap."], "resisted": ["Beat it. That's a rep for your head. Look at you being a functioning adult.", "Craving killed. Lowkey proud of you. Don't make it weird.", "Pantry nil, Josh one. Keep that scoreboard ticking.", "Walked away from the cupboard. Do that a hundred times and you're a different guy.", "Willpower. Didn't even know you stocked it.", "Small win. Stack enough of them and they stop being small."], "patrol": ["Kitchen's closed. You of all people know what that means. Lights off, walk away.", "Snack patrol. Nothing good has ever come out of a pantry after 8pm. Not once.", "Caves today: {caves}. Don't make it a hat trick on the way to bed.", "Evening patrol. If you're standing in front of the fridge right now, I can see you. Close it.", "You're not hungry, you're bored and it's dark. Water, then bed.", "Remote down, kitchen closed. Tomorrow's scale is listening."], "ghost": ["Days without opening me. You've quit, haven't you, you gutless prick. Prove me wrong.", "Ghosting your own goals now? Typical. Open the app, coward.", "You disappeared faster than the free food at a staff party. Get back here.", "Radio silence. You're either dead or eating, and you don't look dead. Check in."], "morning": ["Morning. Today is {plan}. Streak's at {streak}. Don't be the guy who kills it before lunch.", "Up. {plan} today. Get it done early, before your brain wakes up and starts lawyering.", "New day, same big bastard, new chance. {plan} today. Let's make the bastard smaller.", "Morning. Weigh in, water, walk. {plan} later. Easy jobs first, then no excuses.", "Rise and grind. Mostly rise. {plan} today, streak {streak}. Go.", "Morning. You ran breakfast service for years. Run your own. {plan} today."], "done": ["{task}, done. Look at that. You're capable. Who knew.", "Ticked. Don't get cocky, the day's not over yet.", "{task} done. Bare minimum for a functioning adult, but I'll take it.", "Good. Now do the next one before you go soft again.", "{task}, done. See? It didn't kill you. Do the rest.", "Ticked off. Even a broken clock gets it right twice a day."], "alldone": ["Every box ticked. That's the guy you said you'd be. Same again tomorrow.", "Full day, no excuses, streak's alive. Go to bed proud, you animal."], "grudge": ["And don't think I've forgotten about yesterday.", "Yesterday was a write-off. Today won't be.", "You still owe me for yesterday. Pay it back today.", "Yesterday you folded. Today you don't."], "progress": {"first": ["First check-in logged. This is your before. Make sure there's an after, or it's just a sad photo of a bloke in his kitchen."], "win": ["Down {kg} kg. The mirror's starting to owe you an apology.", "Actual progress. I'm almost speechless. Almost. Don't get comfortable.", "Moving the right way. Keep stacking days like this and you'll be buying new jeans for the right reason.", "Numbers are dropping. Shut up and keep going. And don't celebrate with a pizza, I know you."], "stall": ["{weeks} weeks and the scale hasn't moved. It's not broken. You are.", "Same body, different date. Are you just re-uploading the old photo?", "Flat as. Congratulations on maintaining the problem.", "Nothing's changing because nothing's changing. Look at your ticks. Then look at the snacks.", "Plateau? Bro, you're not on a plateau, you're on a couch.", "The scale's not broken. It's just honest, which is more than I can say for your food log.", "{weeks} weeks and nothing's moved, except the snacks from the cupboard to your gob.", "Same photo, same gut, same excuses. Are you trying, or are you just modelling for the before shot?", "{weeks} weeks flat. Something you're doing isn't working, and I think you already know what it is. It's the snacks. It's always the snacks."], "back": ["Up {kg} kg. Going backwards at a pace that'd impress a reversing truck.", "Your pants didn't shrink in the wash, bro. You grew.", "You're bulking. By accident. With Tim Tams.", "Put the photos side by side and tell me with a straight face you've been trying.", "Up {kg} kg. You paid for that with every 'just one' you said this week.", "You're not losing weight, you're collecting it.", "The scale saw you coming and braced itself.", "Up {kg} kg. You're not losing the war, you're catering for the other side.", "Heavier than last time. Your scale should be on danger money.", "Up {kg} kg. You're going the wrong way so fast you'll lap yourself."]}, "pre": ["{task} in {mins} minutes. Start getting ready now so you can't pretend you forgot.", "Heads up. {task} in {mins}. This is the only polite message you get.", "{mins} minutes till {task}. Put the snack down, find your shoes.", "{task} in {mins}. Mise en place, chef. Get set before the ticket prints.", "{mins} minutes. If you're sitting, stand. If you're eating, stop. {task} is coming.", "Warning shot: {task} in {mins}. Miss it and I start swinging.", "{task} in {mins} minutes. Future you is begging present you. Listen to him for once."], "spot": ["Spot check. What are you doing right now? If the answer starts with 'just', get up.", "Random inspection. Ten squats. Now. I'll know if you don't, because you'll know.", "Spot check. If your hand is in a packet, take it out and put it on a dumbbell.", "Quick audit: {done} of {total} done. In a kitchen that's a sinking service. Pick up a ticket.", "When did you last move? If you have to think about it, it's been too long.", "Spot check. Stand up, suck the gut in, walk one lap of the house. Wobble with purpose.", "Inspection. Drop and give me ten push-ups. Knees are fine. Lying there isn't.", "You're {toGo} kg from your goal and you're horizontal. Bold strategy. Let's see if it pays off.", "Spot check. Walk to the letterbox and back. The bar is on the floor. Step over it.", "Random audit. You've gone quiet. Quiet usually means snacks. Prove me wrong.", "Spot check. Drink a glass of water and do one job. Two minutes. Go."], "waternag": ["Water. It's free, it comes out of the wall, and you're still losing to it.", "Big glass of water. Half your 'hunger' is thirst wearing a disguise.", "Had actual water today, or just Coke Zero and vibes? Drink.", "Water, you dried-out sultana. One big glass. Then another.", "Fish manage two liters a day with no hands. Get it done.", "Drink some water before you go looking for something to eat. Then see if you still want it."], "midday": {"good": ["Midday: on track. Don't get cocky. The afternoon is where you usually fold like a lawn chair.", "Half the day gone, nothing late. Shocking. Keep going before you remember who you are.", "{done} of {total}, all on time. Somebody check on Josh, he's acting weird."], "bad": ["Midday: {done} of {total}. You're behind, and lunch is not the comeback you think it is.", "{done} of {total} by lunch. That's a fail. Get your head out of your ass.", "Half the day gone, half the jobs ignored. The afternoon won't save you, but getting up might.", "{done} of {total}. You're running today like a Denny's at 3am. Clean it up."], "zero": ["Midday report: zero. A dead pot plant has done more today.", "Lunchtime and nothing ticked. Did you even get out of bed, or are you texting from it?", "Zero by midday. Impressive commitment to nothing. Redirect it."]}, "wrap": {"good": ["Every job ticked. That's the guy you said you'd be. Same again tomorrow.", "Clean sweep. Don't get used to the praise. I'm back at sunrise.", "All done. Go to bed proud, you animal. Then do it again."], "bad": ["Today: {done} of {total}. You lost today. Go to bed thinking about it, then win tomorrow.", "Final score: {done} of {total} and {caves} caves. Tomorrow starts at heat two.", "You talked big and did a little. Tomorrow, flip that.", "{done} of {total}. If today was a job interview, security would be walking you out.", "Half the day dodged. Those jobs will be waiting at 6am, and so will I.", "{done} of {total}. The excuses won. Tomorrow they don't get a seat."]}, "weekly": {"down": ["Down {kg} kg this week. That's real. Now do it again, and don't celebrate with a pizza.", "Down {kg} kg. {toGo} to go. The bloke in the mirror's starting to owe you an apology.", "Down {kg} kg. Proof it works when you stop being a sook. Keep stacking.", "Down {kg} kg this week. Holy shit. Do it again and I might stop calling you a fat prick. Might."], "up": ["Up {kg} kg this week. You went backwards, you greedy bastard. Fix it.", "Up {kg} kg. That's not water weight. That's Oreo weight.", "Heavier than last Sunday, with {toGo} kg still to go. You're walking the wrong way."], "flat": ["Flat. A whole week and nothing to show for it. Congrats on maintaining the problem.", "No change. Seven days of effort, or seven days of bullshit? The scale knows.", "Same as last week. You're not losing it, you're babysitting it."], "none": ["No weigh-ins this week. Hiding from the scale doesn't make you lighter, you gutless prick.", "Can't grade your week because you didn't weigh in, coward. That's a fail by default."]}, "weighin": {"first": ["{kg} kg. That's your line in the sand. Everything from here gets judged against it.", "Starting weight logged. No more hiding from the number, big fella."], "down": ["Down {kg} kg since last time. {toGo} to go. Don't let it go to your head, or your gut.", "Lighter. Look at that, the scale finally has something nice to say.", "Down {kg}. That's {lost} kg gone since day one. You're starting to look like you meant it.", "{toGo} kg to go. Celebrate with a walk, not a sausage roll.", "Down {kg}. The big bastard's actually doing it. Don't muck it up today."], "up": ["Up {kg} kg. What did you eat last night, a wedding cake?", "Heavier than last time. The scale's not broken. You are.", "Up {kg}. That's the snacks talking. Tell them to shut up today.", "Up again, with {toGo} kg still to go. You're adding to the pile, genius.", "Up {kg} kg. Your scale needs counselling after that one."], "same": ["Same as last time. 'Holding steady' is just a nice way of saying stuck.", "No change. The scale's as bored of your bullshit as I am."], "milestone": ["That's {lost} kg gone since you started. Proper milestone. Don't you dare ruin it.", "{lost} kg down from day one. The before photo's starting to look like a different bloke."]}, "evening": {"good": ["Solid day. You're slowly turning into someone I don't have to yell at.", "Good score. Remember it, because you'll forget it tomorrow at 3pm.", "You ate clean and you moved. Who are you? Keep it up."], "mid": ["Average day. You half-arsed it with your full arse. Do better tomorrow.", "Three out of five. Not a disaster, not a win, just mediocre. Pick a side.", "Middling. Middling gets you a middling gut. Lift tomorrow."], "bad": ["Bad day and you know it. That eating score is a crime scene.", "You rated it low because it was shit. Remember this feeling next time the pantry calls.", "Garbage day. You ate like a skip bin and moved like a parked car. Tomorrow, clean."]}, "setup": ["Starting point locked in. No more pretending you don't know the numbers.", "That's your before. From now on everything gets measured against it, and so do you."], "health": {"good": ["{steps} steps. Finally. Your Watch is proud, even if your gut isn't yet.", "{steps} steps and {kcal} active calories. Look at that, the lazy prick can move.", "{steps} steps, goal smashed. Don't celebrate with a pie.", "{steps} steps. Walk's ticked off for you. Keep this up and your shoes might even survive."], "mid": ["{steps} steps. Half-arsed. The goal's {goal}. Go finish it.", "{steps} of {goal}. You did half the job, like a contractor on a Friday afternoon. Finish it.", "{steps} steps. Not nothing, not enough. Close the gap before bed."], "bad": ["{steps} steps. A pot plant moves more than you. Go for a walk.", "{steps} steps? Your Watch thinks you've died. Get up and prove it wrong.", "{steps} steps. That's not a step count, that's a cry for help.", "{steps} steps all day. You've walked further in your dreams, you lazy prick."], "none": ["Health data synced, but no steps came through. Either your phone's broken or you didn't move.", "Synced. Now go do something worth tracking."]}, "food": {"clean": ["{food}. Clean. Look at you eating like a guy who used to run a kitchen.", "Logged. That's a real meal. Do it again next time and I'll shut up for an hour.", "Clean plate, clean conscience. Don't ruin it at 3pm in front of the pantry.", "Now that's food. Your gut's confused, but it'll get used to it.", "{food}. Proper. You'd send that out of a kitchen without blushing."], "decent": ["{food}. Not bad, not great. A solid six out of ten, like your short game.", "Decent. The bread's doing a lot of heavy lifting there, but I'll allow it.", "Passable. Next one's cleaner, chef. You know exactly how.", "Fine. Not a win, not a felony. The next meal better be better.", "{food}. Middle of the road. Middle of the road is how you stay the same size."], "off": ["{food}. That's off track and you know it. Logged, so at least you're honest.", "Off the plan. Fifteen years running kitchens and that's what you went with? Come on, chef.", "Off track. One bad meal doesn't kill the day. Two does. Next one's clean.", "Logged it, didn't hide it. Good. Now go for a walk and make the next one count.", "That's the kind of meal that turns a quick bite into a second chin.", "{food}. You didn't slip. You took a running start and cannonballed."], "feral": ["{food}. Disgusting. Your arteries just filed a class action.", "Jesus Christ. That's not a meal, that's a cry for help with sauce on it.", "You ate that like the scale owed you money. Next meal clean, no arguments.", "That went straight to the gut, pulled up a lawn chair and cracked a beer.", "You greedy bastard. Logged. Drink a big glass of water and get the next one right.", "Own it, move on, and don't you dare go back for seconds."], "wrap": ["Off-track meals today: {off}. Tomorrow that number's zero.", "And {off} off-track meals logged. Don't think I didn't notice.", "Plus {off} off-track meals. Honest, but still shit. Clean it up tomorrow."]}, "excuse": {"weak": ["\"Tired.\" You've been tired since 2009. Moved, and it's in the file.", "\"Can't be bothered.\" Finally, honesty. Still has to happen, just later, and now you get roasted twice.", "\"Forgot.\" Your phone screamed at you. Moved. Don't forget again.", "That's not a reason, that's a mood. Moved, and the next push is going to hurt.", "Weak excuse plus a delay. Two for one. Your record's getting thick.", "Tired is what people say after they did something. Moved. Logged."], "fair": ["Fair. Moved to {time}. You picked it, so no grace period.", "Real reason. {time}. Don't make me come looking for you.", "Accepted. {time}. Life happens. Excuses don't.", "Noted. {time} it is. Be late to your own reschedule and I'll lose my mind."], "skip": ["Fine. Skipped: {why}. It's on the record, and the record doesn't forget.", "Skipped: {why}. Legit, so no roast. This time.", "Okay, {why}. Skipped. Tomorrow it's back on the rail."], "weakskip": ["Skipped because \"{why}\"? That's not a reason, that's a confession. Logged.", "\"{why}\". Somewhere a big guy who actually did it is laughing at you.", "Skipped for \"{why}\". Write that on your headstone. Actually, let's not need one yet."]}, "couch": {"1": ["{idle} without moving. Not judging. Okay, a little. Get up and do one small thing.", "{idle} on the couch. Your legs called. They want to know if they're still employed.", "Couch check. {idle} still. Stand up, stretch, pick a quick win. Five minutes, tops.", "{idle} parked. That's not rest, that's marinating. Flip yourself.", "Hey. {idle}. The couch is great. It'll still be there in ten minutes. Go do something."], "2": ["{idle} on the couch. You're not watching TV anymore. The TV is watching you, and it looks worried.", "\"Just one more episode.\" That was {idle} ago. Netflix is asking if you're still alive.", "{idle} still. Lions sleep 20 hours a day too. Lions also hunt. You hunted a remote.", "{idle}. If you sit any longer the cushion is filing for joint custody.", "{idle} without moving. Your step count looks like a typo. Fix it."], "3": ["{idle} on the couch, you lazy fuck. Get up and do something. Anything with a pulse.", "{idle} still. You're not a couch potato, you're the whole sack, and it's starting to sprout.", "{idle}. You've been horizontal so long your phone switched to landscape.", "{idle} parked. Plants move more than you and they're stuck in a pot.", "\"I'm just resting my eyes.\" Your eyes have been resting for {idle}. Take your legs for a walk instead."], "4": ["{idle}. The remote's had more of a workout today than you have.", "{idle} still. You're not tired, you're comfortable being a disappointment. Change one of those.", "{idle} on that couch. It's not furniture anymore, it's life support, and I'm pulling the plug.", "{idle}. You'd never let a kitchen sit idle this long during service. Your body's the kitchen. Fire something.", "{idle}. You soft, sitting bastard. One quick win. That's all I want."], "5": ["{idle}. You fat, lazy fuck. Off the couch. Right now. I'm not stopping.", "{idle}. If laziness burned calories you'd be a fucking supermodel. It doesn't. Move.", "Kill Tony Mode. {idle} on your ass. Even the dent in the couch is embarrassed for you.", "{idle}. You human beanbag. Stand up before they have to cut you out of it.", "{idle} still. The guy you want to be isn't on that couch. You are. Swap places."]}, "wins": ["🏋️ 20 squats", "💪 10 push-ups, knees are fine", "🚶 Walk round the block", "🧹 Tidy one room, 10 minutes", "🧘 Stretch for 5 minutes", "🍽️ Do the dishes properly", "🪜 Stairs, up and down 5 times", "🌱 15 minutes in the yard", "🗑️ Bins out and a lap of the yard", "🧺 Hang out or fold a load of washing", "🚗 Clean out the car, 10 minutes", "🏃 Walk to the shops instead of driving", "⏱️ 2 minute plank, broken up is fine", "🐕 Walk the dog, or pretend you have one", "🦵 30 calf raises while you brush your teeth", "🧽 Wipe down the kitchen", "🎒 Carry something heavy round the house twice", "📦 Sort one cupboard or drawer", "🚿 Hose the driveway or wash the car", "🔁 Stand up and sit down 15 times"], "couchwin": ["Up and moving. See? The couch didn't even notice you left.", "Quick win done. One more of those and you're basically an athlete. A slow one.", "Look at you, vertical. Feels weird, right? That's called effort.", "Done. That's how it works. Small thing, then another small thing. Don't sit straight back down.", "Ticked. Your couch is sad. Good.", "Off the couch and something got done. Write that on the fridge. Don't open the fridge."], "couchbusy": {"fair": ["Fair. I'll leave you alone for {mins} minutes. Then we talk.", "Real reason. Back off for {mins}. Don't make me regret it.", "Fine. {mins} minutes. The couch timer keeps running though."], "weak": ["That's not busy, that's lying down with extra steps. I'll be back in {mins} minutes.", "Weak. Logged. You get {mins} minutes and then I get louder.", "Nice try. {mins} minutes, then you're doing a quick win whether you like it or not."]}, "back": ["You're off the clock. {why} is over and {task} has been standing by the door like a dog with a leash.", "Time's up. You said {why}. I said fine. Now it's {task}, and I'm done being fine.", "And we're back. {why} was cute. {task} is next, and it doesn't take reservations.", "I gave you quiet, like a gentleman. {task}. Now. Gentleman's gone home.", "{why}: finished. Excuses: also finished. Funny how that works. {task}, go.", "Break's over, chef. {task} is up on the rail and the ticket's getting cold."]};
 const API = "https://skxiumrqinvpauwkljwn.supabase.co/functions/v1/roasted";
 const VAPID = "BJlMyc0uVr7MdZqcBppcKIvmFs1b9Zi7lf0f39BE9j3ijmEdVkvXHahNZLNIJyR_-mZ1KaS2_aBmYcpg757so9c";
 const TZ = "Australia/Brisbane";
@@ -948,7 +1018,9 @@ function load(){
   s = s || {};
   s.id = s.id || crypto.randomUUID();
   s.token = s.token || (crypto.randomUUID()+crypto.randomUUID()).replace(/-/g,"");
-  s.settings = Object.assign({maxHeat:5, morning:"06:30", patrol:true, patrolTimes:["20:30","21:30"], quietStart:"21:45", quietEnd:"06:30", tasks:DEFAULT_TASKS, nag:30, pre:true, spots:3, waterNag:true, midday:true, middayAt:"12:30", wrap:true, weekly:true, timing:"rough", couch:true, couchMins:120, couchWd1:"17:00", couchWd2:"21:00", couchWe1:"09:00", couchWe2:"20:00"}, s.settings||{});
+  s.settings = Object.assign({maxHeat:5, morning:"06:30", patrol:true, patrolTimes:["20:30","21:30"], quietStart:"21:45", quietEnd:"06:30", tasks:DEFAULT_TASKS, nag:30, pre:true, spots:3, waterNag:true, midday:true, middayAt:"12:30", wrap:true, weekly:true, timing:"flow", vol:"normal", wkTrain:4, wkMove:5, usual:["off","","","","","","off"], couch:true, couchMins:120, couchWd1:"17:00", couchWd2:"21:00", couchWe1:"09:00", couchWe2:"20:00"}, s.settings||{});
+  if(s.settings.timing==="rough") s.settings.timing="flow";
+  if(!s.next){ const w=new Date(Date.now()+36e6).getUTCDay(); s.next=w||1 }
   for(const t of DEFAULT_TASKS) if(!s.settings.tasks.some(x=>x.id===t.id)) s.settings.tasks.push(JSON.parse(JSON.stringify(t)));
   for(const t of s.settings.tasks){ const d=DEFAULT_TASKS.find(x=>x.id===t.id); if(d&&d.act&&!t.act) t.act=d.act }
   const _m=t=>{ const [h,m]=(t||"0:0").split(":").map(Number); return h*60+m };
@@ -976,12 +1048,13 @@ const dowOf = d => new Date(d+"T12:00:00").getDay();
 function tasksFor(dow){ return S.settings.tasks.filter(t=>!Array.isArray(t.days)||t.days.includes(dow)) }
 /* ---------- life mode ---------- */
 const DAYTYPES = {
-  normal:{label:"Normal day", icon:"☀️", sub:"The usual. Full day, full session.", toast:"Normal day. Good. No excuses then."},
-  work:{label:"Big work day", icon:"💼", sub:"Quick 20 minute session. Walk any time before 5:30. Fewer spot checks.", heat:4, spots:1, plan:"quick", toast:"Big day at work. Fair enough. Twenty minutes still counts, so don't you dare skip it."},
-  off:{label:"Day off", icon:"🏖️", sub:"Have the sleep-in. Morning jobs pushed back 90 minutes.", toast:"Day off. Enjoy the sleep-in. The jobs got pushed back, not cancelled."},
-  crook:{label:"Sick or sore", icon:"🤒", sub:"No walk, no weigh-in. Easy stretch instead of training. Heat capped at 2.", heat:2, spots:0, plan:"stretch", toast:"Sick day. Rest up and eat properly. I'll go easy on you. Today only."},
-  out:{label:"Out tonight", icon:"🍻", sub:"Train by 5:30. Dinner becomes eat-out-smart. No night patrol.", patrol:false, toast:"Out tonight. Train early, order smart, and every second drink is water."},
-  away:{label:"Away", icon:"🧳", sub:"No scale. Hotel room session. Step goal instead of the walk.", heat:4, plan:"hotel", toast:"On the road. No scale, hotel room session, and get your steps in."}
+  normal:{label:"Normal day", icon:"☀️", sub:"The usual. Win 3 of 4 goals.", toast:"Normal day. Good. No excuses then."},
+  work:{label:"Big work day", icon:"💼", sub:"20 minute session. Fewer pushes.", heat:4, spots:1, plan:"quick", toast:"Big day at work. Fair enough. Twenty minutes still counts, so don't you dare skip it."},
+  off:{label:"Day off", icon:"🏖️", sub:"Sleep in. Everything starts later.", toast:"Day off. Enjoy the sleep-in. The jobs got pushed back, not cancelled."},
+  holiday:{label:"Holidays", icon:"🏝️", sub:"Win 2 of 4 goals. Later starts, softer heat, hardly any pushes.", heat:3, spots:1, need:2, toast:"Holidays. Two goals a day keeps you honest. I'm on low heat, not on vacation."},
+  crook:{label:"Sick or sore", icon:"🤒", sub:"Rest. No walk, no weigh-in. One goal is plenty.", need:1, heat:2, spots:0, plan:"stretch", toast:"Sick day. Rest up and eat properly. I'll go easy on you. Today only."},
+  out:{label:"Out tonight", icon:"🍻", sub:"Train early. Order smart. No night patrol.", patrol:false, toast:"Out tonight. Train early, order smart, and every second drink is water."},
+  away:{label:"Away", icon:"🧳", sub:"No scale. Hotel room session. Win 2 of 4 goals.", need:2, heat:4, plan:"hotel", toast:"On the road. No scale, hotel room session, and get your steps in."}
 };
 const XPLAN = {
   quick:{name:"Quick 20", focus:"Twenty minutes, no gear, no excuses. Do it in the lounge room before or after work.", items:[
@@ -1003,7 +1076,7 @@ const XPLAN = {
   ]}
 };
 /* ---------- justify it: every delay or skip needs a reason, tapped not typed ---------- */
-const WHY=[{t:"Still out (golf, shops)",ok:1,i:"⛳"},{t:"Working or on a call",ok:1,i:"💼"},{t:"Driving",ok:1,i:"🚗"},{t:"With family",ok:1,i:"👨‍👧"},{t:"Eating right now",ok:1,i:"🍽️"},{t:"Sick or sore",ok:1,i:"🤒"},{t:"Tired",ok:0,i:"😴"},{t:"Can't be bothered",ok:0,i:"🛋️"},{t:"Forgot",ok:0,i:"🤷"}];
+const WHY=[{t:"Still out (golf, shops)",ok:1,i:"⛳"},{t:"Working or on a call",ok:1,i:"💼"},{t:"Driving",ok:1,i:"🚗"},{t:"With family",ok:1,i:"👨‍👧"},{t:"Rain or weather",ok:1,i:"🌧️"},{t:"Cooking",ok:1,i:"🍳"},{t:"Eating right now",ok:1,i:"🍽️"},{t:"Sick or sore",ok:1,i:"🤒"},{t:"Tired",ok:0,i:"😴"},{t:"Can't be bothered",ok:0,i:"🛋️"},{t:"Forgot",ok:0,i:"🤷"}];
 let whyP=null;
 function whyActLabel(a){ return a==="skip" ? "🚫 Skip it today" : typeof a==="number" ? `⏰ ${a<60?a+" minutes":a/60+" hour"+(a>60?"s":"")} later` : `⏰ Move to ${fmtTime(a)}` }
 function askWhy(id, act, elId){
@@ -1027,10 +1100,11 @@ function doWhy(i){
     const to = typeof act==="number" ? addMin(base,act) : (toMin(act)>toMin(now) ? act : addMin(now,30));
     (r.over ||= {})[id]=to; msg=fill(fresh(w.ok?ROASTS.excuse.fair:ROASTS.excuse.weak),{time:fmtTime(to)});
   }
+  if(act==="skip" && t && t.id==="workout") msg+=restMath(day);
   closeM("mReply"); closeM("mJob"); save(); renderToday(); buzz();
   toast(msg, w.ok?"good":"fire");
 }
-function weekWhy(day){ const out=[]; for(let i=6;i>=0;i--){ const d=addDays(day,-i); for(const w of (S.days[d]||{}).why||[]) out.push(`${i===0?"today":i===1?"yesterday":i+" days ago"}: ${w.job}, ${w.act==="skip"?"skipped":w.act==="busy"?"said busy":"delayed"}, "${w.why}"${w.ok?"":" (weak)"}`) } return out.slice(-12) }
+function weekWhy(day){ const out=[]; for(let i=6;i>=0;i--){ const d=addDays(day,-i); for(const w of (S.days[d]||{}).why||[]) if(w.act!=="typed" || w.ex) out.push(`${i===0?"today":i===1?"yesterday":i+" days ago"}: ${w.job}, ${w.act==="skip"?"skipped":w.act==="busy"?"said busy":"delayed"}, "${w.why}"${w.ok?"":" (weak)"}`) } return out.slice(-12) }
 /* ---------- couch check: notices when you've gone quiet in your free time and hits you with a quick win ---------- */
 const NOMOVE=["water","weigh","checkin","meal","weekly"];
 function lastMove(day){ const r=S.days[day]||{}, tk=effTasks(day); let m=0;
@@ -1073,7 +1147,7 @@ function renderReply(){
     el.innerHTML=`<div class="h2 disp" style="margin-bottom:6px">Day sorted</div><div class="rsay">${esc(rp.res.say)}</div>
     ${rp.res.lines.length?`<ul class="rchg">${rp.res.lines.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="sm mu">Nothing needed changing.</p>`}
     ${rp.res.note?`<p class="xs mu" style="margin:0 0 12px">${esc(rp.res.note)}</p>`:""}
-    <div class="jgrid two"><button class="btn" onclick="undoReply()">↩️ Undo</button><button class="btn fire" onclick="closeM('mReply')">Sweet</button></div>`;
+    <div class="jgrid two"><button class="btn" onclick="undoReply()">↩️ Undo</button><button class="btn fire" onclick="closeM('mReply')">Good</button></div>`;
     return;
   }
   const left=leftToday();
@@ -1098,9 +1172,12 @@ function replyQuick(v){
 }
 function dayCtx(){
   const {day}=nowParts(), r=dayRec(day), s=S.settings;
-  return { now:nowHM(), latest:addMin(s.quietStart||"21:45",-30), type:dayType(day), session:planLabel(day),
+  const wd=d=>new Date(d+"T12:00:00").toLocaleDateString("en-AU",{weekday:"long"}), g=dayGoals(day);
+  return { today:day, weekday:wd(day), next:Array.from({length:10},(_,i)=>{ const d=addDays(day,i+1); return {date:d,weekday:wd(d),type:dayType(d),acts:dayActs(d).map(a=>({id:a.id,label:a.label,start:a.start}))} }),
+    goals:Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.hit?"hit":v.t])), winAt:dayNeed(day), week:{sessions:weekCount(day,trainHit),target:wkTarget("train"),daysMoved:weekCount(day,moveHit)}, waterHalfLitres:r.done.water?4:(r.water||0), saidEarlier:(r.said||[]).slice(-6).map(x=>x.t), busy:busyWins(day),
+    now:nowHM(), latest:addMin(s.quietStart||"21:45",-30), type:dayType(day), session:planLabel(day),
     jobs:effTasks(day).map(t=>({id:t.id, label:t.label, kind:t.kind, due:t.due, done:!!r.done[t.id], skipped:t.skip||null, moved:!!t.moved})),
-    food:(r.food||[]).map(f=>f.n), activities:(r.acts||[]).map(a=>a.label) };
+    food:(r.food||[]).map(f=>f.n), activities:(r.acts||[]).map(a=>({id:a.id,label:a.label,start:a.start,end:a.due,done:!!r.done[a.id]})) };
 }
 async function replySend(){
   const txt=(document.getElementById("replyIn").value||"").trim();
@@ -1116,17 +1193,26 @@ async function replySend(){
   }catch(e){ note="No signal to the planner, so this is what I could pick up on my own." }
   if(!plan) plan=localReplan(txt, rp.id);
   rp.busy=false;
-  { const r0=dayRec(nowParts().day); (r0.why ||= []).push({id:rp.id, job:about, act:"typed", why:txt.slice(0,140), ok:1, at:Date.now()}) }
+  { const r0=dayRec(nowParts().day); (r0.said ||= []).push({t:txt.slice(0,240), at:Date.now()}); if(plan.excuse) (r0.why ||= []).push({id:rp.id, job:about, act:"typed", ex:1, why:txt.slice(0,140), ok:1, at:Date.now()}) }
   const lines=applyPlan(plan);
   rp.res={say:plan.say || (lines.length?"Done. Day's been moved around. Now stick to it.":"Didn't catch anything to change. Try the buttons, or say it plainer."), lines, note};
   renderReply(); buzz();
 }
 function applyPlan(p){
   const {day}=nowParts(), r=dayRec(day), now=nowHM(), lines=[], tl=id=>(effTasks(day).find(x=>x.id===id)||{}).label;
-  rp.undo=JSON.stringify(r); rp.undoDay=day; rp.undoW=JSON.stringify(S.workouts[day]||{});
+  rp.undo=JSON.stringify(S.days); rp.undoW=JSON.stringify(S.workouts); rp.undoK=JSON.stringify(S.weights); rp.undoN=S.next;
+  const wonB=dayWon(day), dLbl=d=>new Date(d+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"});
   const okT=v=>/^\d\d:\d\d$/.test(v||"");
   if(p.type && DAYTYPES[p.type] && p.type!==r.type){ r.type=p.type; lines.push(`Today's now: ${DAYTYPES[p.type].label.toLowerCase()}`) }
   if(p.swap && XPLAN[p.swap]){ r.plan=p.swap; S.workouts[day]={}; lines.push(`Session swapped to ${XPLAN[p.swap].name}`) }
+  (p.remove||[]).forEach(id=>{ const a=(r.acts||[]).find(x=>x.id===id); if(!a) return; r.acts=r.acts.filter(x=>x.id!==id); delete r.done[id]; lines.push(`🗑️ ${a.label} taken off`) });
+  { const runs=[]; (p.days||[]).forEach(x=>{ if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.date||"")||x.date<=day||x.date>addDays(day,30)) return; const q=dayRec(x.date);
+      if(x.type && DAYTYPES[x.type]){ q.type=x.type; const l=runs.at(-1); if(l&&l.t===x.type&&addDays(l.b,1)===x.date) l.b=x.date; else runs.push({t:x.type,a:x.date,b:x.date}) }
+      (x.acts||[]).forEach((a,i)=>{ const A=ACTS[a.k]||ACTS.other, st=okT(a.start)?a.start:A.start; (q.acts ||= []).push({id:"a"+Date.now().toString(36)+"f"+x.date.slice(8)+i, k:ACTS[a.k]?a.k:"other", label:String(a.label||A.label).slice(0,60), icon:A.icon, covers:Array.isArray(a.covers)?a.covers.filter(c=>c==="walk"||c==="workout"):[...A.covers], start:st, due:okT(a.due)&&toMin(a.due)>toMin(st)?a.due:addMin(st,A.mins)}); lines.push(`${A.icon} ${a.label||A.label} booked for ${dLbl(x.date)}, ${fmtTime(st)}`) }) });
+    runs.forEach(x=>lines.push(`${DAYTYPES[x.t].icon} ${DAYTYPES[x.t].label}: ${dLbl(x.a)}${x.b!==x.a?" to "+dLbl(x.b):""}`)) }
+  if(p.busy && okT(p.busy.to) && toMin(p.busy.to)>toMin(now)){ (r.busy ||= []).push({from:now,to:p.busy.to,why:String(p.busy.why||"Busy").slice(0,40)}); lines.push(`⏸️ Backing off till ${fmtTime(p.busy.to)}`) }
+  if(+p.water>0 && !r.done.water){ r.water=Math.min(WATER_FULL,(r.water||0)+Math.round(+p.water)); if(r.water>=WATER_FULL) r.done.water=Date.now(); lines.push(`💧 Water: ${r.water/2} of 2 L`) }
+  if(+p.kg>30 && +p.kg<350){ S.weights[day]=+p.kg; r.done.weigh=Date.now(); lines.push(`⚖️ ${+p.kg} kg logged`) }
   (p.acts||[]).forEach((a,i)=>{ const A=ACTS[a.k]||ACTS.other, id="a"+Date.now().toString(36)+"r"+i, start=okT(a.start)?a.start:now, covers=Array.isArray(a.covers)?a.covers.filter(c=>c==="walk"||c==="workout"):[...A.covers];
     (r.acts ||= []).push({id, k:ACTS[a.k]?a.k:"other", label:String(a.label||A.label).slice(0,60), icon:A.icon, covers, start, due:a.done?start:(okT(a.due)&&toMin(a.due)>toMin(start)?a.due:addMin(start,A.mins))});
     if(a.done) r.done[id]=Date.now();
@@ -1135,13 +1221,14 @@ function applyPlan(p){
     (r.food ||= []).push({id:"f"+Date.now().toString(36)+i, slot, n, g, at:Date.now()}); if(slot!=="snack") r.done[slot] ||= Date.now(); if(g>=3) r.off=(r.off||0)+1;
     lines.push(`🍽️ ${n} logged as ${GRADES[g].l.toLowerCase()}`) });
   const ids=new Set(effTasks(day).map(t=>t.id));
-  (p.done||[]).forEach(id=>{ if(ids.has(id) && !r.done[id]){ r.done[id]=Date.now(); lines.push(`✅ ${tl(id)} done`) } });
+  (p.done||[]).forEach(id=>{ if(ids.has(id) && !r.done[id]){ if(id==="workout") sessionDone(day); else r.done[id]=Date.now(); if(id==="water") r.water=WATER_FULL; lines.push(`✅ ${tl(id)} done`) } });
   (p.skip||[]).forEach(x=>{ if(x && ids.has(x.id) && !r.done[x.id]){ (r.skip ||= {})[x.id]=String(x.why||"Plans changed").slice(0,40); lines.push(`🚫 ${tl(x.id)} skipped: ${r.skip[x.id].toLowerCase()}`) } });
   (p.moves||[]).forEach(m=>{ if(m && ids.has(m.id) && okT(m.to) && !r.done[m.id]){ const to=toMin(m.to)<toMin(now)?addMin(now,15):m.to; (r.over ||= {})[m.id]=to; lines.push(`⏰ ${tl(m.id)} moved to ${fmtTime(to)}`) } });
+  if(!wonB && dayWon(day)) lines.push("🎯 That wins you the day");
   save(); renderToday(); if(curView==="train") renderTrain(); if(curView==="eat") renderEat();
   return lines;
 }
-function undoReply(){ if(!rp||!rp.undo) return; S.days[rp.undoDay]=JSON.parse(rp.undo); S.workouts[rp.undoDay]=JSON.parse(rp.undoW||"{}"); save(); renderToday(); closeM("mReply"); toast("Undone. Back how it was.","good") }
+function undoReply(){ if(!rp||!rp.undo) return; S.days=JSON.parse(rp.undo); S.workouts=JSON.parse(rp.undoW); S.weights=JSON.parse(rp.undoK); S.next=rp.undoN; save(); renderToday(); closeM("mReply"); toast("Undone. Back how it was.","good") }
 function parseTimes(t){
   const now=toMin(nowHM()), out=[], re=/\b(?:at|after|by|till|til|until|around|from|about|back|home)\s*(?:by\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b|\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/g;
   let m; while((m=re.exec(t))){ let h=+(m[1]||m[4]); const mi=+(m[2]||m[5]||0), ap=m[3]||m[6]; if(ap==="pm"&&h<12) h+=12; else if(ap==="am"&&h===12) h=0; else if(!ap && h<12 && h*60+mi<now-60) h+=12; if(h<24) out.push(String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")) }
@@ -1160,6 +1247,7 @@ function parseTime(t){
 function localReplan(txt,id){
   const t=" "+txt.toLowerCase()+" ", {day}=nowParts(), r=dayRec(day), p={moves:[],done:[],skip:[],food:[],acts:[]};
   if(/\b(crook|sick|ill|flu|covid|vomit|hurt|injur)/.test(t)){ p.type="crook"; if(effTasks(day).some(x=>x.id==="workout")) p.skip.push({id:"workout",why:"Sick"}); p.say="Sick day. Rest up, drink water, eat real food. Back at it when you're right."; return p }
+  { const m=t.match(/(holiday|vacation|leave)/), n=t.match(/(\d+)\s*(more\s*)?days?/); if(m && !/\bleave (at|in|by|now)/.test(t)){ p.type="holiday"; p.days=Array.from({length:Math.min(14,n?+n[1]:1)-1},(_,i)=>({date:addDays(day,i+1),type:"holiday"})) } }
   const TT=parseTimes(t), last=TT.length?TT.reduce((a,b)=>toMin(b)>toMin(a)?b:a):null, isDay=!id||id==="day";
   if(isDay && /golf/.test(t)){ const k=/cart|buggy/.test(t)?"golfcart":/\b9\b|nine/.test(t)?"golf9":"golf18"; if(!dayActs(day).some(a=>a.k===k)) p.acts.push({k, label:ACTS[k].label, covers:ACTS[k].covers, start:nowHM(), due:TT[0]||null, done:/\b(did|played|finished|just|done)\b/.test(t)}) }
   if(isDay && /shop/.test(t) && !dayActs(day).some(a=>a.k==="shop")) p.acts.push({k:"shop", label:ACTS.shop.label, covers:ACTS.shop.covers, start:TT.length>1?TT[0]:nowHM(), due:last, done:/\b(did|went|been|done)\b/.test(t)});
@@ -1183,7 +1271,9 @@ const FOODWORDS={
   1:["salad","chicken breast","grilled","eggs","egg","steak","fish","salmon","veg","vegetables","broccoli","fruit","apple","banana","berries","oats","porridge","greek yoghurt","yoghurt","protein shake","cottage cheese","stir fry","lean mince","turkey","prawns","omelette","water"]
 };
 function guessGrade(txt){ const t=" "+String(txt||"").toLowerCase()+" "; for(const g of [4,3,2,1]) if(FOODWORDS[g].some(w=>t.includes(w))) return g; return 2 }
-const FOOD_QUICK=["Egg and lettuce sandwich","Toast and eggs","Chicken salad","Protein shake","Servo pie","Maccas","Pizza","Beers"];
+const FOOD_BASE=["Egg and lettuce sandwich","Toast and eggs","Chicken salad","Protein shake","Meat pie","McDonald's","Pizza","Beers"];
+let FOOD_QUICK=FOOD_BASE;
+function foodUsuals(){ const c={}; for(const r of Object.values(S.days)) for(const f of r.food||[]) if(!/from the (plan|menu)$|logged late$/.test(f.n)) c[f.n]=(c[f.n]||0)+1; const mine=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]); return [...new Set([...mine,...FOOD_BASE])].slice(0,9) }
 const MEAL_SLOTS=[["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snack","Snack"]];
 /* better options for the stuff you actually slip on; first match wins, so specific words go first */
 const BETTER=[
@@ -1247,7 +1337,7 @@ function slipUps(days){
 }
 let ff=null;
 function slotNow(){ const m=nowParts().mins; return m<630?"breakfast":m<900?"lunch":m<1020?"snack":m<1290?"dinner":"snack" }
-function openFood(slot){ ff={slot:slot||slotNow(), txt:"", g:0, auto:true}; renderFood(); openM("mFood") }
+function openFood(slot){ FOOD_QUICK=foodUsuals(); ff={slot:slot||slotNow(), txt:"", g:0, auto:true}; renderFood(); openM("mFood") }
 function foodTxt(v){ ff.txt=v; if(ff.auto) ff.g=v.trim()?guessGrade(v):0; foodGrades() }
 function foodQuick(n){ ff.txt=n; ff.auto=true; ff.g=guessGrade(n); renderFood() }
 function foodGrade(g){ ff.g=g; ff.auto=false; foodGrades() }
@@ -1259,7 +1349,7 @@ function renderFood(){
   ${isMeal&&!done?`<button class="btn green" style="margin-top:12px" onclick="saveFood(true)">✅ Ate the clean ${ff.slot} from the plan</button>`:""}
   ${done?`<p class="xs mu" style="margin:10px 2px 0">${cap(ff.slot)}'s already logged. This adds to it.</p>`:""}
   <div class="field" style="margin-top:14px"><label>${isMeal?"Or what you actually ate":"What was it?"}</label><input id="foodIn" value="${esc(ff.txt)}" placeholder="e.g. egg and lettuce sandwich" oninput="foodTxt(this.value)"></div>
-  <div class="achips" style="margin-top:8px">${FOOD_QUICK.map(n=>`<button class="ach" style="font-size:12px;padding:7px 10px" onclick="foodQuick('${n}')">${n}</button>`).join("")}</div>
+  <div class="achips" style="margin-top:8px">${FOOD_QUICK.map((n,i)=>`<button class="ach" style="font-size:12.5px;padding:7px 12px" onclick="foodQuick(FOOD_QUICK[${i}])">${esc(n)}</button>`).join("")}</div>
   <div class="xs mu rh" style="margin:14px 0 6px">How clean was it?</div><div class="achips" id="foodGrades"></div>
   <button class="btn fire" style="margin-top:14px" onclick="saveFood(false)">Log it</button>`;
   foodGrades();
@@ -1304,6 +1394,7 @@ function actDay(d){ const i=actF.days.indexOf(d); i<0?actF.days.push(d):actF.day
 function planSel(d){ actF.sel=d; if(!actF.k) actF.days=[d]; renderAct() }
 function setTypeFor(d,k){
   const {day}=nowParts();
+  if(RANGED.includes(k) && (S.days[d]||{}).type!==k){ openRange(k,d); return }
   if(d===day){ setDayType(k); renderAct(); return }
   const r=dayRec(d); r.type = r.type===k ? null : k; save(); renderAct(); renderToday();
   toast(r.type ? `${shortDay(d,day)}: ${DAYTYPES[k].label.toLowerCase()}. Locked in.` : `${shortDay(d,day)} back to a normal day.`,"good");
@@ -1338,7 +1429,7 @@ function renderAct(){
     document.getElementById("actBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">Log something you did</div><p class="sm mu" style="margin:0">Golf, a big walk round the shops, whatever. If it covers your walk or session, those come off the list.</p>${form}`;
     return;
   }
-  const r=S.days[f.sel]||{}, acts=r.acts||[], tsel=r.type||"";
+  const r=S.days[f.sel]||{}, acts=r.acts||[], tsel=dayType(f.sel);
   document.getElementById("actBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">Plan ahead</div><p class="sm mu" style="margin:0 0 12px">Set up the next week around your life. The app and the roasts follow whatever you put here.</p>
   <div class="wk7">${week.map(d=>{ const x=S.days[d]||{}, ic=(DAYTYPES[x.type]&&x.type!=="normal"?DAYTYPES[x.type].icon:"")+(x.acts||[]).map(a=>a.icon).join(""); return `<button class="${d===f.sel?"on":""}" onclick="planSel('${d}')">${shortDay(d,day)}<b>${new Date(d+"T12:00:00").getDate()}</b><span class="ic">${ic||"·"}</span></button>` }).join("")}</div>
   <div class="card" style="margin:0;padding:14px"><div class="h2 disp" style="margin:0 0 8px;font-size:17px">${new Date(f.sel+"T12:00:00").toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"short"})}</div>
@@ -1349,77 +1440,199 @@ function renderAct(){
 }
 const addMin = (t,n) => { const m=Math.max(0,Math.min(1439,toMin(t)+n)); return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0") };
 const nowHM = () => { const {mins}=nowParts(); return String(Math.floor(mins/60)).padStart(2,"0")+":"+String(mins%60).padStart(2,"0") };
-const graceMin = () => S.settings.timing==="exact" ? 0 : 60;
-const dayType = d => { const t=(S.days[d]||{}).type; return DAYTYPES[t] ? t : "normal" };
+const graceMin = () => 0;
+const dayType = d => { const t=(S.days[d]||{}).type; if(DAYTYPES[t]) return t; const u=(S.settings.usual||[])[dowOf(d)]; return DAYTYPES[u] ? u : "normal" };
 function effTasks(d){
   const r=S.days[d]||{}, type=dayType(d), over=r.over||{}, skip=r.skip||{};
   let ts=tasksFor(dowOf(d)).map(t=>({...t}));
-  if(type==="off") ts.forEach(t=>{ if(toMin(t.due)<720) t.due=addMin(t.due,90) });
-  if(type==="work") ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Walk, any time today"; t.due="17:30" } if(t.id==="workout") t.label="Quick 20 session" });
+  if(flow()) ts.forEach(t=>{ t.due=flowDue(t); if(t.kind==="walk") t.label="Go for a walk" });
+  if(type==="off"||type==="holiday") ts.forEach(t=>{ if(toMin(t.due)<720) t.due=addMin(t.due,90) });
+  if(type==="work") ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Go for a walk"; if(!flow()) t.due="17:30" } if(t.id==="workout") t.label="Quick 20 session" });
   if(type==="crook"){ ts=ts.filter(t=>!["walk","weigh","weekly"].includes(t.kind)); ts.forEach(t=>{ if(t.id==="workout") t.label="Easy stretch" }) }
   if(type==="out") ts.forEach(t=>{ if(t.id==="workout" && toMin(t.due)>1050) t.due="17:30"; if(t.id==="dinner"){ t.label="Eat out, order smart"; t.due="21:30" } if(t.id==="checkin") t.due="21:40" });
   if(type==="away"){ ts=ts.filter(t=>t.kind!=="weigh"); ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Get your steps in"; t.due="19:00" } if(t.id==="workout") t.label="Hotel room session" }) }
   const acts=(r.acts||[]).filter(a=>(a.covers||[]).length), cov=new Set(acts.flatMap(a=>a.covers));
   if(cov.has("walk")) ts=ts.filter(t=>t.kind!=="walk");
   if(cov.has("workout")) ts=ts.filter(t=>t.id!=="workout");
-  acts.forEach(a=>ts.push({id:a.id, label:a.label, due:a.due||"12:00", kind:a.covers.includes("workout")?"workout":"walk", icon:a.icon, isAct:1}));
+  acts.forEach(a=>ts.push({id:a.id, label:a.label, due:flow()?addMin(a.due||"12:00",45):a.due||"12:00", kind:a.covers.includes("workout")?"workout":"walk", icon:a.icon, isAct:1}));
   ts.forEach(t=>{ if(over[t.id]){ t.due=over[t.id]; t.moved=1 } if(skip[t.id]) t.skip=skip[t.id] });
+  // jobs that no longer need doing stop counting and stop nagging
+  const {day,mins}=nowParts(), dn=r.done||{}, late=["off","holiday"].includes(type)?90:0;
+  ts.forEach(t=>{ if(dn[t.id]||t.skip) return;
+    if(t.id==="workout" && banked(d)) t.opt=`Optional. ${wkTarget("train")} sessions done this week`;
+    else if(t.kind==="walk" && !t.isAct && moveHit(d)) t.opt="Covered. You've already moved today";
+    else if(flow() && !t.moved && EXPIRE[t.id]){ t.exp=EXPIRE[t.id]+late; if(d===day && mins>=t.exp) t.opt=t.id==="weigh"?"Too late to be accurate. Catch it tomorrow":"That one's gone. Log it if you ate" } });
   return ts.sort((a,b)=>toMin(a.due)-toMin(b.due));
 }
-const reqTasks = d => effTasks(d).filter(t=>!t.skip);
-function planKey(d){ const r=S.days[d]||{}; if(r.plan!=null && r.plan!=="") return r.plan; return DAYTYPES[dayType(d)].plan ?? dowOf(d) }
+const reqTasks = d => effTasks(d).filter(t=>!t.skip&&!t.opt);
+function planKey(d){ const r=S.days[d]||{}; if(r.did!=null) return r.did; if(r.plan!=null && r.plan!=="") return r.plan; return DAYTYPES[dayType(d)].plan ?? (d<nowParts().day ? dowOf(d) : nextPlan()) }
 function planOf(k){ return XPLAN[k] || PLAN[k] || PLAN[1] }
 const todayPlan = () => planOf(planKey(nowParts().day));
 const whenLbl = due => { const m=toMin(due); return m<660?"This morning":m<870?"Around lunch":m<1050?"This afternoon":"Tonight" };
 function setDayType(k){
+  if(RANGED.includes(k)){ openRange(k); return }
   const {day}=nowParts(), r=dayRec(day), was=r.plan;
   r.type=k; if(was==null || was==="") S.workouts[day]={};
   save(); renderToday(); toast(DAYTYPES[k].toast, k==="normal"?"fire":"good"); buzz();
 }
 function renderDayCard(){
-  const {day,mins}=nowParts(), r=dayRec(day), el=document.getElementById("dayCard");
-  if(!el) return;
-  const t=dayType(day), dt=DAYTYPES[t];
-  if((!r.type && mins<840) || pickDayOpen){
-    el.innerHTML=`<div class="card daypick"><div class="row between"><div class="h2 disp" style="margin:0">What's today look like?</div>${r.type?`<button class="xs mu" onclick="pickDayOpen=false;renderToday()">Close</button>`:""}</div><p class="sm mu" style="margin:4px 0 12px">Pick one and the day reshapes itself around it.</p><div class="dgrid">${Object.entries(DAYTYPES).map(([k,v])=>`<button class="dopt ${k===t&&r.type?"on":""}" onclick="pickDayOpen=false;setDayType('${k}')"><span style="font-size:22px">${v.icon}</span><b>${v.label}</b><span class="dsub">${v.sub}</span></button>`).join("")}</div></div>`;
-  } else {
-    el.innerHTML=`<button class="daychip" onclick="pickDayOpen=true;renderToday()"><span style="font-size:20px">${dt.icon}</span><span class="grow"><b>${dt.label}</b><span class="dsub" style="display:block">${dt.sub}</span></span><span class="xs" style="color:var(--amber);font-weight:800">Change</span></button>`;
-  }
-  const extra=dayActs(day).filter(a=>!(a.covers||[]).length);
-  el.innerHTML += `<div class="daybtns"><button class="btn" onclick="openFood()">🍽️ Log food</button><button class="btn" onclick="openLog()">➕ Activity</button><button class="btn" onclick="openPlan()">📅 Plan ahead</button></div><button class="linkbtn" style="display:block;margin:6px auto 0;font-size:13px;color:var(--amber);font-weight:800;background:none;border:0" onclick="openReply('day')">💬 Plans changed? Tell me and I'll sort the day</button>${S.settings.couch?(c=>`<button class="daychip" style="margin-top:10px" onclick="openCouch()"><span style="font-size:20px">🛋️</span><span class="grow"><b>Couch check</b><span class="dsub" style="display:block">${c.sinceMove===null?"Nothing moving yet today":(c.sinceMove<2?"Just moved. Keep it going":`Last moved ${idleTxt(c.sinceMove)} ago`)}${c.inWin&&c.idle>=(S.settings.couchMins||120)?". I'm coming for you.":""}</span></span><span class="xs" style="color:var(--amber);font-weight:800">Quick win</span></button>`)(couchIdle()):""}${(dayRec(day).food||[]).length?`<div class="flist">${dayRec(day).food.map(f=>`<span class="fitem g${f.g}">${esc(f.n)} · ${GRADES[f.g].l} <button class="xs mu" style="background:none;border:0;padding:0 2px" onclick="removeFood('${f.id}')" aria-label="Remove">✕</button></span>`).join("")}</div>`:""}${extra.length?`<div class="also">Also today: ${extra.map(a=>`${a.icon} ${esc(a.label)} <button class="xs mu" style="background:none;border:0;padding:0 4px" onclick="removeAct('${day}','${a.id}')">✕</button>`).join(", ")}</div>`:""}`;
+  const {day}=nowParts(), t=dayType(day), dt=DAYTYPES[t], u=untilLbl(day);
+  document.getElementById("dayCard").innerHTML=`<button class="dchip" onclick="pickDayOpen=!pickDayOpen;renderToday()" aria-expanded="${pickDayOpen}">${dt.icon} ${dt.label}${u?" "+u:""} <span style="color:var(--amber)">${pickDayOpen?"✕":"▾"}</span></button>`;
+  document.getElementById("dayPick").innerHTML=pickDayOpen?`<div class="dgrid" style="margin:12px 0 4px">${Object.entries(DAYTYPES).map(([k,v])=>`<button class="dopt ${k===t?"on":""}" onclick="pickDayOpen=false;setDayType('${k}');renderToday()"><b>${v.icon} ${v.label}</b><span class="dsub">${v.sub}</span></button>`).join("")}</div>`:"";
 }
 let jobId=null, pickDayOpen=false;
-const SKIP_WHY=["Sick or sore","Flat out busy","Life got in the way","Did it another way"];
+
 function openJob(id){
   jobId=id; const {day}=nowParts(), t=effTasks(day).find(x=>x.id===id); if(!t) return;
   const r=dayRec(day), usual=tasksFor(dowOf(day)).find(x=>x.id===id);
   document.getElementById("jobBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">${t.icon||""} ${esc(t.label)}</div>
-  <p class="sm mu" style="margin:0 0 14px">${t.skip?`Skipped today: ${esc(t.skip)}.`:`Due ${fmtTime(t.due)}${t.moved?" (you moved it)":""}.`} Life happens. Change it here.</p>
+  <p class="sm mu" style="margin:0 0 14px">${t.skip?`Skipped today: ${esc(t.skip)}.`:`Due ${fmtTime(t.due)}${t.moved?" (you moved it)":""}.`} When, then?</p>
   ${t.skip?`<button class="btn green" onclick="unskipJob()">Undo the skip</button>`:`
   <div class="jgrid"><button class="btn" onclick="askWhy('${id}',30,'jobBody')">⏰ 30 min</button><button class="btn" onclick="askWhy('${id}',60,'jobBody')">⏰ 1 hour</button><button class="btn" onclick="askWhy('${id}',120,'jobBody')">⏰ 2 hours</button></div>
   <div class="xs mu rh" style="margin:14px 0 6px">Move it to</div>
   <div class="row" style="gap:8px"><input type="time" id="jobTime" value="${t.due}" style="flex:1"><button class="btn fire" style="flex:none;width:auto;padding:0 18px" onclick="askWhy('${id}',document.getElementById('jobTime').value,'jobBody')">Move</button></div>
   ${t.moved?`<button class="btn sm" style="margin-top:8px;width:100%" onclick="resetJob()">Back to the usual time (${fmtTime(usual?usual.due:t.due)})</button>`:""}
-  <div class="xs mu rh" style="margin:16px 0 6px">Skip it today</div>
-  <div class="jgrid two">${SKIP_WHY.map(w=>`<button class="btn sm" onclick="skipJob('${w}')">${w}</button>`).join("")}</div>
-  <p class="sm mu" style="margin:10px 0 0">A skip with a reason won't get you roasted or break your streak, but it shows in your history. Be honest.</p>`}
+  <button class="btn" style="margin-top:10px" onclick="askWhy('${id}','skip','jobBody')">🚫 Not today</button>`}
   ${t.isAct?`<button class="btn sm" style="margin-top:12px;width:100%" onclick="closeM('mJob');removeAct('${day}','${t.id}')">Plans changed, take it off today (walk and session come back)</button>`:""}`;
   openM("mJob");
 }
 function jobDone(msg,kind){ closeM("mJob"); save(); renderToday(); if(msg) toast(msg,kind||"good"); buzz() }
-function snoozeJob(n){ const {day}=nowParts(), r=dayRec(day), t=effTasks(day).find(x=>x.id===jobId), base=t&&toMin(t.due)>toMin(nowHM())?t.due:nowHM(); (r.over ||= {})[jobId]=addMin(base,n); jobDone(n<60?"Snoozed 30 minutes. I'll be back, and I'll be ruder.":`Snoozed ${n/60} hour${n>60?"s":""}. Clock's ticking.`) }
-function moveJob(v){ if(!/^\d\d:\d\d$/.test(v||"")) return; const {day}=nowParts(), r=dayRec(day); (r.over ||= {})[jobId]=v; jobDone(`Moved to ${fmtTime(v)}. You picked the time, so no grace period. Be there.`) }
 function resetJob(){ const {day}=nowParts(), r=dayRec(day); if(r.over) delete r.over[jobId]; jobDone("Back to the usual time.") }
-function skipJob(w){ const {day}=nowParts(), r=dayRec(day); (r.skip ||= {})[jobId]=w; const n=Object.keys(r.skip).length;
-  jobDone(n>=3?"That's three skips today. That's not life getting in the way. That's you.":n===2?`Skipped: ${w.toLowerCase()}. Two today. Watch that.`:`Fair enough. Skipped: ${w.toLowerCase()}. Don't make a habit of it.`, n>=2?"fire":"good") }
 function unskipJob(){ const {day}=nowParts(), r=dayRec(day); if(r.skip) delete r.skip[jobId]; jobDone("Back on the list. Good man.") }
 function swapPlan(v){ const {day}=nowParts(), r=dayRec(day); r.plan=v===""?null:(isNaN(+v)?v:+v); S.workouts[day]={}; save(); renderTrain(); renderToday(); toast(`Today's session is now ${todayPlan().name}.`,"good") }
 function daySync(day){
   const t=dayType(day), dt=DAYTYPES[t], s=S.settings;
-  return {day, type:t, plan:planLabel(day), off:(S.days[day]||{}).off||0, tasks:reqTasks(day).map(x=>({id:x.id,label:x.label,due:x.due,kind:x.kind,moved:x.moved?1:0})), maxHeat:Math.min(s.maxHeat, dt.heat||5), spots:dt.spots ?? s.spots, patrol:dt.patrol===false?false:s.patrol, lastMove:lastMove(day), couchMute:(S.days[day]||{}).couchMute||0, wins:((S.days[day]||{}).wins||[]).length, food:((S.days[day]||{}).food||[]).map(f=>`${f.n} (${["","clean","decent","off track","feral"][f.g]||"?"})`).slice(-8), why:weekWhy(day)};
+  const g=dayGoals(day);
+  return {day, type:t, label:dt.label, plan:planLabel(day), flow:flow()?1:0, won:dayWon(day), need:dayNeed(day), hits:hits(day), goals:Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.hit?"hit":v.t])), busy:busyWins(day), week:{sessions:weekCount(day,trainHit), sessionsTarget:wkTarget("train"), daysMoved:weekCount(day,moveHit), movedTarget:wkTarget("move")}, water:(S.days[day]||{}).water||0, said:((S.days[day]||{}).said||[]).slice(-6).map(x=>x.t), lateStart:["off","holiday","crook","away"].includes(t)?1:0, off:(S.days[day]||{}).off||0, tasks:reqTasks(day).map(x=>({id:x.id,label:x.label,due:x.due,kind:x.kind,moved:x.moved?1:0,exp:x.exp||0})), maxHeat:Math.min(s.maxHeat, dt.heat||5), spots:dt.spots ?? s.spots, patrol:dt.patrol===false?false:s.patrol, lastMove:lastMove(day), couchMute:(S.days[day]||{}).couchMute||0, wins:((S.days[day]||{}).wins||[]).length, food:((S.days[day]||{}).food||[]).map(f=>`${f.n} (${["","clean","decent","off track","feral"][f.g]||"?"})`).slice(-8), why:weekWhy(day)};
 }
 const todaySync = () => daySync(nowParts().day);
-function aheadSync(){ const {day}=nowParts(), out={}; for(let i=1;i<=7;i++){ const d=addDays(day,i), r=S.days[d]; if(r && (r.type || (r.acts||[]).length || (r.plan!=null && r.plan!==""))) out[d]=daySync(d) } return out }
+function aheadSync(){ const {day}=nowParts(), out={}; for(let i=1;i<=7;i++){ const d=addDays(day,i), x=daySync(d); delete x.why; out[d]=x } return out }
+
+/* ---------- flow engine (v4): four goals a day, weekly targets, times that follow you ---------- */
+const GOALS={
+  move:{l:"Move", i:"🚶", c:"#ff9f1a"},
+  train:{l:"Train", i:"🏋️", c:"#ff3d2e"},
+  eat:{l:"Eat", i:"🥩", c:"#2fd27a"},
+  water:{l:"Water", i:"💧", c:"#4da3ff"}
+};
+const WATER_FULL=4, MEALS3=["breakfast","lunch","dinner"];
+const flow = () => S.settings.timing!=="exact";
+const hm = m => { m=Math.max(0,Math.min(1439,Math.round(m))); return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}` };
+const wkTarget = k => Number(S.settings[k==="train"?"wkTrain":"wkMove"]) || (k==="train"?4:5);
+const weekStart = d => addDays(d, -((dowOf(d)+6)%7));
+const weekDays = d => { const a=weekStart(d); return Array.from({length:7},(_,i)=>addDays(a,i)) };
+const actDone = (r,c) => (r.acts||[]).some(a=>(a.covers||[]).includes(c) && (r.done||{})[a.id]);
+function moveHit(d){ const r=S.days[d]||{}; return !!((r.done||{}).walk || actDone(r,"walk") || (r.wins||[]).length>=3 || ((HEALTH||{})[d]||{}).steps>=(Number(S.settings.stepGoal)||8000)) }
+function trainHit(d){ const r=S.days[d]||{}; return !!((r.done||{}).workout || actDone(r,"workout")) }
+const weekCount = (d,fn) => weekDays(d).filter(x=>x<=d && fn(x)).length;
+// rest is earned: once the week's sessions are in, training is optional
+function banked(d){ return !trainHit(d) && weekDays(d).filter(x=>x<d && trainHit(x)).length>=wkTarget("train") }
+function dayGoals(d){
+  const r=S.days[d]||{}, dn=r.done||{}, food=r.food||[];
+  const meals=MEALS3.filter(m=>dn[m]).length, bad=food.filter(f=>f.g>=3).length+(r.caves||0);
+  const w=dn.water?WATER_FULL:Math.min(WATER_FULL,r.water||0), bk=banked(d), mv=moveHit(d), tr=trainHit(d), wins=(r.wins||[]).length;
+  return {
+    move:{hit:mv, f:mv?1:Math.min(.9,wins/3), t:mv?"Done":wins?`${wins} of 3 wins`:"Not yet"},
+    train:{hit:tr||bk, f:tr||bk?1:0, t:tr?"Done":bk?"Rest earned":"Not yet"},
+    eat:{hit:meals>=2&&bad<=1, blown:bad>1, f:bad>1?1:Math.min(1,meals/2), t:bad>1?`${bad} off track`:meals>=2?"On track":`${meals} of 2 meals`},
+    water:{hit:w>=WATER_FULL, f:w/WATER_FULL, t:w>=WATER_FULL?"Done":`${w/2} of 2 L`}
+  };
+}
+const hits = d => Object.values(dayGoals(d)).filter(g=>g.hit).length;
+const dayNeed = d => DAYTYPES[dayType(d)].need || 3;
+const dayWon = d => !!S.days[d] && hits(d)>=dayNeed(d);
+// learns when you really do things: middle time of the last three weeks, needs three goes at it first
+const minsOf = ts => Math.floor(ts/60000+600)%1440, dayOfTs = ts => new Date(ts+36e6).toISOString().slice(0,10);
+function usual(id){
+  const {day}=nowParts(), a=[];
+  for(let i=1;i<=21;i++){ const d=addDays(day,-i), ts=((S.days[d]||{}).done||{})[id]; if(typeof ts==="number" && ts>1 && dayOfTs(ts)===d) a.push(minsOf(ts)) }
+  if(a.length<3) return null; a.sort((x,y)=>x-y); return a[Math.floor(a.length/2)];
+}
+function flowDue(t){
+  const s=S.settings, wake=toMin(s.wake||s.quietEnd||"06:30"); let bed=toMin(s.quietStart||"21:45"); if(bed<=wake) bed=1439;
+  const base={weigh:wake+240, breakfast:wake+270, lunch:Math.min(870,bed-240), walk:bed-150, workout:bed-120, water:bed-75, dinner:bed-30, checkin:bed-5, weekly:bed-120}[t.id];
+  if(base==null) return t.due;
+  const u=["checkin","weekly","water"].includes(t.id) ? null : usual(t.id);
+  return hm(u==null ? base : Math.max(wake+120, Math.min(base+60, bed-30, u+90)));
+}
+const EXPIRE={weigh:720, breakfast:780, lunch:1020};
+function busyWins(d){
+  const r=S.days[d]||{}, out=(r.busy||[]).filter(b=>!b.off).map(b=>({from:b.from,to:b.to,why:b.why,man:1}));
+  for(const a of r.acts||[]) if(!(r.done||{})[a.id] && !(r.skip||{})[a.id] && a.start && a.due && toMin(a.due)>toMin(a.start)) out.push({from:a.start,to:a.due,why:a.label});
+  return out;
+}
+function busyNow(){ const {day,mins}=nowParts(); return busyWins(day).filter(b=>mins>=toMin(b.from)&&mins<toMin(b.to)).sort((a,b)=>toMin(b.to)-toMin(a.to))[0]||null }
+/* one place to say I'm tied up: the pushes stop, then come looking for you */
+let bz=null;
+const BUSY=[["🍳","Cooking"],["👨‍👧","With family"],["💼","Working"],["🚗","Driving"],["🎉","At a thing"],["📞","On call"],["😴","Having a nap"]];
+function openBusy(){ bz={w:null}; renderBusy(); openM("mJob") }
+function renderBusy(){
+  const now=nowParts().mins, bed=toMin(S.settings.quietStart||"21:45");
+  const opts=[[60,"1 hour"],[120,"2 hours"],[180,"3 hours"],[240,"4 hours"]].filter(([m])=>now+m<bed);
+  document.getElementById("jobBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">⏸️ Tied up?</div><p class="sm mu" style="margin:0 0 4px">I'll shut up until you're free. Then I'm coming to find you.</p>
+  <div class="sec">Doing what?</div><div class="achips">${BUSY.map(([i,l],n)=>`<button class="ach ${bz.w===n?"on":""}" onclick="bz.w=${n};renderBusy()">${i} ${l}</button>`).join("")}</div>
+  <div class="sec">For how long?</div><div class="jgrid two">${opts.map(([m,l])=>`<button class="btn" onclick="setBusy(${m})">${l}<span class="mu sm">${fmtTime(hm(now+m))}</span></button>`).join("")}<button class="btn" onclick="setBusy(0)">Rest of the day</button></div>`;
+}
+function setBusy(m){
+  if(bz.w===null){ toast("Doing what? Tap one. I'm not taking a blank check.","fire"); return }
+  const {day,mins}=nowParts(), r=dayRec(day), why=BUSY[bz.w][1], to=m?hm(mins+m):(S.settings.quietStart||"21:45");
+  (r.busy ||= []).push({from:hm(mins),to,why}); (r.why ||= []).push({id:"busy",job:"Everything",act:"busy",why,ok:1,at:Date.now()});
+  closeM("mJob"); save(); render(); buzz();
+  const n=r.busy.length;
+  toast(n>=3?`That's ${n} timeouts today. NBA teams get fewer. Back at ${fmtTime(to)}.`:`Backing off till ${fmtTime(to)}. Then we talk.`, n>=3?"fire":"good");
+}
+function endBusy(){ const {day}=nowParts(), r=dayRec(day), n=nowHM(); (r.busy||[]).forEach(b=>{ if(toMin(b.to)>toMin(n)) b.off=1 }); (r.acts||[]).forEach(a=>{ if(!r.done[a.id]&&a.start&&toMin(a.start)<=toMin(n)&&toMin(a.due)>toMin(n)) a.due=n }); save(); render(); toast("You're free. Great. So are the weights.","fire") }
+/* day types that last: holidays, trips, being sick */
+const RANGED=["holiday","away","crook"];
+function openRange(k,from){
+  const {day}=nowParts(), d0=from||day, v=DAYTYPES[k];
+  document.getElementById("jobBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">${v.icon} ${v.label}</div><p class="sm mu" style="margin:0 0 4px">${v.sub}</p>
+  <div class="sec">Until when? ${d0===day?"Today counts.":"Starts "+fmtD(d0)+"."}</div>
+  <div class="jgrid">${[1,2,3,4,5,7,10,14].map(n=>`<button class="btn" style="flex-direction:column;gap:0;padding:12px 4px" onclick="setRange('${k}','${d0}',${n})">${n===1?"1 day":n+" days"}<span class="mu sm" style="font-weight:600">${new Date(addDays(d0,n-1)+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})}</span></button>`).join("")}</div>`;
+  closeM("mAct"); openM("mJob");
+}
+function setRange(k,d0,n){
+  for(let i=0;i<n;i++) dayRec(addDays(d0,i)).type=k;
+  for(let i=n;i<n+14;i++){ const r=S.days[addDays(d0,i)]; if(r&&r.type===k) r.type=null; else break }
+  closeM("mJob"); pickDayOpen=false; save(); render(); buzz();
+  toast(n>1?`${DAYTYPES[k].label} till ${fmtD(addDays(d0,n-1))}. ${DAYTYPES[k].toast}`:DAYTYPES[k].toast,"good");
+}
+function untilLbl(d){ const t=dayType(d); if(!RANGED.includes(t)) return ""; let e=d,i=0; while(i++<30 && (S.days[addDays(e,1)]||{}).type===t) e=addDays(e,1); return e===d?"last day":"till "+new Date(e+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short",day:"numeric"}) }
+/* water, half a litre a tap */
+function addWater(n){
+  const {day}=nowParts(), r=dayRec(day), was=r.done.water?WATER_FULL:(r.water||0);
+  if(was>=WATER_FULL){ toast("Two litres down already. You're a person, not a fish tank.","good"); return }
+  r.water=Math.min(WATER_FULL,was+(n||1)); const won=dayWon(day);
+  if(r.water>=WATER_FULL) r.done.water=Date.now();
+  save(); render(); buzz();
+  if(!won&&dayWon(day)) wonToast(); else toast(r.water>=WATER_FULL?fresh(["Two litres. Hydrated. Your organs just sent a thank you card.","That's the water done. Look at you, out-drinking a houseplant."]):`${r.water/2} of 2 L. ${(WATER_FULL-r.water)/2} L to go.`,"good");
+}
+function wonToast(){ toast(fresh(["Day won. Three goals down before you could talk yourself out of it.","That's the day. Won. Bank it and don't celebrate with a pizza.","Day won. Same guy who couldn't find his shoes this morning. Incredible."]),"good") }
+/* gaps: fix up any day this week that you did but never logged */
+let gapD=null;
+function gapsOf(d){ const r=S.days[d]; if(!r) return []; const dn=r.done||{}, out=[]; if(!moveHit(d)) out.push("move"); if(!trainHit(d)&&!banked(d)) out.push("train"); MEALS3.forEach(m=>{ if(!dn[m]) out.push(m) }); if(!dn.water) out.push("water"); return out }
+function openGaps(d){ gapD=d; renderGaps(); openM("mJob") }
+function renderGaps(){
+  const d=gapD, g=gapsOf(d), {day}=nowParts(), L={move:"🚶 Moved (a walk, golf, on your feet)",train:"🏋️ Trained",water:"💧 2 litres of water",breakfast:"🍳 Breakfast",lunch:"🥗 Lunch",dinner:"🥩 Dinner"};
+  if(!S.days[d]) dayRec(d);
+  const gg=dayGoals(d), list=S.days[d]?gapsOf(d):g;
+  document.getElementById("jobBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">${d===addDays(day,-1)?"Yesterday":new Date(d+"T12:00:00").toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"short"})}</div>
+  <p class="sm mu" style="margin:0 0 12px">${dayWon(d)?`Won, ${hits(d)} of 4 goals.`:`${hits(d)} of 4 goals. Needed ${dayNeed(d)}.`} ${list.length?"Did something and never logged it? Fix it here. No making things up.":"Nothing missing."}</p>
+  <div class="grow4">${Object.entries(GOALS).map(([k,v])=>`<span class="tag ${gg[k].hit?"ok":""}">${v.i} ${v.l}</span>`).join("")}</div>
+  ${list.map(k=>`<div class="gap"><b>${L[k]}</b>${MEALS3.includes(k)?`<div class="achips">${[1,2,3,4].map(n=>`<button class="ach g${n}" onclick="fixGap('${k}',${n})">${GRADES[n].l}</button>`).join("")}</div>`:`<div class="achips"><button class="ach" onclick="fixGap('${k}')">✅ Did it</button></div>`}</div>`).join("")}
+  <button class="btn fire" style="margin-top:14px" onclick="closeM('mJob')">Done</button>`;
+}
+function fixGap(k,g){
+  const r=dayRec(gapD), now=Date.now();
+  if(MEALS3.includes(k)){ (r.food ||= []).push({id:"f"+now.toString(36),slot:k,n:`${cap(k)}, logged late`,g,at:now}); r.done[k]=now; r.off=r.food.filter(f=>f.g>=3).length }
+  else if(k==="move") r.done.walk=now; else if(k==="train") r.done.workout=now; else { r.done.water=now; r.water=WATER_FULL }
+  save(); renderGaps(); render(); buzz();
+}
+/* sessions wait in line instead of being stuck to a weekday */
+const QUEUE=[1,2,3,4,5,6];
+const nextPlan = () => QUEUE.includes(S.next) ? S.next : 1;
+function sessionDone(day){ const r=dayRec(day), k=planKey(day); r.did=k; r.done.workout=Date.now(); if(QUEUE.includes(k)) S.next=k%6+1 }
+function restMath(day){ const left=wkTarget("train")-weekCount(day,trainHit), days=weekDays(day).filter(x=>x>day).length; return left<=0?"":left<=days?` ${left} session${left>1?"s":""} to fit in ${days} day${days>1?"s":""}. Still doable.`:` That's ${left} session${left>1?"s":""} and ${days} day${days===1?"":"s"} left this week. The math is not on your side.` }
 
 function kgSeries(){ const m={}; for(const c of S.checkins) if(c.kg) m[c.date]=c.kg; for(const [d,k] of Object.entries(S.weights||{})) if(k) m[d]=k; return Object.keys(m).sort().map(d=>({date:d,kg:m[d]})) }
 function latestKg(){ const a=kgSeries(); return a.length ? a.at(-1).kg : null }
@@ -1428,7 +1641,7 @@ const fmtD = d => new Date(d+"T12:00:00").toLocaleDateString("en-AU",{day:"numer
 function stats(){ const p=S.profile||{}, {day}=nowParts(); return {startKg:p.startKg||null, goalKg:p.goalKg||null, nowKg:latestKg(), weekAgoKg:kgOnOrBefore(addDays(day,-7)), target:p.target||null} }
 function dayRec(d){ return S.days[d] ||= {done:{}, caves:0, beat:0} }
 function addDays(d,n){ const x=new Date(d+"T12:00:00"); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10) }
-function isComplete(d){ const r=S.days[d]; return !!r && reqTasks(d).every(t=>r.done[t.id]) }
+const isComplete = d => dayWon(d);
 function streak(){
   const {day}=nowParts(); let n=0, d=addDays(day,-1);
   while(isComplete(d)){ n++; d=addDays(d,-1) }
@@ -1439,77 +1652,143 @@ function yesterdayComplete(){ const {day}=nowParts(); const y=addDays(day,-1); r
 
 /* ---------- heat ---------- */
 function taskHeat(t, mins, yc){
-  const late = mins - toMin(t.due) - (t.moved?0:graceMin());
+  const late = mins - toMin(t.due), step=flow()?45:30;
   if(late < 0) return {lvl:0, late:0};
-  let lvl = Math.min(5, Math.floor(late/30)+1) + (yc?0:1);
-  return {lvl: Math.max(1, Math.min(lvl, S.settings.maxHeat)), late};
+  let lvl = Math.min(5, Math.floor(late/step)+1) + (yc||(flow()&&late<step)?0:1);
+  return {lvl: Math.max(1, Math.min(lvl, S.settings.maxHeat, DAYTYPES[dayType(nowParts().day)].heat||5)), late};
 }
 function currentHeat(){
   const {day,mins}=nowParts(), r=dayRec(day), yc=yesterdayComplete();
   let best={lvl:0};
+  if(busyNow()) return best;
   for(const t of reqTasks(day)){ if(r.done[t.id]) continue; const h=taskHeat(t,mins,yc); if(h.lvl>best.lvl) best={...h,t} }
   return best;
 }
 
 /* ---------- render: today ---------- */
+function ring(f,c,hit){ const C=163.4; return `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#26262d" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}" ${f?"":'opacity="0"'} transform="rotate(-90 32 32)"/></svg>` }
+function goalTap(k){
+  const {day}=nowParts(), g=dayGoals(day)[k];
+  if(k==="water") return addWater(1);
+  if(k==="eat") return openFood();
+  if(k==="train") return g.hit&&!banked(day) ? toast("Already trained today. Go sit down, champ. You earned the couch.","good") : go("train");
+  if(g.hit) return toast("Already moved today. More is allowed.","good");
+  openLog();
+}
+function nextJob(){
+  const {day,mins}=nowParts(), r=dayRec(day), l=reqTasks(day).filter(t=>!r.done[t.id]);
+  const late=l.filter(t=>mins>=toMin(t.due)).sort((a,b)=>toMin(a.due)-toMin(b.due));
+  return late.find(t=>t.kind==="workout"||t.kind==="walk") || late[0] || l[0] || null;
+}
+function jobSub(t){
+  const {mins}=nowParts(), u=flow()&&!t.moved?usual(t.id):null;
+  if(t.id==="water") return `${(dayRec(nowParts().day).water||0)/2} of 2 L. Tap for half a litre`;
+  if(mins>=toMin(t.due)) return `${fmtLate(Math.max(1,mins-toMin(t.due)))} late`;
+  if(t.moved) return `You said ${fmtTime(t.due)}`;
+  return u!=null ? `You usually get to it around ${fmtTime(hm(Math.round(u/15)*15))}` : flow() ? `Any time before ${fmtTime(t.due)}` : `Due ${fmtTime(t.due)}`;
+}
+const doLbl = t => t.id==="workout"?"Start":t.kind==="meal"?"Log it":t.id==="water"?"+ ½ litre":t.act==="weigh"?"Weigh in":t.act?"Do it":"Done";
+let doneOpen=false;
 function renderToday(){
-  const {day,mins,dow}=nowParts(), r=dayRec(day), tasks=reqTasks(day), all=effTasks(day), yc=yesterdayComplete(), tp=todayPlan(), rough=graceMin()>0;
-  renderGoal(); renderDayCard();
-  const dn = tasks.filter(t=>r.done[t.id]).length, st=streak();
-  document.getElementById("todayDate").textContent = new Date(day+"T12:00:00").toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});
+  const {day,mins}=nowParts(), r=dayRec(day), all=effTasks(day), tasks=all.filter(t=>!t.skip&&!t.opt), yc=yesterdayComplete(), g=dayGoals(day), n=hits(day), need=dayNeed(day), won=n>=need, st=streak(), b=busyNow(), h=currentHeat();
+  renderMini(); renderDayCard(); renderWeekCard(); renderArm();
   document.getElementById("streakN").textContent = st;
-  document.getElementById("sDone").textContent = `${dn}/${tasks.length}`;
-  document.getElementById("sBeat").textContent = r.beat||0;
-  document.getElementById("sCaved").textContent = r.caves||0;
-  document.getElementById("planName").textContent = planLabel(day);
-  const h = currentHeat();
+  document.getElementById("todayDate").textContent = new Date(day+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"});
+  document.getElementById("heatName").style.color = h.lvl ? "#ff7466" : won ? "var(--green)" : "var(--mu)";
   [...document.querySelectorAll("#heatBar i")].forEach((el,i)=>el.classList.toggle("on", i<h.lvl));
-  document.getElementById("heatName").textContent = h.lvl ? ROASTS.tiers[h.lvl-1] : (dn===tasks.length ? "Untouchable" : "Calm before the storm");
-  document.getElementById("heatPct").textContent = h.lvl ? `${h.lvl} of 5` : "0 of 5";
-  const hq=document.getElementById("heroQuote"), key=day+"|"+h.lvl+"|"+dn;
-  if(hq.dataset.k!==key){ hq.dataset.k=key;
-  let q;
-  if(dn===tasks.length) q = fresh(ROASTS.alldone);
-  else if(h.lvl) q = fill(h.lvl>=3 && ROASTS.task[h.t.kind] && Math.random()<.3 ? fresh(ROASTS.task[h.t.kind]) : fresh(ROASTS.overdue[h.lvl]), {task:h.t.label, late:fmtLate(h.late), streak:st, caves:r.caves});
-  else q = fill(fresh(ROASTS.morning), {plan:planLabel(day), streak:st});
-  if(!yc && dn<tasks.length) q += " " + ROASTS.grudge[new Date().getDate()%ROASTS.grudge.length];
-  hq.textContent=q; }
-  
-  document.getElementById("taskList").innerHTML = all.map(t=>{
-    const done=r.done[t.id], th=t.skip?{lvl:0}:taskHeat(t,mins,yc);
-    const when = rough && !t.moved ? whenLbl(t.due) : `by ${fmtTime(t.due)}`;
-    const tag = done ? `<span class="tag ok">Done</span>` : t.skip ? `<span class="tag">Skipped</span>` : th.lvl ? `<span class="tag hot">Heat ${th.lvl}</span>` : `<span class="tag">${when}</span>`;
-    const sub = t.skip ? `Skipped: ${t.skip}` : t.id==="workout" && !done && t.label==="Today's session" ? tp.name : done ? `Ticked ${new Date(done).toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"})}` : th.lvl ? `${fmtLate(th.late)} late` : t.moved ? `Moved to ${fmtTime(t.due)}` : rough ? `Heat starts ${fmtTime(addMin(t.due,graceMin()))}` : `Due ${fmtTime(t.due)}`;
-    return `<div class="trow"><button class="task ${done?"done":""} ${t.skip?"skipped":""} ${!done&&th.lvl?"late":""}" onclick="${t.skip?`openJob('${t.id}')`:`toggleTask('${t.id}')`}"><span class="tick">${done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03170b" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg>':""}</span><span style="font-size:22px">${t.icon||"✅"}</span><span class="grow"><div class="tname">${esc(t.label)}</div><div class="tmeta">${esc(sub)}</div></span>${tag}</button>${done?"":`<button class="tmore" onclick="openJob('${t.id}')" aria-label="Move, snooze or skip ${esc(t.label)}">⋯</button>`}</div>`;
-  }).join("");
-  renderArm();
+  document.getElementById("heatName").textContent = b ? "Backing off" : h.lvl ? `Heat ${h.lvl}: ${ROASTS.tiers[h.lvl-1]}` : won ? "Day won" : "Cool for now";
+  const left=tasks.filter(t=>!r.done[t.id]);
+  const hq=document.getElementById("heroQuote"), key=day+"|"+h.lvl+"|"+n+"|"+(b?b.to:"");
+  if(hq.dataset.k!==key){ hq.dataset.k=key; let q;
+    if(b) q = fresh([`${b.why}. Fine. I'll be sitting right here, judging quietly.`,`You've got till ${fmtTime(b.to)}. Enjoy the silence. It's a rental.`]);
+    else if(won) q = fresh(["Day's won. Anything else you do now is just showing off.","That's the day in the bank. Don't go celebrating with your mouth.","You won today. I had a whole speech ready and everything."]);
+    else if(h.lvl) q = fill(h.lvl>=3 && ROASTS.task[h.t.kind] && Math.random()<.3 ? fresh(ROASTS.task[h.t.kind]) : fresh(ROASTS.overdue[h.lvl]), {task:h.t.label, late:fmtLate(h.late), streak:st, caves:r.caves});
+    else q = mins<720 ? fill(fresh(ROASTS.morning), {plan:planLabel(day), streak:st}) : fresh([`${need-n} more goal${need-n>1?"s":""} and today counts. You've done harder things for worse reasons.`,"Nothing's late. Which means right now is the only time doing it feels like your idea.","Quiet so far. That's either discipline or you've lost your phone."]);
+    hq.textContent=q; }
+  const nx=nextJob(), el=document.getElementById("nextBox");
+  el.innerHTML = b ? `<div class="nx"><span class="nxi">⏸️</span><span class="grow"><div class="xs mu">Quiet till ${fmtTime(b.to)}</div><div class="nxn">${esc(b.why)}</div></span><button class="btn sm" onclick="endBusy()">I'm free</button></div>`
+    : nx ? `<div class="nx"><span class="nxi">${nx.icon||"✅"}</span><span class="grow"><div class="xs" style="color:var(--amber)">Next up</div><div class="nxn">${esc(nx.id==="workout"&&!sessionAct(day)?planLabel(day):nx.label)}</div><div class="tmeta">${esc(jobSub(nx))}</div></span></div>
+      <div class="nxb"><button class="btn fire" onclick="toggleTask('${nx.id}')">${doLbl(nx)}</button><button class="btn" onclick="openJob('${nx.id}')">Later</button><button class="btn" onclick="jobId='${nx.id}';askWhy('${nx.id}','skip','jobBody');openM('mJob')">Not today</button></div>`
+    : `<div class="nx"><span class="nxi">🏁</span><span class="grow"><div class="nxn">Nothing left today</div><div class="tmeta">Tomorrow's already thinking about you.</div></span></div>`;
+  document.getElementById("goalHead").innerHTML = `<div class="h2 disp" style="margin:0">${won?"Day won":"Today's goals"}</div><span class="tag ${won?"ok":""}">${n} of 4 · ${won?"counts":`win at ${need}`}</span>`;
+  document.getElementById("rings").innerHTML = Object.entries(GOALS).map(([k,v])=>`<button class="rg ${g[k].hit?"hit":""} ${g[k].blown?"blown":""}" onclick="goalTap('${k}')" aria-label="${v.l}: ${g[k].t}"><span class="rgw">${ring(g[k].f,g[k].blown?"#ff4d4d":v.c)}<i>${g[k].hit?"✓":v.i}</i></span><b>${v.l}</b><small>${g[k].t}</small></button>`).join("");
+  // gaps from yesterday
+  const y=addDays(day,-1), yr=S.days[y], gp=yr&&!yr.gapsOk&&mins<900?gapsOf(y):[], gb=document.getElementById("gapBox");
+  const GN={move:"a walk",train:"training",water:"water"};
+  gb.innerHTML = gp.length&&gp.length<6 ? `<div class="card gapc"><b>Yesterday's got holes in it</b><div class="sm mu" style="margin:2px 0 10px">Nothing logged for ${gp.map(x=>GN[x]||x).join(", ").replace(/, ([^,]*)$/," or $1")}. ${dayWon(y)?"You still won the day.":"Fix it and it might still count."}</div><div class="btns"><button class="btn sm fire" style="width:100%" onclick="openGaps('${y}')">Fill it in</button><button class="btn sm" style="width:100%" onclick="dayRec('${y}').gapsOk=1;save();renderToday()">That's accurate</button></div></div>` : "";
+  const row=t=>{ const done=r.done[t.id], th=t.skip||t.opt?{lvl:0}:taskHeat(t,mins,yc), nm=t.id==="workout"&&!sessionAct(day)?planLabel(day):t.label;
+    const sub=t.skip?`Skipped: ${t.skip}`:done?`Ticked ${new Date(done).toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit"})}`:t.opt||jobSub(t);
+    return `<div class="trow"><button class="task ${done?"done":""} ${t.skip?"skipped":""} ${t.opt&&!done?"opt":""} ${!done&&th.lvl&&!b?"late":""}" onclick="${t.skip?`openJob('${t.id}')`:`toggleTask('${t.id}')`}"><span class="tick">${done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#03170b" stroke-width="3.5"><path d="M5 12l5 5L20 7"/></svg>':""}</span><span style="font-size:22px">${t.icon||"✅"}</span><span class="grow"><div class="tname">${esc(nm)}</div><div class="tmeta">${esc(sub)}</div></span></button>${done||t.opt?"":`<button class="tmore" onclick="openJob('${t.id}')" aria-label="Move or skip ${esc(nm)}">⋯</button>`}</div>` };
+  const rest=left.filter(t=>b||!nx||t.id!==nx.id), opt=all.filter(t=>!t.skip&&t.opt&&!r.done[t.id]), fin=all.filter(t=>r.done[t.id]||t.skip), food=r.food||[], extra=dayActs(day).filter(a=>!(a.covers||[]).length);
+  document.getElementById("taskList").innerHTML =
+    (rest.length?`<div class="sec">Still to come, any order</div>${rest.map(row).join("")}`:"")
+    + (fin.length||opt.length||food.length||extra.length?`<button class="foldb" onclick="doneOpen=!doneOpen;renderToday()"><span>${fin.filter(t=>r.done[t.id]).length} done${fin.some(t=>t.skip)?`, ${fin.filter(t=>t.skip).length} skipped`:""}${opt.length?`, ${opt.length} optional`:""}${food.length?`, ${food.length} thing${food.length>1?"s":""} eaten`:""}</span><span class="chev">${doneOpen?"−":"+"}</span></button>`:"")
+    + (doneOpen?opt.map(row).join("")+fin.map(row).join("")
+      +(food.length?`<div class="flist">${food.map(f=>`<span class="fitem g${f.g}">${esc(f.n)} · ${GRADES[f.g].l} <button class="xs mu" style="padding:4px 6px" onclick="removeFood('${f.id}')" aria-label="Remove ${esc(f.n)}">✕</button></span>`).join("")}</div>`:"")
+      +(extra.length?`<div class="also">Also today: ${extra.map(a=>`${a.icon} ${esc(a.label)} <button class="xs mu" style="padding:4px 6px" onclick="removeAct('${day}','${a.id}')" aria-label="Remove ${esc(a.label)}">✕</button>`).join(", ")}</div>`:""):"");
+}
+function renderWeekCard(){
+  const {day}=nowParts(), wk=weekDays(day), el=document.getElementById("weekCard");
+  const bar=(k,fn)=>{ const n=weekCount(day,fn), t=wkTarget(k); return `<div class="wkrow"><span class="sm"><b>${k==="train"?"Sessions":"Days moved"}</b></span><span class="dots">${Array.from({length:Math.max(t,n)},(_,i)=>`<i class="${i<n?"on":""}" style="--c:${GOALS[k].c}"></i>`).join("")}</span><b class="sm">${n} of ${t}</b></div>` };
+  const sN=weekCount(day,trainHit), left=wkTarget("train")-sN, dl=wk.filter(x=>x>day).length;
+  el.innerHTML=`<div class="row between" style="margin-bottom:10px"><div class="h2 disp" style="margin:0">This week</div><button class="xs" style="color:var(--amber);padding:6px 0" onclick="openPlan()">Plan ahead</button></div>${bar("train",trainHit)}${bar("move",moveHit)}
+  <div class="wk7" style="margin:12px 0 0">${wk.map(d=>{ const r=S.days[d]||{}, past=d<day, w=dayWon(d), any=S.days[d]&&hits(d), ty=dayType(d), ic=(ty!=="normal"?DAYTYPES[ty].icon:"")+(r.acts||[]).filter(a=>!r.done||!r.done[a.id]).map(a=>a.icon).slice(0,1).join("");
+    return `<button class="${d===day?"on":""} ${past||w?(w?"won":any?"some":d<(S.profile?.startDate||S.since)?"":"miss"):""}" onclick="${past?`openGaps('${d}')`:`openPlan('${d}')`}">${new Date(d+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short"})}<b>${+d.slice(8)}</b><span class="ic">${w?"✓":past?(any?hits(d)+"/4":"·"):ic||"·"}</span></button>` }).join("")}</div>
+  <p class="xs mu nocap" style="margin:10px 0 0">${left<=0?"Sessions are in for the week. Rest is earned from here.":left>dl+1?`${left} sessions left and ${dl+1} day${dl?"s":""} to do them. Get what you can.`:`${left} session${left>1?"s":""} to go. Any day you like, as long as it's this week.`}</p>`;
+}
+function renderMini(){
+  const el=document.getElementById("goalMini"), p=S.profile;
+  if(!p||!p.startKg){ el.className="card arm"; el.innerHTML=`<b>Set your starting point</b><div class="sm mu" style="margin:4px 0 12px">Weight, goal, and when you get up and go to bed. One minute.</div><button class="btn fire" onclick="openSetup()">Set it up</button>`; return }
+  const now=latestKg()??p.startKg, lost=+(p.startKg-now).toFixed(1), span=p.startKg-p.goalKg, pct=span>0?Math.max(0,Math.min(100,Math.round(lost/span*100))):0;
+  el.className="card mini"; el.innerHTML=`<button class="minib" onclick="go('progress')"><span><b class="disp">${now}</b> kg</span><span class="grow"><span class="gbar" style="margin:0"><i style="width:${Math.max(2,pct)}%"></i></span></span><span class="sm mu">${Math.max(0,+(now-p.goalKg).toFixed(1))} kg to go</span></button>`;
+}
+function tellGo(txt){
+  const i=document.getElementById("tellIn"), v=(txt||i.value||"").trim(); if(!v){ i.focus(); return }
+  openReply("day"); document.getElementById("replyIn").value=v; i.value=""; i.blur(); tellSize(); replySend();
+}
+function tellSize(){ const i=document.getElementById("tellIn"); i.style.height="auto"; i.style.height=Math.min(140,i.scrollHeight)+"px" }
+function openAdd(){
+  const T=[["🍽️","Food","openFood()"],["💧","½ litre water","addWater(1)"],["⛳","Activity","openLog()"],["⚖️","Weigh in","openWeigh()"],["🍫","Craving","openCrave()"],["🛋️","Quick win","openCouch()"],["⏸️","Tied up","openBusy()"],["📅","Plan ahead","openPlan()"],["📸","Photo","openCheckin()"]];
+  document.getElementById("jobBody").innerHTML=`<div class="h2 disp" style="margin-bottom:12px">What have you got?</div><div class="addg">${T.map(([i,l,f])=>`<button onclick="closeM('mJob');${f}"><span>${i}</span>${l}</button>`).join("")}</div>`;
+  openM("mJob");
+}
+function whatsNew(){
+  if(S.seen4 || !S.profile || document.querySelector(".modal.on,.welcome.on")) return;
+  document.getElementById("jobBody").innerHTML=`<div class="xs" style="color:var(--amber)">New in v4</div><div class="h2 disp" style="font-size:28px;margin:4px 0 12px">It fits around you now</div>
+  <div class="nw"><div><span>🎯</span><p><b>Four goals. Win three and the day counts.</b>One missed job doesn't sink you anymore.</p></div><div><span>💬</span><p><b>Just tell it what's going on.</b>Type it on the Today screen. It moves the day for you.</p></div><div><span>⏸️</span><p><b>Tied up? It backs off.</b>Then it comes and finds you.</p></div><div><span>🏋️</span><p><b>Sessions wait for you.</b>Do ${wkTarget("train")} a week, any days you like.</p></div></div>
+  <button class="btn fire" style="margin-top:16px" onclick="S.seen4=1;save();openRange('holiday')">🏝️ I'm on holidays right now</button><button class="btn" style="margin-top:8px" onclick="S.seen4=1;save();closeM('mJob')">Normal week, let's go</button>`;
+  openM("mJob");
 }
 function toggleTask(id){
   const {day}=nowParts(), r=dayRec(day), t=S.settings.tasks.find(x=>x.id===id) || effTasks(day).find(x=>x.id===id);
   if(!t) return;
+  if(id==="water"){ if(!r.done.water){ addWater(1); return } delete r.done.water; r.water=0; save(); renderToday(); toast("Water wiped. Start again.","fire"); return }
   if(t.kind==="meal" && !r.done[id]){ openFood(id); return }
   if(t.kind==="meal" && r.done[id] && (r.food||[]).some(f=>f.slot===id)){ r.food=r.food.filter(f=>f.slot!==id); r.off=r.food.filter(f=>f.g>=3).length }
-  if(id==="workout" && !r.done[id]){ go("train"); toast("Tick your sets. Finish the session and it ticks itself.","fire"); return }
+  if(id==="workout" && !r.done[id]){ go("train"); return }
   if(t.act==="weigh" && !r.done[id]){ openWeigh(); return }
   if(t.act==="checkin" && !r.done[id]){ openEve(); return }
   if(t.act==="weekly" && !r.done[id]){ openCheckin(); return }
-  if(r.done[id]){ delete r.done[id]; toast("Unticked. Changed your mind or lied the first time?","fire") }
-  else { r.done[id]=Date.now(); const all=reqTasks(nowParts().day).every(x=>r.done[x.id]); toast(all?fresh(ROASTS.alldone):fill(fresh(ROASTS.done),{task:t.label}), "good"); buzz() }
+  const was=dayWon(day);
+  if(r.done[id]){ delete r.done[id]; if(id==="workout" && r.did!=null){ if(QUEUE.includes(r.did)) S.next=r.did; delete r.did } toast("Unticked. Changed your mind or lied the first time?","fire") }
+  else { r.done[id]=Date.now(); if(!was&&dayWon(day)) wonToast(); else toast(fill(fresh(ROASTS.done),{task:t.label}), "good"); buzz() }
   save(); renderToday();
 }
 
 /* ---------- train ---------- */
-let selDow = nowParts().dow;
+let selPlan=null;
+const planShort = k => (XPLAN[k]||PLAN[k]).name;
+function alreadyDid(){ const {day}=nowParts(), was=dayWon(day); sessionDone(day); save(); renderTrain(); buzz(); if(!was&&dayWon(day)) wonToast(); else toast("Logged. I'm trusting you. Weird feeling for both of us.","good") }
 function renderTrain(){
-  const {dow,day}=nowParts(); const order=[1,2,3,4,5,6,0], names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  document.getElementById("week").innerHTML = order.map(d=>`<button class="wd ${d===dow?"today":""} ${d===selDow?"sel":""}" onclick="selDow=${d};renderTrain()">${names[d]}<b>${(d===dow?todayPlan():PLAN[d]).name.split(" ")[0]}</b></button>`).join("");
-  const isToday=selDow===dow, p=isToday?todayPlan():PLAN[selDow], w=isToday ? (S.workouts[day] ||= {}) : {};
-  const last = S.bench[S.bench.length-1];
-  const pk=planKey(day), sel=(S.days[day]||{}).plan;
-  const sa=isToday && sessionAct(day);
-  let html = sa ? `<div class="card swapcard"><div class="h2 disp" style="margin:0 0 4px;font-size:17px">${sa.icon} Today's session is ${esc(sa.label)}</div><div class="sm mu">Tick it on the Today screen when you're done. The gym plan's below if you want extra, but it's not on the list today.</div></div>` : "";
-  html += isToday && !sa ? `<div class="card swapcard"><div class="xs mu" style="margin-bottom:6px">Not feeling ${esc(p.name)} today? Swap it.</div><select onchange="swapPlan(this.value)"><option value="" ${sel==null||sel===""?"selected":""}>Planned for today</option>${order.map(d=>`<option value="${d}" ${sel===d?"selected":""}>${names[d]}: ${PLAN[d].name}</option>`).join("")}${Object.entries(XPLAN).map(([k,v])=>`<option value="${k}" ${sel===k?"selected":""}>${v.name}</option>`).join("")}</select></div>` : "";
-  html += `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div><div class="sm mu" style="margin-top:4px">${p.focus}</div></div>${isToday&&dayRec(day).done.workout?'<span class="tag ok">Done</span>':""}</div><div style="margin-top:12px">`;
+  const {day}=nowParts(), tk=planKey(day), k=selPlan==null?tk:selPlan, isToday=String(k)===String(tk), p=planOf(k), w=isToday ? (S.workouts[day] ||= {}) : {};
+  const sa=sessionAct(day), done=dayRec(day).done.workout, n=weekCount(day,trainHit), t=wkTarget("train");
+  document.getElementById("trainSub").textContent = n>=t ? `${n} of ${t} this week. You've earned the rest. Anything now is extra.` : `${n} of ${t} this week. Miss a day and the session waits for you.`;
+  const chip=(x)=>`<button class="pc ${String(x)===String(k)?"sel":""}" onclick="selPlan=${typeof x==="number"?x:`'${x}'`};renderTrain()">${String(x)===String(tk)?`<small>${done?"Done today":"Up next"}</small>`:""}${planShort(x)}</button>`;
+  const start=typeof tk==="number"&&tk?tk:nextPlan(), line=QUEUE.map((_,i)=>(start-1+i)%6+1);
+  document.getElementById("week").innerHTML = `<div class="pcs">${(line.includes(tk)?[]:[tk]).concat(line).map(chip).join("")}</div><div class="xs mu" style="margin:10px 0 6px">Short on time, sore or away</div><div class="pcs">${["quick","hotel","stretch",0].filter(x=>x!==tk).map(chip).join("")}</div>`;
+  let html = sa && isToday ? `<div class="card swapcard"><div class="h2 disp" style="margin:0 0 4px;font-size:17px">${sa.icon} ${esc(sa.label)} is today's session</div><div class="sm mu">That counts. The plan below is only if you want extra.</div></div>` : "";
+  html += `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div><div class="sm mu" style="margin-top:4px">${p.focus}</div></div>${isToday&&done?'<span class="tag ok">Done</span>':""}</div>
+  ${!isToday&&!done?`<button class="btn fire" style="margin-top:12px" onclick="const x=selPlan;selPlan=null;swapPlan(x)">Do this one today</button>`:isToday&&!done?`<button class="btn" style="margin-top:12px" onclick="alreadyDid()">✅ Already did it, skip the ticking</button>`:""}<div style="margin-top:12px">`;
   p.items.forEach((ex,i)=>{
     const sets = w[i]?.sets || [];
     let sug = "";
@@ -1534,8 +1813,9 @@ function finishWorkout(){
   const total=p.items.reduce((a,e)=>a+e.s,0), got=p.items.reduce((a,e,i)=>a+(w[i]?.sets||[]).filter(Boolean).length,0);
   if(got < Math.ceil(total*.75)){ toast(`${got} of ${total} sets. That's not a session, that's a warm-up with ambition. Finish it.`,"fire"); document.getElementById("session").classList.add("shake"); setTimeout(()=>document.getElementById("session").classList.remove("shake"),500); return }
   p.items.forEach((ex,i)=>{ if(ex.w && w[i]?.kg){ S.bench = S.bench.filter(b=>!(b.date===day&&b.reps===ex.r)); S.bench.push({date:day,kg:w[i].kg,reps:ex.r,complete:(w[i].sets||[]).filter(Boolean).length>=ex.s}) } });
-  dayRec(day).done.workout = Date.now(); save();
+  const was=dayWon(day); sessionDone(day); save();
   toast(got===total ? "Every set. Every rep. Who are you and what did you do with the old Josh?" : "Done. Not perfect, but done beats perfect.", "good");
+  if(!was&&dayWon(day)) setTimeout(wonToast,4300);
   buzz(); renderTrain();
 }
 let restT;
@@ -1777,7 +2057,7 @@ async function saveCheckin(){
 }
 function consistency(days){
   const {day}=nowParts(); let tot=0,got=0,caves=0;
-  for(let i=1;i<=days;i++){ const d=addDays(day,-i), r=S.days[d], ts=reqTasks(d); if(d<S.since) break; tot+=ts.length; if(r){ got+=ts.filter(t=>r.done[t.id]).length; caves+=r.caves||0 } }
+  for(let i=1;i<=days;i++){ const d=addDays(day,-i), r=S.days[d]; if(d<S.since) break; tot+=4; if(r){ got+=hits(d); caves+=r.caves||0 } }
   return {pct: tot?Math.round(got/tot*100):100, caves};
 }
 function analyse(){
@@ -1794,17 +2074,17 @@ function analyse(){
   else kind="stall";
   const pool=ROASTS.progress[kind];
   let line = fill(fresh(kind==="back" && S.settings.maxHeat<5 ? pool.filter(x=>!/fuck|fat /i.test(x)) : pool), {kg:Math.abs(kind==="win"?dKg||dRecent:dKg||dRecent), weeks});
-  if(kind!=="win" && con.pct<70) line += ` You ticked ${con.pct}% of your jobs in the last fortnight. There's your answer.`;
+  if(kind!=="win" && con.pct<70) line += ` You hit ${con.pct}% of your goals in the last two weeks. There's your answer.`;
   if(kind!=="win" && con.caves>3) line += ` ${con.caves} caves in 14 days. The pantry's winning.`;
   return {kind, line, dKg, dRecent, dW, weeks, con, last, first};
 }
 let cmpPick=[];
 async function renderProgress(){
-  renderCoach(); checkBadges(); renderHeat(); renderBadges();
+  renderGoal(); renderCoach(); checkBadges(); renderHeat(); renderBadges();
   const c=S.checkins, v=analyse();
   const titles={first:"The before",win:"Progress",stall:"Stalled",back:"Going backwards"};
   const sign=n=>n>0?`+${n}`:`${n}`;
-  document.getElementById("verdict").innerHTML = (c.length||kgSeries().length) ? `<div class="verdict ${v.kind==="first"?"stall":v.kind}"><div class="xs mu">Analysis</div><div class="h2 disp" style="margin:4px 0 6px">${titles[v.kind]}</div><div style="font-weight:700;font-size:16px">${esc(v.line)}</div>${v.kind!=="first"?`<div class="metrics"><div><span class="xs mu">Total</span><b class="${v.dKg>0?"up":v.dKg<0?"dn":""}">${sign(v.dKg)}kg</b></div><div><span class="xs mu">Last check</span><b class="${v.dRecent>0?"up":v.dRecent<0?"dn":""}">${sign(v.dRecent)}kg</b></div><div><span class="xs mu">Waist</span><b class="${v.dW>0?"up":v.dW<0?"dn":""}">${v.dW?sign(v.dW)+"cm":"n/a"}</b></div></div><div class="sm mu" style="margin-top:10px">Last 14 days: ${v.con.pct}% of jobs done, ${v.con.caves} snack caves.</div>`:""}</div>` : "";
+  document.getElementById("verdict").innerHTML = (c.length||kgSeries().length) ? `<div class="verdict ${v.kind==="first"?"stall":v.kind}"><div class="xs mu">Analysis</div><div class="h2 disp" style="margin:4px 0 6px">${titles[v.kind]}</div><div style="font-weight:700;font-size:16px">${esc(v.line)}</div>${v.kind!=="first"?`<div class="metrics"><div><span class="xs mu">Total</span><b class="${v.dKg>0?"up":v.dKg<0?"dn":""}">${sign(v.dKg)}kg</b></div><div><span class="xs mu">Last check</span><b class="${v.dRecent>0?"up":v.dRecent<0?"dn":""}">${sign(v.dRecent)}kg</b></div><div><span class="xs mu">Waist</span><b class="${v.dW>0?"up":v.dW<0?"dn":""}">${v.dW?sign(v.dW)+"cm":"n/a"}</b></div></div><div class="sm mu" style="margin-top:10px">Last 14 days: ${v.con.pct}% of goals hit, ${v.con.caves} snack caves.</div>`:""}</div>` : "";
   const ph=c.filter(x=>x.photo);
   document.getElementById("galEmpty").style.display = c.length?"none":"block";
   const urls = await Promise.all([...c].reverse().map(x=>x.photo?photoURL(x.id):""));
@@ -1943,6 +2223,7 @@ function saveEve(){
 }
 
 /* ---------- settings ---------- */
+function cycleUsual(i){ const o=["normal","work","off"], u=S.settings.usual=[...(S.settings.usual||["","","","","","",""])]; const c=DAYTYPES[u[i]]?u[i]:"normal"; u[i]=o[(o.indexOf(c)+1)%3]; save(); renderSettings() }
 function renderSettings(){
   const s=S.settings;
   const mh=document.getElementById("maxHeat"); mh.value=s.maxHeat; document.getElementById("maxHeatLbl").textContent=`${s.maxHeat}. ${ROASTS.tiers[s.maxHeat-1]}`;
@@ -1954,9 +2235,15 @@ function renderSettings(){
   bind("tP2",()=>s.patrolTimes[1],v=>s.patrolTimes[1]=v);
   bind("tQ1",()=>s.quietStart,v=>s.quietStart=v);
   bind("tQ2",()=>s.quietEnd,v=>s.quietEnd=v);
+  bind("sWkT",()=>String(wkTarget("train")),v=>s.wkTrain=+v); bind("sWkM",()=>String(wkTarget("move")),v=>s.wkMove=+v);
+  const uk=["normal","work","off"], ut=i=>DAYTYPES[(s.usual||[])[i]]?s.usual[i]:"normal";
+  document.getElementById("usualWk").innerHTML=[1,2,3,4,5,6,0].map(i=>`<button onclick="cycleUsual(${i})" aria-label="${DAYTYPES[ut(i)].label}">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][i]}<span>${DAYTYPES[ut(i)].icon}</span></button>`).join("");
+  document.getElementById("usualKey").textContent=uk.map(k=>`${DAYTYPES[k].icon} ${DAYTYPES[k].label}`).join("   ");
+  document.getElementById("volSeg").innerHTML=[["chill","Chill","About 6 a day"],["normal","Normal","About 14 a day"],["hunt","Hunt me","No limit"]].map(([k,l,d])=>`<button class="${(s.vol||"normal")===k?"on":""}" onclick="S.settings.vol='${k}';save();renderSettings()">${l}<small>${d}</small></button>`).join("");
+  document.getElementById("timeList").style.display=flow()?"none":"block";
   const sw=document.getElementById("swPatrol"); sw.classList.toggle("on",s.patrol); sw.onclick=()=>{ s.patrol=!s.patrol; sw.classList.toggle("on",s.patrol); save() };
   const bsw=(id,key)=>{ const el=document.getElementById(id); el.classList.toggle("on",!!s[key]); el.onclick=()=>{ s[key]=!s[key]; el.classList.toggle("on",s[key]); save() } };
-  { const el=document.getElementById("swRough"); el.classList.toggle("on",s.timing!=="exact"); el.onclick=()=>{ s.timing=s.timing==="exact"?"rough":"exact"; el.classList.toggle("on",s.timing!=="exact"); save() } }
+  { const el=document.getElementById("swRough"); el.classList.toggle("on",s.timing!=="exact"); el.onclick=()=>{ s.timing=s.timing==="exact"?"flow":"exact"; save(); renderSettings() } }
   bsw("swPre","pre"); bsw("swCouch","couch"); { const el=document.getElementById("swLive"); el.classList.toggle("on",s.live!==false); el.onclick=()=>{ s.live=s.live===false; el.classList.toggle("on",s.live!==false); save() } } bind("sCouch",()=>String(s.couchMins||120),v=>s.couchMins=+v); bind("tCw1",()=>s.couchWd1,v=>s.couchWd1=v); bind("tCw2",()=>s.couchWd2,v=>s.couchWd2=v); bind("tCe1",()=>s.couchWe1,v=>s.couchWe1=v); bind("tCe2",()=>s.couchWe2,v=>s.couchWe2=v); bsw("swWater","waterNag"); bsw("swMid","midday"); bsw("swWrap","wrap"); bsw("swWeekly","weekly");
   bind("sNag",()=>String(s.nag||30),v=>s.nag=+v); bind("sSpots",()=>String(s.spots??3),v=>s.spots=+v);
   renderAcct(); renderHealth();
@@ -1984,7 +2271,7 @@ function mergeState(local,cloud){
   const newer=(cloud.updatedAt||0)>(local.updatedAt||0)?cloud:local, older=newer===cloud?local:cloud;
   const out={...older,...newer};
   out.profile=newer.profile||older.profile;
-  out.settings=newer.settings||older.settings;
+  out.settings=newer.settings||older.settings; for(const k of ["vol","wkTrain","wkMove","usual"]) if(out.settings[k]==null) out.settings[k]=local.settings[k]; if(out.settings.timing==="rough") out.settings.timing="flow";
   out.weights={...(older.weights||{}),...(newer.weights||{})};
   out.workouts={...(older.workouts||{}),...(newer.workouts||{})};
   out.days={...(older.days||{})};
@@ -2083,7 +2370,7 @@ function badgeList(){
   return [
     {id:"weigh1",e:"⚖️",n:"First weigh-in",r:"Step on the scale",ok:kgSeries().length>=1},
     {id:"photo1",e:"📸",n:"The before",r:"First photo",ok:photos>=1},
-    {id:"st3",e:"🔥",n:"3 days",r:"3 full days in a row",ok:bs>=3},
+    {id:"st3",e:"🔥",n:"3 days",r:"3 days won in a row",ok:bs>=3},
     {id:"st7",e:"💪",n:"A week clean",r:"7 in a row",ok:bs>=7},
     {id:"st14",e:"🥊",n:"Fortnight",r:"14 in a row",ok:bs>=14},
     {id:"st30",e:"👑",n:"30 days",r:"30 in a row",ok:bs>=30},
@@ -2111,12 +2398,12 @@ function renderHeat(){
   const {day}=nowParts(), start=S.profile?.startDate||Object.keys(S.days).sort()[0]||day;
   const end=addDays(day,6-dowOf(day)); let cells="", full=0, counted=0;
   for(let i=34;i>=0;i--){ const d=addDays(end,-i); let c="";
-    if(d<=day && d>=start){ const r=S.days[d], ts=reqTasks(d), dn=r?ts.filter(t=>r.done[t.id]).length:0;
-      if(d<day||dn){ counted++; if(dn===ts.length){c="full";full++} else c=dn?"part":"miss" } }
+    if(d<=day && d>=start){ const r=S.days[d], dn=r?hits(d):0;
+      if(d<day||dn){ counted++; if(dayWon(d)){c="full";full++} else c=dn?"part":"miss" } }
     cells+=`<i class="${c} ${d===day?"today":""}" title="${d}"></i>` }
-  el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">Last 5 weeks</div><span class="sm mu">${counted?Math.round(full/counted*100)+"% full days":"Starts today"}</span></div>
+  el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">Last 5 weeks</div><span class="sm mu">${counted?Math.round(full/counted*100)+"% of days won":"Starts today"}</span></div>
   <div class="cal">${["S","M","T","W","T","F","S"].map(x=>`<div class="dl">${x}</div>`).join("")}${cells}</div>
-  <div class="legend"><span><b style="background:var(--green)"></b>All done</span><span><b style="background:#ff9f1a"></b>Some</span><span><b style="background:#5a1a16"></b>Nothing</span></div>`;
+  <div class="legend"><span><b style="background:var(--green)"></b>Won</span><span><b style="background:#ff9f1a"></b>Some</span><span><b style="background:#5a1a16"></b>Nothing</span></div>`;
 }
 let coachBusy=false;
 function renderCoach(){
@@ -2216,7 +2503,7 @@ let curView="today";
 function go(v){
   curView=v; document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  if(v==="train"){ selDow=nowParts().dow; renderTrain() } if(v==="eat") renderEat(); if(v==="progress") renderProgress(); if(v==="settings") renderSettings(); if(v==="today") renderToday();
+  if(v==="train"){ selPlan=null; renderTrain() } if(v==="eat") renderEat(); if(v==="progress") renderProgress(); if(v==="settings") renderSettings(); if(v==="today") renderToday();
   scrollTo(0,0);
 }
 function render(){ go(curView) }
@@ -2232,6 +2519,7 @@ if(qr){ history.replaceState(null,"",location.pathname); setTimeout(()=>openRepl
 try{ navigator.serviceWorker && navigator.serviceWorker.addEventListener("message", e=>{ if(!e.data || e.data.type!=="open") return; const u=new URL(e.data.url, location.href), rr=u.searchParams.get("reply"), tb=u.searchParams.get("tab"); document.querySelectorAll(".modal.on").forEach(m=>m.classList.remove("on")); go(["today","train","eat","progress","settings"].includes(tb)?tb:"today"); if(rr) setTimeout(()=>openReply(rr),250) }) }catch(e){}
 setTimeout(()=>document.getElementById("splash").classList.add("off"),850); setTimeout(()=>document.getElementById("splash").remove(),1400);
 setTimeout(checkBadges,1600);
+if(!qr) setTimeout(whatsNew,2200);
 syncNow();
 initAuth();
 setInterval(()=>{ if(curView==="today") renderToday() },60000);
