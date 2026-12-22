@@ -502,7 +502,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.2</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.3</p>
 </section>
 </main>
 
@@ -1029,7 +1029,11 @@ function load(){
   s.days = s.days || {}; s.since = s.since || new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Brisbane'}).format(new Date()); s.bench = s.bench || []; s.checkins = s.checkins || []; s.workouts = s.workouts || {}; s.pantry = Array.isArray(s.pantry) ? s.pantry : [];
   return s;
 }
-function save(){ clearTimeout(window.__bT); window.__bT=setTimeout(()=>{ if(typeof checkBadges==="function") checkBadges() },4500); S.updatedAt=Date.now(); try{ localStorage.setItem(K, JSON.stringify(S)) }catch(e){} queueSync(); queueCloud(); }
+/* remember what was unticked or deleted, so an older copy online can't bring it back */
+let seenKeys=keysNow();
+function keysNow(){ const k=new Set(); for(const [d,r] of Object.entries(S.days||{})){ k.add(d+"|*"); for(const id in r.done||{}) k.add(d+"|"+id) } for(const c of S.checkins||[]) k.add("c|"+c.id); return k }
+function noteGone(){ const n=keysNow(); if(seenKeys) for(const k of seenKeys) if(!n.has(k)) (S.gone ||= {})[k]=Date.now(); seenKeys=n; for(const k of n) if(S.gone && !k.endsWith("|*")) delete S.gone[k]; for(const k in S.gone||{}) if(S.gone[k]<Date.now()-30*864e5) delete S.gone[k] }
+function save(){ noteGone(); clearTimeout(window.__bT); window.__bT=setTimeout(()=>{ if(typeof checkBadges==="function") checkBadges() },4500); S.updatedAt=Date.now(); try{ localStorage.setItem(K, JSON.stringify(S)) }catch(e){} queueSync(); queueCloud(); }
 
 function nowParts(){
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -1550,7 +1554,7 @@ function usual(id){
 }
 function flowDue(t){
   const s=S.settings, wake=toMin(s.wake||s.quietEnd||"06:30"); let bed=toMin(s.quietStart||"21:45"); if(bed<=wake) bed=1439;
-  const base={weigh:wake+240, breakfast:wake+270, lunch:Math.min(870,bed-240), walk:bed-150, workout:bed-120, water:bed-75, dinner:bed-30, checkin:bed-5, weekly:bed-120}[t.id];
+  const base={weigh:wake+240, breakfast:wake+270, lunch:Math.min(870,bed-240), walk:bed-150, workout:bed-120, water:bed-75, dinner:bed-30, checkin:bed-25, weekly:bed-120}[t.id];
   if(base==null) return t.due;
   const u=["checkin","weekly","water"].includes(t.id) ? null : usual(t.id);
   return hm(u==null ? base : Math.max(wake+120, Math.min(base+60, bed-30, u+90)));
@@ -2047,6 +2051,9 @@ document.getElementById("photoIn").addEventListener("change", async e=>{
 async function saveCheckin(){
   const kg=parseFloat(document.getElementById("ciW").value)||null, waist=parseFloat(document.getElementById("ciWa").value)||null, date=document.getElementById("ciD").value||nowParts().day;
   if(!pendingPhoto && !kg){ toast("Photo or a weight. Give me something to judge.","fire"); return }
+  if(kg && (kg<30||kg>350)){ toast("That's not a real weight. Try again, and no lying.","fire"); return }
+  if(waist && (waist<40||waist>250)){ toast("That's not a real waist. Centimeters, big man.","fire"); return }
+  if(date>nowParts().day){ toast("That date hasn't happened yet. Nice try, time traveler.","fire"); return }
   const id="p"+Date.now(); if(pendingPhoto) await putPhoto(id,pendingPhoto);
   S.checkins.push({id, date, kg, waist, photo:!!pendingPhoto}); S.checkins.sort((a,b)=>a.date.localeCompare(b.date));
   if(kg) S.weights[date]=kg;
@@ -2068,12 +2075,20 @@ function analyse(){
   const weeks = withKg.length>=2 ? Math.max(1,Math.round((new Date(last.date)-new Date(first.date))/6048e5)) : 1;
   const prev = withKg.length>=2 ? withKg.at(-2) : null, dRecent = prev ? +(last.kg-prev.kg).toFixed(1) : 0;
   const dW = withW.length>=2 ? +(withW.at(-1).waist-withW[0].waist).toFixed(1) : 0;
-  let kind;
-  if(dRecent<=-0.3 || (dKg<=-0.5 && dRecent<=0) || dW<=-1) kind="win";
-  else if(dRecent>=0.4 || dKg>=0.5 || dW>=1) kind="back";
-  else kind="stall";
-  const pool=ROASTS.progress[kind];
-  let line = fill(fresh(kind==="back" && S.settings.maxHeat<5 ? pool.filter(x=>!/fuck|fat /i.test(x)) : pool), {kg:Math.abs(kind==="win"?dKg||dRecent:dKg||dRecent), weeks});
+  // the total since day one leads. A one-off bounce gets a mention, a real one gets the blame.
+  let kind="stall", kg=0;
+  if(dKg<=-0.5) dRecent>=1 ? (kind="back", kg=dRecent) : (kind="win", kg=dKg);
+  else if(dKg>=0.5) dRecent<=-0.3 ? (kind="win", kg=dRecent) : (kind="back", kg=dKg);
+  else if(dRecent<=-0.5) kind="win", kg=dRecent;
+  else if(dRecent>=0.5) kind="back", kg=dRecent;
+  else if(dW<=-1) kind="win"; else if(dW>=1) kind="back";
+  let pool=ROASTS.progress[kind];
+  if(kind==="back" && S.settings.maxHeat<5) pool=pool.filter(x=>!/fuck|fat /i.test(x));
+  if(!kg) pool=pool.filter(x=>!x.includes("{kg}"));
+  let line = fill(fresh(pool), {kg:Math.abs(kg), weeks});
+  if(kind==="win" && kg===dKg && dRecent>=0.3) line += ` Up ${dRecent} since last time though, so don't get cute.`;
+  if(kind==="win" && kg!==dKg && dKg>=0.5) line += ` Still up ${dKg} on where you started. Keep going.`;
+  if(kind==="back" && kg!==dKg && dKg<=-0.5) line += ` You're still down ${Math.abs(dKg)} overall. Don't hand it back.`;
   if(kind!=="win" && con.pct<70) line += ` You hit ${con.pct}% of your goals in the last two weeks. There's your answer.`;
   if(kind!=="win" && con.caves>3) line += ` ${con.caves} caves in 14 days. The pantry's winning.`;
   return {kind, line, dKg, dRecent, dW, weeks, con, last, first};
@@ -2166,6 +2181,7 @@ async function saveSetup(){
   const v=id=>document.getElementById(id).value, n=id=>parseFloat(v(id))||null;
   const startKg=n("suKg"), goalKg=n("suGoal");
   if(!startKg||!goalKg){ toast("Starting weight and goal weight. That's the bare minimum.","fire"); return }
+  if(startKg<30||startKg>350||goalKg<30){ toast("Those aren't real weights. Try again, in kilos.","fire"); return }
   if(goalKg>=startKg){ toast("Your goal is heavier than you are now. Nice try. Pick a real goal.","fire"); return }
   const first=!S.profile, startDate=v("suD")||nowParts().day;
   S.profile={startKg, goalKg, startWaist:n("suWaist"), height:n("suH"), startDate, target:v("suT")||null};
@@ -2239,7 +2255,7 @@ function renderSettings(){
   const uk=["normal","work","off"], ut=i=>DAYTYPES[(s.usual||[])[i]]?s.usual[i]:"normal";
   document.getElementById("usualWk").innerHTML=[1,2,3,4,5,6,0].map(i=>`<button onclick="cycleUsual(${i})" aria-label="${DAYTYPES[ut(i)].label}">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][i]}<span>${DAYTYPES[ut(i)].icon}</span></button>`).join("");
   document.getElementById("usualKey").textContent=uk.map(k=>`${DAYTYPES[k].icon} ${DAYTYPES[k].label}`).join("   ");
-  document.getElementById("volSeg").innerHTML=[["chill","Chill","About 6 a day"],["normal","Normal","About 14 a day"],["hunt","Hunt me","No limit"]].map(([k,l,d])=>`<button class="${(s.vol||"normal")===k?"on":""}" onclick="S.settings.vol='${k}';save();renderSettings()">${l}<small>${d}</small></button>`).join("");
+  document.getElementById("volSeg").innerHTML=[["chill","Chill","About 7 a day"],["normal","Normal","About 14 a day"],["hunt","Hunt me","No limit"]].map(([k,l,d])=>`<button class="${(s.vol||"normal")===k?"on":""}" onclick="S.settings.vol='${k}';save();renderSettings()">${l}<small>${d}</small></button>`).join("");
   document.getElementById("timeList").style.display=flow()?"none":"block";
   const sw=document.getElementById("swPatrol"); sw.classList.toggle("on",s.patrol); sw.onclick=()=>{ s.patrol=!s.patrol; sw.classList.toggle("on",s.patrol); save() };
   const bsw=(id,key)=>{ const el=document.getElementById(id); el.classList.toggle("on",!!s[key]); el.onclick=()=>{ s[key]=!s[key]; el.classList.toggle("on",s[key]); save() } };
@@ -2274,9 +2290,13 @@ function mergeState(local,cloud){
   out.settings=newer.settings||older.settings; for(const k of ["vol","wkTrain","wkMove","usual"]) if(out.settings[k]==null) out.settings[k]=local.settings[k]; if(out.settings.timing==="rough") out.settings.timing="flow";
   out.weights={...(older.weights||{}),...(newer.weights||{})};
   out.workouts={...(older.workouts||{}),...(newer.workouts||{})};
-  out.days={...(older.days||{})};
+  out.gone={...(older.gone||{})}; for(const [k,v] of Object.entries(newer.gone||{})) out.gone[k]=Math.max(v,out.gone[k]||0);
+  const wiped=(src,d)=>(out.gone[d+"|*"]||0)>(src.updatedAt||0);
+  for(const d of Object.keys(out.workouts)) if(wiped(older,d) && !(newer.workouts||{})[d]) delete out.workouts[d];
+  out.days=Object.fromEntries(Object.entries(older.days||{}).filter(([d])=>!wiped(older,d)));
   for(const [d,r] of Object.entries(newer.days||{})){ const o=out.days[d]; out.days[d]=o?{...o,...r,done:{...(o.done||{}),...(r.done||{})},caves:Math.max(o.caves||0,r.caves||0),beat:Math.max(o.beat||0,r.beat||0)}:r }
-  const ci=new Map(); for(const c of [...(older.checkins||[]),...(newer.checkins||[])]) ci.set(c.id,c); out.checkins=[...ci.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  for(const [d,r] of Object.entries(out.days)) for(const id in r.done||{}) if((out.gone[d+"|"+id]||0)>=r.done[id]) delete r.done[id];
+  const ci=new Map(); for(const c of [...(older.checkins||[]),...(newer.checkins||[])]) if(!out.gone["c|"+c.id]) ci.set(c.id,c); out.checkins=[...ci.values()].sort((a,b)=>a.date.localeCompare(b.date));
   const bk=new Map(); for(const b of [...(older.bench||[]),...(newer.bench||[])]) bk.set(b.date+"|"+b.reps,b); out.bench=[...bk.values()].sort((a,b)=>a.date.localeCompare(b.date));
   out.since=[older.since,newer.since].filter(Boolean).sort()[0];
   for(const k of LOCAL_ONLY) out[k]=local[k];
@@ -2286,9 +2306,9 @@ async function pullCloud(){
   if(!user) return;
   setSync("saving");
   const {data:row,error}=await sb.from("roasted_users").select("data,import_key,health").eq("user_id",user.id).maybeSingle();
-  HEALTH=row?.health||{};
   if(error){ setSync("err"); return }
-  if(row && row.data && Object.keys(row.data).length){ S=mergeState(S,row.data); try{ localStorage.setItem(K,JSON.stringify(S)) }catch(e){} }
+  HEALTH=row?.health||{};
+  if(row && row.data && Object.keys(row.data).length){ S=mergeState(S,row.data); seenKeys=keysNow(); try{ localStorage.setItem(K,JSON.stringify(S)) }catch(e){} }
   importKey=row?.import_key||null;
   await pushCloud();
   if(!importKey){ const r=await sb.from("roasted_users").select("import_key").eq("user_id",user.id).maybeSingle(); importKey=r.data?.import_key||null }
@@ -2409,7 +2429,7 @@ let coachBusy=false;
 function renderCoach(){
   const el=document.getElementById("coachCard"); if(!el) return;
   if(!user){ el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">AI coach</div><span class="sync">Locked</span></div><p class="sm mu" style="margin:10px 0 12px">Sign in and the coach reads your weigh-ins, check-ins, steps and skipped jobs, then roasts you with the real numbers and writes your plan for the week.</p><button class="btn" onclick="document.getElementById('welcome').classList.add('on')">Sign in</button>`; return }
-  const c=S.coach;
+  const c=S.coach?.roast?S.coach:null;
   const ago=c?.at?Math.round((Date.now()-c.at)/36e5):null;
   el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">AI coach</div><span class="xs mu">${c?.at?(ago<1?"Just now":ago+"h ago"):"Not run yet"}</span></div>
   ${c?`<div class="vd">${esc(c.verdict||"")}</div><p class="rq">${esc(c.roast||"")}</p>
@@ -2527,6 +2547,8 @@ setInterval(()=>{ if(curView==="today") renderToday() },60000);
 let newVer=false, hadSW="serviceWorker" in navigator && !!navigator.serviceWorker.controller;
 function takeUpdate(){ if(!newVer || document.querySelector(".modal.on") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")) return false; location.reload(); return true }
 if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(!hadSW){ hadSW=true; return } newVer=true; if(curView==="today") takeUpdate() });
+/* leaving the app: save straight away instead of waiting */
+document.addEventListener("visibilitychange",()=>{ if(document.hidden && cloudState==="saving" && user){ clearTimeout(cloudT); pushCloud(); syncNow() } });
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ if(takeUpdate()) return; if(swReg) swReg.update().catch(()=>{}); if(user) pullCloud().then(render); else { render(); syncNow() } } });
 </script>
 </body>
