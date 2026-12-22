@@ -168,6 +168,19 @@ nav svg{width:24px;height:24px;stroke:var(--mu2);fill:none;stroke-width:2;stroke
 .plate b{display:block;color:var(--tx);font-size:13px}
 .meal{padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:8px}
 .meal .how{font-size:13px;color:var(--mu);margin:6px 0 10px}
+.mtop{display:flex;align-items:flex-start;gap:4px}
+.mico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;font-size:23px}
+.mhead .mtx{flex:1;min-width:0}
+.fav{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;font-size:20px;line-height:1;color:var(--mu2)}
+.fav.on{color:var(--fire)}
+.mact{display:flex;gap:8px;margin-top:10px}
+.mact .btn{flex:1}
+.etools{display:flex;gap:8px;margin-bottom:10px}
+.etools input{flex:1;min-width:0;padding:11px 14px;font-size:16px}
+.etools .btn{flex:none}
+.moods button{padding:7px 12px;font-size:12.5px}
+.moods button.on{background:rgba(255,159,26,.14);color:var(--tx);border-color:var(--amber)}
+.slotl{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 6px}
 .swap{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--s1);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:14px}
 .swap s{color:var(--mu)}
 /* progress */
@@ -384,17 +397,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
 <!-- EAT -->
 <section class="view" id="v-eat">
   <div class="h1 disp">Eat right</div>
-  <p class="mu sm" style="margin:0 0 14px">Real food, built properly. Tap a meal to see the full recipe, or hit What I've got to cook from what's already in the kitchen. Tap Log it when you've eaten it and it ticks off today. Protein and calories are rough guides per serve.</p>
-  <div class="card">
-    <div class="xs mu" style="margin-bottom:10px">The plate rule. Every meal.</div>
-    <div class="plate">
-      <div><b>✋ Protein</b>1 palm</div>
-      <div><b>✊✊ Veg</b>2 fists</div>
-      <div><b>✊ Carbs</b>1 fist</div>
-      <div><b>👍 Fat</b>1 thumb</div>
-    </div>
-  </div>
+  <p class="mu sm" style="margin:0 0 14px">A fresh menu every day. Don't fancy something? Swap it. Tap a meal for the recipe, Log it once you've eaten it. Protein and calories are rough guides per serve.</p>
   <div class="seg" id="eatSeg"></div>
+  <div id="eatTools"><div class="etools"><input id="eatQ" type="search" placeholder="Prawns, noodles..." aria-label="Search the menu" oninput="eatFind(this.value)"><button class="btn sm fire" onclick="surprise()">🎲 Pick one</button></div><div class="seg moods" id="eatMoods"></div></div>
   <div id="eatList"></div>
 </section>
 
@@ -503,7 +508,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.4</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.5</p>
 </section>
 </main>
 
@@ -790,7 +795,19 @@ const MEALS = {
     {n:"Protein French toast", d:"Weekend treat with actual protein in it.", ing:["2 slices wholemeal bread","2 eggs","50ml light milk","Half scoop vanilla protein powder","Handful of berries","Pinch of cinnamon","Spray oil"], how:["Whisk the eggs, milk, protein and cinnamon. Soak the bread 20 seconds a side.","Spray pan, medium heat, 2 to 3 minutes each side.","Berries on top. Skip the syrup or use a teaspoon."], p:33, kcal:430, t:["15 min","Weekend"]},
     {n:"Zucchini and feta frittata slice", d:"Bake once, breakfast for four days.", ing:["8 eggs","2 zucchini, grated and squeezed","1 onion, diced","80g feta","Handful of baby spinach","Salt and pepper"], how:["Oven to 180°C. Line a slice tin.","Mix everything, pour in, bake 25 minutes until set.","Cut into 4. A quarter is a serve, cold or reheated."], p:20, kcal:260, t:["Meal prep","Low carb"]},
     {n:"Breakfast quesadilla", d:"Crispy, cheesy, done in 8 minutes.", ing:["1 wholemeal wrap","2 eggs","30g grated cheese","2 tbsp black beans","2 tbsp salsa"], how:["Scramble the eggs soft.","Half the wrap: cheese, beans, eggs. Fold, dry pan, 2 minutes a side until crisp.","Cut in wedges, salsa to dip."], p:27, kcal:440, t:["10 min"]},
-    {n:"Tofu scramble", d:"The no-egg morning. Surprisingly good.", ing:["150g firm tofu","Half a capsicum, diced","Handful of baby spinach","2 shallots","Half tsp turmeric","1 slice sourdough","Soy sauce"], how:["Crumble the tofu into a hot sprayed pan with the capsicum and turmeric. 4 minutes.","Spinach and shallots in, splash of soy. Serve on toast."], p:22, kcal:330, t:["10 min","Meat-free"]}
+    {n:"Tofu scramble", d:"The no-egg morning. Surprisingly good.", ing:["150g firm tofu","Half a capsicum, diced","Handful of baby spinach","2 shallots","Half tsp turmeric","1 slice sourdough","Soy sauce"], how:["Crumble the tofu into a hot sprayed pan with the capsicum and turmeric. 4 minutes.","Spinach and shallots in, splash of soy. Serve on toast."], p:22, kcal:330, t:["10 min","Meat-free"]},
+    {n:"Huevos rancheros", d:"Runny eggs, hot salsa, crispy tortilla. Wakes you up properly.", ing:["2 eggs","2 small corn tortillas","Half cup black beans, rinsed","100g tinned diced tomatoes","Half tsp cumin, jalapeño, coriander, lime"], how:["Simmer the tomatoes, beans, cumin and jalapeño for 5 minutes until thick.","Dry-toast the tortillas in a hot pan until the edges crisp.","Fry the eggs in spray oil. Tortillas down, sauce on, eggs on top. Lime and coriander to finish."], p:23, kcal:410, t:["12 min","Spicy","Mexican"]},
+    {n:"Chilli crisp eggs on rice", d:"Leftover rice, fried egg, chilli oil. Five minutes, zero excuses.", ing:["2 eggs","Three quarters cup cooked rice, chilled leftovers","1 tsp chilli crisp","Handful of baby spinach","Soy sauce, spring onion"], how:["Heat the rice until it's steaming hot all the way through, spinach stirred in at the end.","Fry the eggs hard and fast so the edges go lacy.","Eggs on the rice, soy and chilli crisp over the top."], p:18, kcal:400, t:["5 min","Spicy","Asian","Uses leftovers"]},
+    {n:"Breakfast tacos", d:"Eggs, chorizo, salsa. Three bites each.", ing:["2 eggs plus 1 egg white","25g chorizo, finely diced","2 small corn tortillas","Tomato, red onion, coriander, lime"], how:["Fry the chorizo until crisp and pour off the fat.","Eggs in, stir slowly, pull off while still soft.","Fill the tortillas, top with chopped tomato, onion, coriander and lime."], p:26, kcal:400, t:["10 min","Mexican"]},
+    {n:"Carrot cake overnight oats", d:"Tastes like cake. Isn't cake. Everybody wins.", ing:["Half cup rolled oats","1 small carrot, finely grated","1 scoop vanilla protein powder","200ml light milk","1 tbsp sultanas, cinnamon, nutmeg","1 tbsp chopped walnuts"], how:["Mix everything but the walnuts in a jar.","Fridge overnight.","Loosen with a splash of milk and put the walnuts on top."], p:33, kcal:450, t:["Prep ahead","Sweet"]},
+    {n:"Black forest smoothie bowl", d:"Chocolate and cherry for breakfast, with 30 grams of protein hiding in it.", ing:["1 cup frozen cherries","1 scoop chocolate protein powder","100g Greek yoghurt","1 tsp cocoa","1 tbsp rolled oats, toasted"], how:["Blend the cherries, protein, yoghurt and cocoa with the smallest splash of water you can get away with.","Spoon into a bowl so it stays thick. Oats on top for crunch."], p:33, kcal:340, t:["5 min","No cook","Sweet"]},
+    {n:"Green eggs with feta", d:"Herby, salty, bright. Beats another plain scramble.", ing:["3 eggs","Big handful of spinach","Parsley, dill or basil","1 tbsp pesto","25g feta","1 slice sourdough"], how:["Wilt the spinach in a pan and squeeze the water out.","Low heat, eggs in with the herbs, stir gently until just set.","Fold through the pesto, crumble over the feta, serve on toast."], p:29, kcal:460, t:["8 min"]},
+    {n:"Japanese rolled omelette bowl", d:"Sweet, salty, soft egg over rice and greens.", ing:["3 eggs","1 tsp soy sauce, half tsp honey","Half cup cooked rice","Half a Lebanese cucumber, sliced","Sesame seeds, nori strips"], how:["Beat the eggs with the soy and honey.","Pour a thin layer into a sprayed pan, roll it up, push it to one side. Repeat until the egg's gone.","Slice and sit it on hot rice with cucumber, sesame and nori."], p:22, kcal:380, t:["12 min","Asian"]},
+    {n:"Spiced mince and egg flatbread", d:"Middle Eastern breakfast. Big flavour, big protein.", ing:["100g lean beef mince","1 egg","1 small wholemeal pita","Cumin, paprika, garlic","2 tbsp Greek yoghurt, mint, lemon"], how:["Fry the mince with the spices until dark and crisp.","Make a gap, crack the egg in, lid on 2 minutes.","Slide it onto the warm pita. Yoghurt, mint and lemon on top."], p:37, kcal:440, t:["10 min","Big protein","Middle Eastern"]},
+    {n:"Apple pie porridge", d:"Hot, thick, cinnamon all through it.", ing:["Half cup rolled oats","1 apple, diced","250ml light milk","1 scoop vanilla protein powder","Cinnamon, pinch of salt"], how:["Soften the apple in a pot with a splash of water and the cinnamon, 3 minutes.","Oats, milk and salt in. Simmer 4 minutes, stirring.","Take it off the heat, wait a minute, then stir the protein through so it doesn't go lumpy."], p:35, kcal:450, t:["10 min","Sweet","Comfort"]},
+    {n:"Haloumi, corn and tomato stack", d:"Salty cheese, charred corn, runny yolk.", ing:["40g light haloumi, sliced","1 corn cob, kernels cut off","1 egg","Tomato, rocket, lime","Chilli flakes"], how:["Char the corn in a dry hot pan and tip it out.","Grill the haloumi a minute a side, then fry the egg.","Stack tomato, haloumi, corn, rocket and egg. Lime and chilli over it."], p:22, kcal:350, t:["12 min","Meat-free","Weekend"]},
+    {n:"Christmas ham and egg hash", d:"What the leftover ham is actually for.", ing:["80g leg ham, fat trimmed, diced","150g cooked potato, diced","1 egg","Half a capsicum, half an onion","1 tsp wholegrain mustard, parsley"], how:["Crisp the potato in spray oil. Leave it alone so it colours.","Onion, capsicum and ham in for 4 minutes.","Stir the mustard through, make a gap, cook the egg in it. Parsley on top."], p:25, kcal:360, t:["15 min","Christmas","Uses leftovers"]},
+    {n:"Mango and coconut chia jar", d:"Summer in a jar. Make it at night, forget about it.", ing:["3 tbsp chia seeds","150ml light milk, 50ml light coconut milk","100g Greek yoghurt","Half a mango, diced","Lime zest"], how:["Stir the chia, both milks and the yoghurt together. Stir again after 10 minutes.","Fridge overnight.","Mango and lime zest on top."], p:18, kcal:390, t:["Prep ahead","No cook","Summer"]}
   ],
   lunch:[
     {n:"Chicken, rice and greens bowl", d:"Batch 4 at once and lunch is done till Thursday.", ing:["600g chicken thigh, trimmed (makes 4)","1 cup uncooked jasmine rice (makes 4)","2 heads broccoli","Soy sauce, chilli, sesame seeds"], how:["Season the chicken, grill or pan-fry 5 to 6 minutes each side, rest and slice.","Cook the rice. Steam the broccoli 3 minutes.","Split into 4 containers: a fist of rice, a palm of chicken, two fists of greens. Soy and chilli when you eat."], p:38, kcal:480, t:["Meal prep","Protein"]},
@@ -828,10 +845,24 @@ const MEALS = {
     {n:"Pumpkin, spinach and feta frittata", d:"Good hot, better cold the next day.", ing:["300g pumpkin, diced","8 eggs","2 handfuls baby spinach","80g feta","1 onion, sliced"], how:["Roast the pumpkin at 200°C for 20 minutes.","Soften the onion in an ovenproof pan, pumpkin and spinach in, eggs and feta over.","Cook 5 minutes on the stove, then 12 in the oven. Cut into 4."], p:19, kcal:270, t:["Meal prep","Meat-free"]},
     {n:"Chicken laksa, lighter", d:"All the flavour, a third of the coconut.", ing:["2 tbsp laksa paste","150ml light coconut milk","400ml chicken stock","120g chicken breast, sliced","60g dry rice noodles","Bean sprouts, coriander, lime"], how:["Fry the paste 1 minute, stock and coconut milk in, simmer 5.","Chicken in for 5 minutes. Noodles soaked separately into the bowl.","Pour over, sprouts, coriander, lime."], p:36, kcal:480, t:["20 min"]},
     {n:"Lentil and roast veg bowl", d:"Fibre bomb. You'll be full till dinner.", ing:["Half a 400g tin brown lentils","Pumpkin, zucchini and red onion, roasted","Handful of rocket","40g feta","1 tbsp balsamic"], how:["Roast a tray of veg Sunday at 200°C for 30 minutes.","Bowl: rocket, lentils, veg, feta, balsamic."], p:18, kcal:380, t:["Meat-free","Uses leftovers"]},
-    {n:"Tuna pasta bake for one", d:"Comfort food that won't blow the day.", ing:["60g dry wholemeal pasta","95g tin tuna","Half a cup frozen peas and corn","100g passata","20g grated cheese"], how:["Cook the pasta with the peas and corn in for the last 2 minutes.","Drain, mix with tuna and passata, into a small dish, cheese on top.","Grill 5 minutes until golden."], p:36, kcal:470, t:["20 min","Pantry"]}
+    {n:"Tuna pasta bake for one", d:"Comfort food that won't blow the day.", ing:["60g dry wholemeal pasta","95g tin tuna","Half a cup frozen peas and corn","100g passata","20g grated cheese"], how:["Cook the pasta with the peas and corn in for the last 2 minutes.","Drain, mix with tuna and passata, into a small dish, cheese on top.","Grill 5 minutes until golden."], p:36, kcal:470, t:["20 min","Pantry"]},
+    {n:"Banh mi, done lean", d:"Crunchy, spicy, fresh. The best sandwich there is.", ing:["1 small crusty roll, some of the bread pulled out","120g cooked pork fillet or chicken breast, sliced","Carrot and cucumber matchsticks in vinegar and a pinch of sugar","Coriander, fresh chilli","1 tsp light mayo, soy sauce"], how:["Sit the carrot in the vinegar for 10 minutes while you do the rest.","Light mayo and a few drops of soy on the bread.","Pork, pickles, cucumber, coriander, as much chilli as you can take."], p:36, kcal:440, t:["15 min","Asian","Spicy"]},
+    {n:"Chicken shawarma bowl", d:"The kebab shop flavour without the 2am decisions.", ing:["150g chicken thigh, trimmed","Cumin, paprika, turmeric, garlic, lemon","Half cup cooked couscous","Tomato, cucumber, pickled onion","2 tbsp Greek yoghurt with garlic"], how:["Toss the chicken in the spices and lemon.","Hot pan, 5 minutes a side until it's charred and cooked through. Rest and slice.","Build it over the couscous with the salad. Garlic yoghurt on top."], p:38, kcal:460, t:["20 min","Middle Eastern","Fakeaway"]},
+    {n:"Bibimbap", d:"Rice, beef, every vegetable you own, one egg, one hot sauce.", ing:["100g lean beef mince","Half cup cooked rice","1 egg","Spinach, carrot, bean sprouts, zucchini","2 tsp gochujang, 1 tsp soy, sesame oil"], how:["Fry the mince with the soy until crisp. Out of the pan.","Quick-fry each veg for a minute.","Everything over the rice in sections, fried egg in the middle, gochujang on top. Then mix it all up."], p:36, kcal:500, t:["20 min","Asian","Spicy"]},
+    {n:"Buffalo chicken wrap", d:"Hot sauce does all the work.", ing:["130g cooked chicken breast, shredded","1 tbsp hot sauce","1 wholemeal wrap","Celery, cos lettuce, carrot","2 tbsp Greek yoghurt with a little blue cheese or lemon"], how:["Warm the chicken with the hot sauce.","Yoghurt on the wrap, then lettuce, celery and carrot for crunch.","Chicken in, roll tight, toast it seam side down."], p:42, kcal:420, t:["10 min","Spicy","Uses leftovers"]},
+    {n:"Soba noodle salad with salmon", d:"Cold noodles, sesame, ginger. Made for a hot day.", ing:["60g dry soba noodles","120g salmon fillet, cooked and flaked","Edamame, cucumber, carrot","1 tbsp soy, 1 tsp sesame oil, ginger, lime"], how:["Cook the noodles, then rinse them cold until they squeak.","Whisk the soy, sesame oil, ginger and lime.","Toss the lot. Salmon on top."], p:38, kcal:510, t:["15 min","Asian","Summer"]},
+    {n:"Tuna melt, the good one", d:"Crispy bread, hot tuna, sharp cheese. No sad desk tuna.", ing:["95g tin tuna, drained","1 slice sourdough","1 tbsp Greek yoghurt, 1 tsp Dijon","Celery, red onion, pickles, finely chopped","25g vintage cheddar"], how:["Mix the tuna, yoghurt, mustard and all the crunchy bits.","Pile it on the toast, cheese over the top.","Under a hot grill until it bubbles and goes brown."], p:34, kcal:390, t:["10 min","Comfort","Pantry"]},
+    {n:"Mexican street corn chicken salad", d:"Charred corn, lime, chilli, feta. Not a boring salad.", ing:["130g cooked chicken breast","1 corn cob, charred","Black beans, half cup","25g feta","Lime, coriander, smoked paprika, 1 tbsp Greek yoghurt"], how:["Char the corn in a dry pan and slice the kernels off.","Mix the yoghurt, lime and paprika.","Toss everything. Feta and coriander on top."], p:48, kcal:460, t:["15 min","Mexican"]},
+    {n:"Tom yum prawn soup", d:"Hot, sour, spicy, and hardly any calories.", ing:["150g green prawns, peeled","1 tbsp tom yum paste","500ml chicken stock","Mushrooms, cherry tomatoes","Lime, coriander, fresh chilli, 40g dry rice noodles"], how:["Simmer the stock and paste for 5 minutes.","Mushrooms, tomatoes and noodles in for 3 minutes.","Prawns in for 2 minutes, just until pink. Off the heat, then the lime."], p:33, kcal:340, t:["15 min","Asian","Spicy"]},
+    {n:"Falafel plate", d:"Crisp outside, green inside, lemony everywhere.", ing:["400g tin chickpeas, drained (makes 2)","Parsley, coriander, garlic, cumin","2 tbsp flour","Tabbouleh or chopped salad","2 tbsp hummus, lemon"], how:["Pulse the chickpeas, herbs, garlic, cumin and flour until it holds together. Don't make it a paste.","Shape into patties, spray, air fry at 190°C for 14 minutes, flip once.","Serve on the salad with hummus and lemon."], p:18, kcal:430, t:["25 min","Meat-free","Middle Eastern","Air fryer"]},
+    {n:"Pulled chicken and slaw roll", d:"Smoky, crunchy, looks like cheating.", ing:["130g cooked chicken, shredded","1 wholemeal roll","1 tbsp BBQ sauce, splash of apple cider vinegar","Cabbage and carrot slaw","1 tbsp Greek yoghurt"], how:["Warm the chicken with the sauce and vinegar.","Mix the slaw with the yoghurt, salt and pepper.","Toast the roll and stack it high."], p:42, kcal:440, t:["10 min","Uses leftovers"]},
+    {n:"Beef and barley soup", d:"Thick enough to stand a spoon in.", ing:["400g lean chuck, diced (makes 4)","Half cup pearl barley","2 carrots, 2 celery sticks, 1 onion","1.2L beef stock","Thyme, bay leaf, 1 tbsp tomato paste"], how:["Brown the beef hard in batches.","Soften the veg, stir in the tomato paste, everything back in the pot.","Lid on, low simmer for 90 minutes until the beef falls apart."], p:30, kcal:340, t:["Slow cook","Freezes","Comfort"]},
+    {n:"Turkey and cranberry toastie", d:"The Boxing Day sandwich that beats Christmas lunch.", ing:["2 slices sourdough","100g cooked turkey breast","1 tbsp cranberry sauce","20g brie or Swiss cheese","Rocket, Dijon"], how:["Dijon on one side, cranberry on the other.","Turkey, cheese and rocket in the middle.","Dry pan, medium heat, press it down. 3 minutes a side."], p:39, kcal:450, t:["8 min","Christmas","Uses leftovers"]},
+    {n:"Prawn, mango and chilli salad", d:"Christmas prawns, still working.", ing:["180g cooked prawns, peeled","Half a mango, sliced","Cos lettuce, cucumber, mint, coriander","Lime, 1 tsp fish sauce, half tsp honey, chilli","1 tbsp crushed peanuts"], how:["Shake the lime, fish sauce, honey and chilli in a jar.","Toss the leaves, herbs, cucumber and mango in it.","Prawns and peanuts on top."], p:38, kcal:330, t:["10 min","Summer","Low carb","Christmas"]},
+    {n:"Loaded jacket potato", d:"One spud, properly loaded.", ing:["1 medium potato","100g lean beef chilli or baked beans","2 tbsp cottage cheese","Spring onion, jalapeño, paprika"], how:["Prick the potato, microwave 7 minutes, turning halfway.","Air fry at 200°C for 8 minutes so the skin goes crisp.","Split it, load it, cottage cheese and jalapeño on top."], p:27, kcal:410, t:["20 min","Comfort","Uses leftovers","Air fryer"]}
   ],
   dinner:[
-    {n:"Steak, roast veg and greens", d:"You ran a steakhouse. You know the drill.", ing:["150g rump, trimmed","Pumpkin, zucchini, red onion, chopped","Green beans or broccolini","Rosemary, garlic, salt and pepper, spray oil"], how:["Veg on a tray, spray oil, rosemary and salt. 220°C for 25 minutes.","Steak out of the fridge 20 minutes before. Smoking hot pan, 3 minutes a side for medium-rare, rest 5.","Beans steamed 3 minutes. Slice the steak against the grain."], p:45, kcal:520, t:["30 min","Protein"]},
+    {n:"Steak, roast veg and greens", d:"Hard sear, proper rest, veg that actually got some colour.", ing:["150g rump, trimmed","Pumpkin, zucchini, red onion, chopped","Green beans or broccolini","Rosemary, garlic, salt and pepper, spray oil"], how:["Veg on a tray, spray oil, rosemary and salt. 220°C for 25 minutes.","Steak out of the fridge 20 minutes before. Smoking hot pan, 3 minutes a side for medium-rare, rest 5.","Beans steamed 3 minutes. Slice the steak against the grain."], p:45, kcal:520, t:["30 min","Protein"]},
     {n:"Chicken stir-fry", d:"Faster than ordering in.", ing:["150g chicken breast, sliced","Capsicum, broccoli, snow peas, carrot","Garlic, ginger","2 tbsp soy, 1 tbsp oyster sauce","Half cup cooked rice"], how:["Wok on as high as it goes. Chicken in, 4 minutes, out.","Veg, garlic and ginger in, 3 minutes. Splash of water to steam.","Chicken back, sauces in, toss 1 minute. A fist of rice, max."], p:42, kcal:480, t:["15 min"]},
     {n:"Baked salmon, spuds and broccolini", d:"Twenty minutes, one tray.", ing:["150g salmon fillet","200g baby potatoes, halved","1 bunch broccolini","Lemon, dill, salt and pepper"], how:["Potatoes on a tray, spray and salt, 200°C for 15 minutes.","Add the salmon skin-down and broccolini, 12 more minutes.","Lemon and dill to finish."], p:36, kcal:540, t:["30 min","Omega 3"]},
     {n:"Lean beef chilli", d:"Big pot, freeze half. No corn chips.", ing:["500g lean beef mince (makes 4)","1 tin kidney beans, 2 tins tomatoes","1 onion, 1 capsicum, 2 garlic cloves","Cumin, smoked paprika, chilli","Half cup rice or a jacket potato per serve"], how:["Brown the mince hard, break it up.","Onion, capsicum, garlic and spices in for 3 minutes.","Tomatoes and beans in, simmer 30 minutes. Light sour cream and coriander on top."], p:38, kcal:510, t:["Batch","Freezes"]},
@@ -882,7 +913,40 @@ const MEALS = {
     {n:"Pulled pork with slaw", d:"Set the slow cooker, forget about it.", ing:["1kg pork shoulder, fat trimmed","BBQ rub","200ml apple juice or stock","Cabbage and carrot slaw","Light mayo or Greek yoghurt","Wholemeal rolls"], how:["Rub the pork, slow cook on low 8 hours with the juice.","Shred it, skim the fat, toss in some juices.","One roll or no roll, a palm of pork, a big pile of slaw. Makes 6."], p:38, kcal:480, t:["Slow cooker"]},
     {n:"Chicken and spinach gnocchi", d:"Creamy without the cream.", ing:["250g potato gnocchi","200g chicken breast, diced","Garlic","100g light cream cheese","200ml chicken stock","Baby spinach","Parmesan"], how:["Brown the chicken and garlic, out.","Cream cheese and stock in, stir smooth. Gnocchi straight in, 3 minutes.","Chicken and spinach back in, parmesan over. Makes 2."], p:36, kcal:520, t:["20 min"]},
     {n:"Chicken larb", d:"Thai mince salad. Hot, sour, crunchy.", ing:["400g chicken mince","Fish sauce, lime, chilli","Red onion, mint, coriander","Cos or iceberg lettuce cups","1 tbsp toasted rice or crushed peanuts"], how:["Cook the mince in a dry pan, break it up.","Off the heat: fish sauce, lime, chilli, onion, herbs.","Spoon into lettuce cups, crunch on top. Makes 3."], p:34, kcal:300, t:["Low carb","15 min"]},
-    {n:"Rissoles, mash and peas", d:"Mum's Tuesday night. Done properly.", ing:["500g lean beef mince","1 egg, 1 grated onion, 1 grated carrot","3 tbsp breadcrumbs","600g potatoes","Splash of light milk","Frozen peas","Gravy (made light)"], how:["Mix the mince, egg, onion, carrot and crumbs. Shape 8 rissoles.","Pan-fry 5 minutes a side. Boil and mash the potatoes with a splash of milk.","Two rissoles, a fist of mash, peas, a little gravy. Makes 4."], p:32, kcal:470, t:["Family"]}
+    {n:"Rissoles, mash and peas", d:"Mum's Tuesday night. Done properly.", ing:["500g lean beef mince","1 egg, 1 grated onion, 1 grated carrot","3 tbsp breadcrumbs","600g potatoes","Splash of light milk","Frozen peas","Gravy (made light)"], how:["Mix the mince, egg, onion, carrot and crumbs. Shape 8 rissoles.","Pan-fry 5 minutes a side. Boil and mash the potatoes with a splash of milk.","Two rissoles, a fist of mash, peas, a little gravy. Makes 4."], p:32, kcal:470, t:["Family"]},
+    {n:"Mongolian beef", d:"Sticky, dark, sweet and salty. Leaves takeaway for dead.", ing:["160g rump, thinly sliced","1 tsp cornflour","1.5 tbsp soy sauce, 2 tsp brown sugar, ginger, garlic","Spring onion, green beans","Half cup cooked rice"], how:["Toss the beef in the cornflour.","Smoking hot pan. Sear the beef in one layer, get it out.","Beans, ginger and garlic for 2 minutes. Soy, sugar and a splash of water in until sticky.","Beef and spring onion back through. Over the rice."], p:42, kcal:490, t:["15 min","Asian","Fakeaway"]},
+    {n:"Peri peri chicken with corn and slaw", d:"Lemon, chilli, char. No queue, no chips.", ing:["180g chicken thigh, trimmed","Red chilli, garlic, lemon, smoked paprika, oregano, 1 tsp olive oil","1 corn cob","Cabbage slaw with lemon and Greek yoghurt"], how:["Blitz or chop the chilli, garlic, lemon, paprika, oregano and oil. Coat the chicken, an hour if you've got it.","Hot grill or barbecue, 6 minutes a side until charred and cooked through.","Grill the corn next to it. Slaw on the side."], p:42, kcal:470, t:["25 min","BBQ","Spicy","Fakeaway"]},
+    {n:"Jerk chicken with mango salsa", d:"Smoke, spice, then cold sweet mango.", ing:["180g chicken thigh, trimmed","2 tsp jerk seasoning, lime","Half a mango, red onion, coriander, diced","Half cup cooked rice with black beans"], how:["Rub the chicken with the seasoning and lime.","Grill on medium-high, 6 minutes a side until cooked through.","Mix the mango, onion, coriander and lime. Pile it on the chicken over the rice."], p:41, kcal:520, t:["25 min","BBQ","Spicy","Summer"]},
+    {n:"Steak with chimichurri", d:"Green, sharp, garlicky sauce over a proper crust.", ing:["180g flank, skirt or rump","Parsley, oregano, garlic, chilli flakes, red wine vinegar, 2 tsp olive oil","200g baby potatoes","Tomato and red onion salad"], how:["Boil the potatoes, crush them, crisp in the air fryer at 200°C for 12 minutes.","Chop the herbs and garlic by hand. Vinegar, chilli and oil in.","Steak in a smoking pan, 3 minutes a side. Rest 5, slice across the grain, sauce over."], p:45, kcal:520, t:["30 min","BBQ","Big protein"]},
+    {n:"Tandoori chicken with cucumber raita", d:"Charred edges, cold yoghurt. All the good parts of Indian night.", ing:["180g chicken thigh, trimmed","2 tbsp Greek yoghurt, 1 tbsp tandoori paste, lemon","Cucumber, mint and more yoghurt for the raita","1 small naan or half cup cooked basmati"], how:["Coat the chicken in the yoghurt, paste and lemon. Overnight is best, 20 minutes will do.","Oven or air fryer at 220°C for 16 minutes until the edges blacken and it's cooked through.","Grate the cucumber, squeeze it, mix with yoghurt and mint."], p:42, kcal:480, t:["25 min","Indian","Air fryer","Fakeaway"]},
+    {n:"Karaage chicken, air fried", d:"Japanese fried chicken minus the bucket of oil.", ing:["180g chicken thigh, bite-size","1 tbsp soy, ginger, garlic","2 tbsp potato starch or cornflour","Shredded cabbage, lemon","Half cup cooked rice, 2 tsp light mayo with sriracha"], how:["Marinate the chicken in the soy, ginger and garlic for 20 minutes.","Toss in the starch and spray well.","Air fry at 200°C for 14 minutes, turning once, until crisp and cooked through.","Cabbage, lemon, rice and a small dip of the spicy mayo."], p:39, kcal:540, t:["Air fryer","30 min","Asian","Pub at home"]},
+    {n:"Lemongrass pork noodle bowl", d:"Hot pork, cold noodles, herbs, peanuts. Summer dinner sorted.", ing:["160g pork fillet, thinly sliced","1 tbsp lemongrass paste, fish sauce, half tsp honey, garlic","50g dry rice vermicelli","Lettuce, cucumber, carrot, mint","Lime, chilli, 1 tbsp crushed peanuts"], how:["Marinate the pork while the noodles soak.","Screaming hot pan, a minute or two a side until caramelised and cooked through.","Noodles and salad in a bowl, pork on top. Lime, fish sauce and chilli over everything."], p:41, kcal:500, t:["20 min","Asian","Summer"]},
+    {n:"Kung pao chicken", d:"Numbing, spicy, crunchy with peanuts.", ing:["170g chicken breast, diced","Dried chillies, garlic, ginger","1 capsicum, 1 celery stick, diced","1 tbsp soy, 2 tsp black vinegar, 1 tsp sugar, cornflour","1 tbsp roasted peanuts, half cup cooked rice"], how:["Fry the chicken until golden and cooked, then take it out.","Chillies for 20 seconds, then garlic, ginger, capsicum and celery.","Sauce in, chicken back, toss until glossy. Peanuts at the end."], p:46, kcal:520, t:["20 min","Asian","Spicy","Fakeaway"]},
+    {n:"Black pepper beef", d:"Loads of cracked pepper, onions, big wok heat.", ing:["160g rump, sliced","1 tbsp oyster sauce, 1 tbsp soy","2 tsp coarsely cracked black pepper","1 onion, 1 capsicum, in wedges","Half cup cooked rice"], how:["Sear the beef fast, get it out while it's still pink.","Onion and capsicum on high until charred but still crunchy.","Pepper for 30 seconds, sauces in, beef back through. Done."], p:41, kcal:470, t:["15 min","Asian"]},
+    {n:"Nasi goreng with prawns", d:"Fried rice with an attitude. Fried egg is not optional.", ing:["120g green prawns, peeled","Three quarters cup cooked rice, chilled leftovers","1 egg","Shallots, garlic, chilli, half tsp shrimp paste","1 tbsp kecap manis, cucumber, tomato"], how:["Fry the shallot, garlic, chilli and shrimp paste until it stinks in a good way.","Prawns in for a minute, then the cold rice on full heat until steaming hot.","Kecap manis through. Fried egg on top, cucumber and tomato on the side."], p:35, kcal:490, t:["15 min","Asian","Spicy","Uses leftovers"]},
+    {n:"Char siu pork with greens", d:"Sticky red pork, sliced thin, charred edges.", ing:["500g pork fillet (makes 3)","2 tbsp hoisin, 1 tbsp soy, 1 tbsp honey, five spice, garlic","Bok choy or broccolini","Half cup cooked rice per serve"], how:["Marinate the pork, overnight if you can.","Oven at 200°C on a rack for 25 minutes, basting twice. Grill for the last 2 to char it.","Rest 5 minutes, slice thin. Steam the greens while it rests."], p:42, kcal:480, t:["Asian","Feeds 3","Weekend"]},
+    {n:"Miso salmon with sesame greens", d:"Three-ingredient glaze that tastes like fifty bucks a plate.", ing:["150g salmon fillet","1 tbsp white miso, 1 tsp honey, 1 tsp soy","Broccolini, snow peas","Sesame seeds, half cup cooked rice"], how:["Mix the miso, honey and soy and paint it on the salmon.","Air fry or grill at 200°C for 9 minutes until it blisters.","Steam the greens 3 minutes, toss with sesame. Serve over rice."], p:38, kcal:540, t:["15 min","Asian","Omega 3","Air fryer"]},
+    {n:"Chicken adobo", d:"Filipino. Vinegar, soy, garlic, pepper. One pot, no effort.", ing:["600g chicken thigh, trimmed (makes 4)","80ml soy sauce, 80ml white vinegar","8 garlic cloves, 3 bay leaves, 1 tsp peppercorns","Half cup cooked rice per serve","Steamed green beans"], how:["Brown the chicken in a deep pan.","Everything else in with a cup of water. Simmer 30 minutes, lid half on.","Lift the chicken out, boil the sauce until it's sticky, pour it back over."], p:35, kcal:430, t:["One pot","Freezes","Asian"]},
+    {n:"Beef rendang, lighter", d:"Dark, dry, coconut-rich curry. Smells unreal for three hours.", ing:["800g lean chuck, diced (makes 5)","4 tbsp rendang curry paste","200ml light coconut milk, 200ml water","2 tbsp toasted coconut","Half cup cooked rice per serve, cucumber"], how:["Brown the beef, then fry the paste until it splits.","Coconut milk and water in. Lid on, low, 2 hours.","Lid off, cook it down until the sauce clings. Toasted coconut through at the end."], p:41, kcal:530, t:["Slow cook","Freezes","Asian","Comfort"]},
+    {n:"Red lentil dal with a crispy egg", d:"Costs about two dollars. Tastes like more.", ing:["1.5 cups red lentils (makes 4)","1 onion, garlic, ginger","Cumin seeds, turmeric, garam masala","400g tin diced tomatoes","2 eggs per serve, spinach, Greek yoghurt"], how:["Soften the onion, garlic and ginger. Spices in for a minute.","Lentils, tomatoes and a litre of water. Simmer 25 minutes, stirring. Spinach at the end.","Fry the eggs crisp and put them on top with a spoon of yoghurt."], p:32, kcal:450, t:["Meat-free","Indian","Meal prep","Cheap"]},
+    {n:"Pork vindaloo", d:"The hot one. Vinegar, chilli, no cream, no mercy.", ing:["600g lean pork shoulder or leg, diced (makes 4)","3 tbsp vindaloo curry paste","2 tbsp vinegar","400g tin diced tomatoes, 1 onion","Half cup cooked basmati per serve, Greek yoghurt"], how:["Marinate the pork in the paste and vinegar for an hour.","Brown the onion, then the pork.","Tomatoes and a cup of water in. Low simmer for an hour until it falls apart. Yoghurt on the side for safety."], p:37, kcal:490, t:["Indian","Spicy","Slow cook","Freezes"]},
+    {n:"Smash burger tacos", d:"Burger flattened onto a tortilla. Crispy edges, all the sauce.", ing:["150g lean beef mince","2 small wholemeal tortillas","2 thin slices light cheese","Iceberg, pickles, white onion","1 tbsp Greek yoghurt, 1 tsp tomato sauce, 1 tsp mustard"], how:["Press half the mince thin onto each tortilla. Salt.","Very hot dry pan, meat side down, 3 minutes until the edges go crusty and it's cooked through.","Flip, cheese on, one more minute. Load with lettuce, pickles, onion and sauce."], p:43, kcal:520, t:["15 min","Fakeaway"]},
+    {n:"Chicken tinga tacos", d:"Smoky chipotle chicken. One pot does two nights.", ing:["500g chicken breast (makes 3)","2 tbsp chipotle in adobo","400g tin diced tomatoes, 1 onion, garlic","3 small corn tortillas per serve","Lettuce, radish, lime, 1 tbsp light sour cream"], how:["Soften the onion and garlic, chipotle and tomatoes in.","Poach the chicken in the sauce, 18 minutes, until cooked through. Shred it and stir it back in.","Char the tortillas and pile it up. Lime over everything."], p:43, kcal:460, t:["Mexican","Spicy","Meal prep"]},
+    {n:"Barbacoa beef bowls", d:"Slow cooker beef that shreds itself.", ing:["1kg lean chuck (makes 6)","2 tbsp chipotle in adobo, cumin, cloves, garlic","100ml apple cider vinegar, 250ml beef stock","Black beans, corn, lettuce, salsa, lime","Half cup cooked rice per serve"], how:["Everything for the beef in the slow cooker, 8 hours on low.","Shred it into its own juice. Skim the fat.","Build the bowl. Freeze the rest in portions."], p:42, kcal:510, t:["Mexican","Slow cooker","Freezes"]},
+    {n:"Chicken enchiladas", d:"Red sauce, melted cheese, straight out of the oven.", ing:["400g cooked chicken, shredded (makes 3)","6 small wholemeal tortillas","400g passata, chipotle, cumin, garlic","Half a tin black beans","60g grated cheese, coriander"], how:["Simmer the passata with the chipotle, cumin and garlic for 10 minutes.","Mix half the sauce with the chicken and beans. Roll it up in the tortillas.","Pack them in a dish, rest of the sauce and cheese on top. 200°C for 18 minutes."], p:49, kcal:560, t:["Mexican","Family","Comfort"]},
+    {n:"Philly cheesesteak capsicums", d:"All the filling, no bread, nobody's sad about it.", ing:["150g rump, sliced paper thin","1 large capsicum, halved","Half an onion, mushrooms","30g light provolone or mozzarella cheese","Worcestershire sauce, small side of roast potato"], how:["Roast the capsicum halves at 200°C for 12 minutes.","Fry the onion and mushrooms until dark, then the steak for one minute. Worcestershire in.","Fill, cheese on top, back in the oven for 5."], p:46, kcal:430, t:["25 min","Low carb","Comfort"]},
+    {n:"Cajun prawns, corn and potatoes", d:"One tray, eat with your hands.", ing:["200g green prawns","150g baby potatoes, halved","1 corn cob, cut in rounds","40g lean chorizo, sliced","2 tsp Cajun seasoning, lemon, parsley"], how:["Potatoes on a tray with half the seasoning. 220°C for 20 minutes.","Corn and chorizo on for 10.","Prawns and the rest of the seasoning for 5, until pink. Lemon over the lot."], p:43, kcal:480, t:["One tray","Spicy","Summer"]},
+    {n:"Prawn saganaki", d:"Prawns baked in tomato with melting feta. Greek island food.", ing:["200g green prawns, peeled","400g tin diced tomatoes","Garlic, chilli, oregano, splash of vinegar","40g feta","1 slice sourdough, rocket"], how:["Simmer the tomatoes, garlic, chilli and oregano in an ovenproof pan until thick.","Prawns in, feta over the top.","Hot grill for 5 minutes until the prawns are pink. Bread for the sauce."], p:45, kcal:430, t:["20 min","Mediterranean"]},
+    {n:"Barramundi puttanesca", d:"Olives, capers, anchovy, tomato. Fish with some guts to it.", ing:["180g barramundi fillet","Punnet cherry tomatoes","1 tbsp capers, 6 olives, 2 anchovies","Garlic, chilli flakes, basil","150g baby potatoes, boiled"], how:["Melt the anchovies with the garlic and chilli in a little oil.","Tomatoes, capers and olives in until the tomatoes burst.","Sit the fish in the sauce, lid on, 7 minutes. Basil over, potatoes on the side."], p:42, kcal:430, t:["20 min","Mediterranean"]},
+    {n:"Harissa lamb traybake", d:"Spiced lamb, sweet carrots, cold yoghurt.", ing:["160g lean lamb leg steak","1 tbsp harissa","Carrots, red onion, zucchini","Half a tin chickpeas","Greek yoghurt, mint, lemon"], how:["Toss the veg and chickpeas in half the harissa. 220°C for 25 minutes.","Rub the lamb with the rest. Hot pan, 3 minutes a side, rest 5.","Slice over the tray. Yoghurt, mint and lemon."], p:46, kcal:530, t:["One tray","Spicy","Middle Eastern"]},
+    {n:"Moussaka, lighter", d:"Lamb, eggplant, yoghurt top instead of the white sauce.", ing:["500g lean lamb mince (makes 4)","2 eggplants, sliced","400g tin diced tomatoes, 1 onion, garlic","Cinnamon, oregano","250g Greek yoghurt, 1 egg, 40g parmesan"], how:["Spray and roast the eggplant at 220°C for 20 minutes.","Brown the lamb with the onion, garlic, cinnamon and oregano. Tomatoes in, simmer 20.","Layer it up. Beat the yoghurt, egg and parmesan and spread it on top. 190°C for 25 minutes."], p:40, kcal:450, t:["Mediterranean","Family","Freezes","Comfort"]},
+    {n:"Eggplant parmi", d:"Pub dinner with no meat and no regrets.", ing:["1 large eggplant, thick slices","1 egg, half cup panko","150g passata, garlic, basil","50g light mozzarella","Big rocket salad"], how:["Egg then panko on the eggplant. Spray well.","Air fry at 200°C for 14 minutes, flipping once.","Passata and mozzarella on, 4 more minutes. Basil and rocket."], p:28, kcal:440, t:["Meat-free","Air fryer","Fakeaway","30 min"]},
+    {n:"Sausage and lentil one-pot", d:"French bistro food in one pan.", ing:["2 lean chicken sausages","Half a tin lentils, drained","1 carrot, 1 celery stick, half an onion","1 tsp Dijon, splash of red wine vinegar","Thyme, spinach, 100ml chicken stock"], how:["Brown the sausages and set them aside.","Soften the veg with the thyme. Lentils and stock in, sausages back, 12 minutes until cooked through.","Stir through the Dijon, vinegar and spinach."], p:35, kcal:430, t:["One pot","30 min","Comfort"]},
+    {n:"Steak with mushroom pepper sauce", d:"Creamy sauce, no cream. Nobody has to know.", ing:["180g sirloin, fat trimmed","150g mushrooms, sliced","1 garlic clove, 2 tsp cracked pepper","100ml beef stock, 1 tsp Dijon, 2 tbsp light evaporated milk","Green beans, small baked potato"], how:["Steak in a hot pan, 3 minutes a side, then rest it.","Mushrooms in the same pan until brown. Garlic and pepper for 30 seconds.","Stock and Dijon in, boil it down by half, evaporated milk in off the boil. Pour it over."], p:49, kcal:520, t:["25 min","Big protein","Comfort"]},
+    {n:"Singapore noodles", d:"Thin noodles, curry powder, prawns, wok smoke.", ing:["50g dry rice vermicelli","100g green prawns, 60g lean pork","1 egg, scrambled","2 tsp curry powder, 1 tbsp soy","Capsicum, bean sprouts, spring onion"], how:["Soak the noodles until bendy and drain them well.","Cook the pork and prawns hard until done. Out they come.","Veg for a minute, curry powder, noodles and soy, then everything back with the egg."], p:42, kcal:490, t:["20 min","Asian","Fakeaway"]},
+    {n:"Turkish chicken with bulgur", d:"Paprika chicken over tomato bulgur. Everything in one pan.", ing:["180g chicken thigh, trimmed","Third of a cup bulgur","1 tbsp tomato paste, 200ml chicken stock","Paprika, cumin, garlic, 1 capsicum","Greek yoghurt, parsley, lemon"], how:["Rub the chicken with the paprika, cumin and garlic. Brown it both sides.","Capsicum, tomato paste, bulgur and stock around it.","Lid on, low, 18 minutes until the chicken's cooked and the stock's gone. Yoghurt and lemon."], p:43, kcal:520, t:["One pot","30 min","Middle Eastern"]},
+    {n:"Christmas ham fried rice", d:"Day three of the ham. It's still got something left.", ing:["90g leg ham, fat trimmed, diced","Three quarters cup cooked rice, chilled leftovers","2 eggs","Frozen peas and corn, spring onion","1 tbsp soy, white pepper, chilli"], how:["Scramble the eggs and set aside.","Fry the ham until the edges crisp. Veg in.","Rice in on full heat until steaming hot. Soy, pepper, egg back through."], p:34, kcal:490, t:["10 min","Christmas","Uses leftovers","Asian"]},
+    {n:"Seafood platter for one", d:"Christmas Eve on ice. Cold, clean, massive protein.", ing:["200g cooked prawns","60g smoked salmon","4 oysters, if you like them","Cos lettuce, avocado quarter, cucumber","Lemon, 1 tbsp light mayo with tomato sauce and Tabasco"], how:["Keep everything on ice until you sit down.","Mix the sauce. Peel as you go so it slows you down.","One slice of good bread if you want it."], p:58, kcal:460, t:["No cook","Christmas","Low carb","Big protein"]}
   ],
   snacks:[
     {n:"Boiled eggs", d:"Boil 6 on Sunday. Two with salt and pepper beats any packet.", ing:["2 eggs","Salt, pepper or chilli salt"], how:["Boil 8 minutes, into cold water, peel."], p:12, kcal:140, t:["Protein"]},
@@ -932,7 +996,17 @@ const MEALS = {
     {n:"Hummus and pita chips", d:"Dip done right.", ing:["Half a wholemeal pita, cut into triangles","3 tbsp hummus","Paprika"], how:["Spray and bake the pita at 200°C for 6 minutes. Dip."], p:6, kcal:200, t:["Crunch"]},
     {n:"Diet jelly and yoghurt", d:"Dessert after dinner, sorted.", ing:["1 diet jelly cup","2 tbsp Greek yoghurt"], how:["Yoghurt on top of the jelly."], p:5, kcal:50, t:["Sweet","Low cal"]},
     {n:"Protein iced coffee", d:"The café iced coffee without the ice cream.", ing:["1 shot coffee or 1 tsp instant","250ml light milk","1 scoop vanilla protein powder","Ice"], how:["Shake it all in a jar with ice. Pour."], p:32, kcal:220, t:["Protein","Drink"]},
-    {n:"Cold prawns and lemon", d:"Christmas snack, any time.", ing:["150g cooked prawns","Lemon","Pinch of chilli salt"], how:["Peel, squeeze, eat. Cheaper than you think from the deli at the end of the day."], p:28, kcal:140, t:["Protein","Low cal"]}
+    {n:"Cold prawns and lemon", d:"Christmas snack, any time.", ing:["150g cooked prawns","Lemon","Pinch of chilli salt"], how:["Peel, squeeze, eat. Cheaper than you think from the deli at the end of the day."], p:28, kcal:140, t:["Protein","Low cal"]},
+    {n:"Chilli lime cucumber", d:"Cold, crunchy, salty, spicy. Eat the whole thing.", ing:["1 Lebanese cucumber","Lime, salt, chilli powder or Tajín"], how:["Cut it into sticks. Lime, salt and chilli on top."], p:1, kcal:25, t:["Crunch","Spicy","Low cal"]},
+    {n:"Whipped feta and capsicum strips", d:"Dip that earns its place.", ing:["30g feta, 2 tbsp Greek yoghurt","Lemon, cracked pepper","1 capsicum, in strips"], how:["Mash or blitz the feta with the yoghurt and lemon until smooth.","Dip."], p:10, kcal:150, t:["Crunch","Salty fix"]},
+    {n:"Air fryer paprika potato skins", d:"For when it has to be chips.", ing:["150g potato, thin wedges, skin on","Smoked paprika, garlic powder, salt","2 tbsp Greek yoghurt"], how:["Spray and season.","Air fry at 200°C for 15 minutes, shaking twice.","Yoghurt for dipping."], p:6, kcal:150, t:["Air fryer","Salty fix","Hot"]},
+    {n:"Tuna cucumber boats", d:"Tuna salad, no bread, big crunch.", ing:["95g tin tuna in springwater","1 Lebanese cucumber, halved and scooped","1 tbsp Greek yoghurt, Dijon, lemon, dill"], how:["Mix the tuna with everything else.","Fill the cucumber."], p:22, kcal:130, t:["Protein","Low cal"]},
+    {n:"Turkey and pickle roll-ups", d:"Salty, sour, done in a minute.", ing:["80g shaved turkey breast","2 dill pickles, quartered","1 tsp mustard"], how:["Mustard on the turkey, pickle in the middle, roll."], p:17, kcal:100, t:["Protein","Low cal","No cook"]},
+    {n:"Everything-seasoned eggs", d:"Boiled eggs, but you'd actually want one.", ing:["2 eggs, boiled","Sesame seeds, garlic powder, onion flakes, salt","Hot sauce"], how:["Halve the eggs.","Dip the cut side in the seasoning. Hot sauce on top."], p:13, kcal:155, t:["Protein","Spicy"]},
+    {n:"Caprese skewers", d:"Tomato, bocconcini, basil. Three bites of Italy.", ing:["4 small bocconcini","8 cherry tomatoes","Basil, balsamic, cracked pepper"], how:["Thread it on toothpicks. Balsamic and pepper over it."], p:10, kcal:160, t:["No cook","Quick"]},
+    {n:"Popcorn, spicy cheese", d:"Tastes like the bag. Isn't the bag.", ing:["20g popcorn kernels, air popped","1 tbsp finely grated parmesan","Smoked paprika, cayenne"], how:["Pop it, spray it lightly so the flavour sticks.","Parmesan and spices on, shake hard."], p:5, kcal:115, t:["Volume","Spicy","Crunch"]},
+    {n:"Mini pita pizza", d:"Four minutes. Kills the pizza thought.", ing:["1 small wholemeal pita","1 tbsp tomato paste","25g light mozzarella","Mushroom, chilli flakes, basil"], how:["Build it.","Air fryer at 190°C for 4 minutes."], p:12, kcal:200, t:["Air fryer","Hot","Cheat-proof"]},
+    {n:"Cold watermelon, feta and mint", d:"Sweet and salty on a stinking hot day.", ing:["200g watermelon, cubed","20g feta","Mint, lime"], how:["Everything in a bowl straight from the fridge."], p:5, kcal:120, t:["Summer","No cook"]}
   ],
   out:[
     {n:"Pub: grilled fish or steak", d:"Best pub order there is.", ing:["Ask for salad or veg instead of chips","Sauce on the side"], how:["Grilled barra or a rump. Swap the chips for salad or veg, they always will."], p:45, kcal:600, t:["Pub"]},
@@ -974,7 +1048,45 @@ const MEALS = {
     {n:"Wedding or function", d:"Enjoy it. Don't eat everything on a tray.", ing:["Mains as served","Two canapés, not twelve","Water between drinks"], how:["Eat the main. Pick the canapés you actually want. Skip the late-night cheese board."], p:35, kcal:800, t:["Social"]},
     {n:"RSL or bowlo bistro", d:"Cheap meals, big portions.", ing:["Grilled barramundi or rump","Salad or veg instead of chips","Gravy on the side"], how:["Same as the pub. Swap the chips, sauce on the side. Leave the rest on the plate."], p:45, kcal:650, t:["Pub"]},
     {n:"Coffee shop", d:"The banana bread is not a health food.", ing:["Flat white or long black","Egg and avo toast if you're eating","Skip the muffins and slices"], how:["Coffee with light milk. If you're hungry, get eggs. Banana bread is cake with good PR."], p:20, kcal:350, t:["Café"]},
-    {n:"Late night after drinks", d:"The kebab is calling. Answer smarter.", ing:["Chicken kebab, no garlic sauce or chips in it","Or a Subway sub","Big glass of water"], how:["Eat before you go out so this doesn't happen. If it does, grilled chicken and salad, no chips."], p:30, kcal:550, t:["Damage control","Social"]}
+    {n:"Late night after drinks", d:"The kebab is calling. Answer smarter.", ing:["Chicken kebab, no garlic sauce or chips in it","Or a Subway sub","Big glass of water"], how:["Eat before you go out so this doesn't happen. If it does, grilled chicken and salad, no chips."], p:30, kcal:550, t:["Damage control","Social"]},
+    {n:"Christmas lunch", d:"One big plate. Not four medium ones.", ing:["Turkey breast, lean ham, prawns: go hard here","Half the plate salad or roast veg","Two roast potatoes, spoon of gravy","One dessert, the one you actually want"], how:["Protein and veg on the plate first, everything else fits around it.","Sit away from the nibbles table. Eat slowly, wait 20 minutes before seconds.","Water between drinks. Walk after lunch, take someone with you."], p:55, kcal:900, t:["Holidays","Social"]},
+    {n:"Ramen shop", d:"Broth is comfort food. Pick the right one.", ing:["Shoyu, shio or miso ramen, not the creamy tonkotsu","Extra egg, extra greens","Skip the gyoza or split them"], how:["Eat the meat, egg and veg first.","Leave half the noodles and most of the broth. That's where the salt and fat live."], p:32, kcal:600, t:["Asian","Restaurant"]},
+    {n:"Poke shop", d:"Build it right and it's nearly homemade.", ing:["Double salmon, tuna or chicken","Half rice, half greens","Edamame, cucumber, seaweed, ginger","Soy or ponzu, not the creamy sauces"], how:["Skip the crispy shallots and tempura bits.","One sauce. Two is a soup."], p:38, kcal:520, t:["Asian","Takeaway"]},
+    {n:"Tapas or share plates", d:"Death by a thousand small plates if you're not watching.", ing:["Garlic prawns, grilled octopus, skewers","Padrón peppers, tomato salad","One fried thing for the whole table"], how:["Order protein first.","Put what you're having on your own plate so you can see it.","Bread is for one dip, not all six."], p:40, kcal:650, t:["Restaurant","Social"]},
+    {n:"The golf club", d:"Eighteen holes doesn't cancel a pie and four beers.", ing:["Steak or grilled chicken sandwich, salad not chips","Water at every second tee","Banana or jerky in the bag for the back nine"], how:["Eat before you tee off so the halfway house has no power over you.","One drink at the end, with food."], p:38, kcal:520, t:["Social"]},
+    {n:"Food truck or markets", d:"Every smell is a trap. Walk one full lap first.", ing:["Grilled skewers, tacos, gözleme with spinach","A bowl over anything in a bun","Fruit or an iced coffee without syrup"], how:["Do the lap, then pick one thing.","Eat it sitting down."], p:28, kcal:550, t:["Takeaway","Social"]}
+  ],
+  sweet:[
+    {n:"Protein tiramisu pot", d:"Coffee, cream, cocoa. Twenty-odd grams of protein.", ing:["150g high-protein Greek yoghurt","50g light ricotta","2 sponge finger biscuits","1 shot espresso, 1 tsp honey, cocoa"], how:["Beat the yoghurt, ricotta and honey.","Dip the biscuits in the coffee and layer it up.","Fridge for an hour. Cocoa on top."], p:23, kcal:230, t:["Prep ahead","Protein"]},
+    {n:"Basque-style cheesecake cups", d:"Burnt top, soft middle, no base, no guilt trip.", ing:["250g light cream cheese (makes 4)","200g Greek yoghurt","2 eggs","1 scoop vanilla protein powder, 3 tbsp sugar"], how:["Blend it all until smooth.","Pour into four lined muffin holes or ramekins.","230°C for 14 minutes until dark on top and wobbly. Chill before you touch it."], p:17, kcal:230, t:["Weekend","Protein"]},
+    {n:"Grilled pineapple with chilli and lime", d:"Hot, sweet, a bit of a kick.", ing:["3 thick slices pineapple","Lime, pinch of chilli, mint","2 tbsp Greek yoghurt"], how:["Hot grill or pan, 3 minutes a side until it's striped.","Lime, chilli and mint over. Yoghurt on the side."], p:4, kcal:130, t:["BBQ","10 min","Summer"]},
+    {n:"Chocolate mug cake", d:"One minute in the microwave. One serve, no leftovers to stalk.", ing:["1 scoop chocolate protein powder","1 tbsp cocoa, half tsp baking powder","1 egg, 3 tbsp light milk","1 square dark chocolate"], how:["Mix everything but the chocolate in a big mug.","Push the chocolate into the middle.","Microwave 60 seconds. It should still be a bit gooey."], p:33, kcal:270, t:["2 min","Protein"]},
+    {n:"Mango lassi ice blocks", d:"Frozen, creamy, tastes like holidays.", ing:["2 mangoes (makes 6)","300g Greek yoghurt","1 tbsp honey, cardamom, lime"], how:["Blend.","Pour into moulds. Freeze overnight."], p:5, kcal:105, t:["Prep ahead","Summer"]},
+    {n:"Baked apple with cinnamon oats", d:"Apple crumble, one apple at a time.", ing:["1 apple, cored","2 tbsp rolled oats, 1 tsp butter, cinnamon","1 tbsp chopped walnuts","2 tbsp vanilla yoghurt"], how:["Mix the oats, butter, cinnamon and walnuts. Stuff the apple.","Air fry at 170°C for 18 minutes until soft.","Yoghurt on top."], p:6, kcal:250, t:["Air fryer","Comfort"]},
+    {n:"Cherry ripe bites", d:"Cherry, coconut, dark chocolate. Two is a serve.", ing:["100g dried cherries (makes 12)","60g desiccated coconut","1 scoop vanilla protein powder","80g dark chocolate, melted"], how:["Blitz the cherries, coconut and protein with a splash of water.","Roll into 12, freeze 20 minutes.","Dip in the chocolate. Back in the fridge."], p:5, kcal:200, t:["Prep ahead","No cook"]},
+    {n:"Banana soft serve", d:"One ingredient turns into ice cream. Still feels like a scam.", ing:["1 banana, sliced and frozen","Splash of light milk","1 tsp cocoa or peanut butter"], how:["Blitz the frozen banana, scraping down, until it goes creamy.","Cocoa or peanut butter in for the last few seconds."], p:3, kcal:150, t:["No cook","5 min"]},
+    {n:"Berry pavlova bowl", d:"The Christmas dessert at a third of the damage.", ing:["1 small meringue nest","100g high-protein Greek yoghurt","Mixed berries, passionfruit"], how:["Crush the meringue into a bowl.","Yoghurt, then all the fruit.","Eat it straight away while it's crunchy."], p:11, kcal:170, t:["2 min","Christmas","Summer"]},
+    {n:"Affogato", d:"Ice cream, but it's mostly coffee.", ing:["1 small scoop light vanilla ice cream","1 hot espresso"], how:["Pour the coffee on. Eat it before it's soup."], p:3, kcal:110, t:["2 min"]},
+    {n:"Poached pears", d:"Dinner party dessert. Fruit in a fancy outfit.", ing:["4 pears, peeled (makes 4)","1L water, 3 tbsp honey","Cinnamon stick, orange peel, star anise","2 tbsp Greek yoghurt per serve"], how:["Simmer the honey, water and spices.","Pears in, baking paper on top, 25 minutes until a knife slides in.","Boil a cup of the liquid down to a syrup and spoon it over."], p:3, kcal:180, t:["Weekend"]},
+    {n:"Choc orange yoghurt", d:"Ninety seconds. Tastes like the Christmas one you smash open.", ing:["170g high-protein Greek yoghurt","2 tsp cocoa, 1 tsp honey","Orange zest","1 square dark chocolate, grated"], how:["Stir the cocoa, honey and zest through the yoghurt.","Chocolate on top."], p:19, kcal:190, t:["2 min","Protein","No cook"]}
+  ],
+  flavour:[
+    {n:"Chimichurri", d:"Steak, chicken, fish, eggs. Fixes all of them.", ing:["1 bunch parsley, 2 tbsp oregano","3 garlic cloves, chilli flakes","3 tbsp red wine vinegar, 3 tbsp olive oil (makes 8)"], how:["Chop it all by hand so it stays chunky.","Vinegar, oil, big pinch of salt. Sit 10 minutes.","Keeps 4 days in the fridge."], p:0, kcal:50, t:["Steak","Chicken","Keeps 4 days"]},
+    {n:"Green goddess yoghurt", d:"Dressing, dip or sandwich spread.", ing:["200g Greek yoghurt (makes 6)","Big handful of basil, parsley and chives","1 garlic clove, lemon, 1 tsp Dijon"], how:["Blitz until bright green. Salt it properly.","Keeps 3 days."], p:3, kcal:30, t:["Salads","Wraps","Keeps 3 days"]},
+    {n:"Two-minute satay", d:"Peanut sauce with the oil and sugar taken out.", ing:["2 tbsp natural peanut butter (makes 3)","1 tbsp soy, 1 tsp sriracha","Lime, ginger, hot water"], how:["Whisk everything with hot water, a spoon at a time, until it pours."], p:3, kcal:70, t:["Chicken","Noodles","Spicy"]},
+    {n:"Gochujang glaze", d:"Sweet, sticky, slow-burning Korean heat.", ing:["1 tbsp gochujang (makes 3)","1 tbsp soy, 2 tsp honey","1 tsp sesame oil, garlic, rice vinegar"], how:["Stir it together.","Brush on for the last 3 minutes of cooking so the honey doesn't burn."], p:1, kcal:45, t:["Chicken","Salmon","Spicy"]},
+    {n:"Honey mustard, no mayo", d:"The one everyone likes.", ing:["3 tbsp Greek yoghurt (makes 4)","1 tbsp Dijon, 1 tsp honey","Lemon, cracked pepper"], how:["Whisk. Done.","Keeps 5 days."], p:1, kcal:20, t:["Chicken","Salads","Keeps 5 days"]},
+    {n:"Pico de gallo", d:"Fresh salsa. Practically free, calorie wise.", ing:["3 tomatoes, seeded and diced (makes 4)","Half a red onion","Jalapeño, coriander, lime, salt"], how:["Salt the tomato, let it drain 5 minutes.","Everything in. Best the same day."], p:1, kcal:20, t:["Tacos","Eggs","Spicy"]},
+    {n:"Tzatziki", d:"Cold, garlicky, goes on anything off the grill.", ing:["250g Greek yoghurt (makes 6)","1 Lebanese cucumber, grated","Garlic, lemon, dill or mint"], how:["Salt the cucumber and squeeze it hard. This is the whole trick.","Mix with the rest. Keeps 3 days."], p:3, kcal:35, t:["Lamb","Chicken","Keeps 3 days"]},
+    {n:"Nuoc cham", d:"The Vietnamese dressing that makes salad worth eating.", ing:["2 tbsp fish sauce, 2 tbsp lime juice (makes 4)","1 tbsp sugar, 4 tbsp warm water","Garlic, fresh chilli"], how:["Dissolve the sugar in the water.","Everything else in. Keeps a week."], p:1, kcal:18, t:["Salads","Noodles","Keeps a week"]},
+    {n:"Ginger and spring onion oil", d:"Tiny spoon, massive flavour. Unreal on plain chicken.", ing:["4 spring onions, 3cm ginger, finely chopped (makes 8)","3 tbsp neutral oil","Salt"], how:["Put the ginger, spring onion and salt in a heatproof bowl.","Heat the oil until it shimmers and pour it on carefully. It will spit.","Use it within 3 days, straight from the fridge."], p:0, kcal:55, t:["Chicken","Rice","Keeps 3 days"]},
+    {n:"Smoky BBQ rub", d:"No sugar, so it won't burn.", ing:["2 tbsp smoked paprika","1 tbsp each garlic powder, onion powder, cumin","2 tsp salt, 2 tsp pepper, half tsp cayenne"], how:["Shake it in a jar.","A tablespoon does 500g of meat. Keeps for months."], p:0, kcal:10, t:["Chicken","Pork","Keeps months"]},
+    {n:"Jerk marinade", d:"Loud, hot, Caribbean.", ing:["4 spring onions, 2 chillies, 3 garlic cloves (does 800g)","1 tbsp allspice, 1 tsp cinnamon, thyme","2 limes, 2 tbsp soy, 1 tbsp brown sugar"], how:["Blitz to a rough paste.","Two hours on the meat, overnight if you can. Cook over high heat."], p:1, kcal:25, t:["Chicken","Pork","Spicy"]},
+    {n:"Tandoori marinade", d:"Yoghurt does the tenderising while you do nothing.", ing:["200g Greek yoghurt (does 800g)","1 tbsp garam masala, 1 tbsp paprika, 1 tsp turmeric","Garlic, ginger, lemon"], how:["Mix. Overnight on chicken, 30 minutes on fish.","Cook hot so the edges char."], p:3, kcal:30, t:["Chicken","Fish"]},
+    {n:"Romesco, lighter", d:"Roast capsicum and almonds. Makes veg interesting.", ing:["200g jar roasted capsicum, drained (makes 6)","30g almonds, toasted","1 garlic clove, 1 tbsp red wine vinegar, smoked paprika, 1 tbsp olive oil"], how:["Blitz it, leave a bit of texture.","Keeps 5 days."], p:2, kcal:60, t:["Fish","Veg","Keeps 5 days"]},
+    {n:"Quick pickled onions", d:"Ten minutes. Makes everything taste like you tried.", ing:["2 red onions, thinly sliced","200ml vinegar, 100ml hot water","1 tbsp sugar, 2 tsp salt"], how:["Dissolve the sugar and salt in the hot water, vinegar in.","Pour over the onion. Ready in 10 minutes, better tomorrow. Keeps 2 weeks in the fridge."], p:0, kcal:10, t:["Tacos","Burgers","Keeps 2 weeks"]},
+    {n:"Burger sauce, cleaned up", d:"Tastes like the drive-through.", ing:["4 tbsp Greek yoghurt, 1 tbsp light mayo (makes 5)","2 tsp tomato sauce, 1 tsp mustard","Finely chopped pickles, onion powder, paprika"], how:["Stir. Give it 10 minutes in the fridge."], p:1, kcal:25, t:["Burgers","Wraps"]},
+    {n:"Chilli peanut crunch", d:"Shake it over eggs, noodles, greens, anything flat.", ing:["30g roasted peanuts, chopped (makes 6)","1 tbsp sesame seeds","1 tbsp chilli flakes, 1 tsp garlic powder, salt"], how:["Toast the sesame and chilli in a dry pan for a minute.","Peanuts, garlic and salt in. Keeps 2 weeks in a jar."], p:2, kcal:40, t:["Eggs","Noodles","Spicy"]}
   ]
 };
 const SWAPS = [
@@ -1007,7 +1119,21 @@ const SWAPS = [
   ["Dessert after dinner","Chocolate protein mousse or a hot cocoa made with light milk"],
   ["Fried chicken","Oven-baked crumbed chicken with panko"],
   ["Burger and chips","Burger with a side salad, chips skipped"],
-  ["Eating in front of the TV","Eating at the table, phone away, then the TV"]
+  ["Eating in front of the TV","Eating at the table, phone away, then the TV"],
+  ["Magnum","Banana soft serve or a mango lassi ice block"],
+  ["Cheesecake","Basque-style cheesecake cup. Same burnt top, a third of the damage"],
+  ["Pad Thai delivery","Lemongrass pork noodle bowl"],
+  ["Mongolian beef takeaway","Make it. 15 minutes, half the sugar"],
+  ["Drive-through burger","Smash burger tacos"],
+  ["Fried chicken bucket","Karaage in the air fryer"],
+  ["Cheese board","25g of the good cheese, an apple, and walk away from the board"],
+  ["Mince pies","One. With a cup of tea. Then the lid goes back on"],
+  ["Christmas pudding and custard","Berry pavlova bowl"],
+  ["Cocktails","Vodka, soda, fresh lime. Or soda, lime and bitters"],
+  ["Sauce from a bottle","Chimichurri or pico de gallo. Check the Flavour tab"],
+  ["Frappe or iced mocha","Protein iced coffee"],
+  ["Bag of salted nuts","A handful in a bowl, bag back in the cupboard first"],
+  ["Garlic bread","One slice of sourdough, rubbed with garlic, grilled"]
 ];
 
 /* ---------- state ---------- */
@@ -1275,7 +1401,7 @@ const FOODWORDS={
   2:["sandwich","sanga","toast","roll","wholemeal","grain","rice","potato","avo","weet-bix","weetbix","muesli","ham","tuna","wrap"],
   1:["salad","chicken breast","grilled","eggs","egg","steak","fish","salmon","veg","vegetables","broccoli","fruit","apple","banana","berries","oats","porridge","greek yoghurt","yoghurt","protein shake","cottage cheese","stir fry","lean mince","turkey","prawns","omelette","water"]
 };
-function guessGrade(txt){ const t=" "+String(txt||"").toLowerCase()+" "; for(const g of [4,3,2,1]) if(FOODWORDS[g].some(w=>t.includes(w))) return g; return 2 }
+function guessGrade(txt){ const onMenu=menuGrade(txt); if(onMenu) return onMenu; const t=" "+String(txt||"").toLowerCase()+" "; for(const g of [4,3,2,1]) if(FOODWORDS[g].some(w=>t.includes(w))) return g; return 2 }
 const FOOD_BASE=["Egg and lettuce sandwich","Toast and eggs","Chicken salad","Protein shake","Meat pie","McDonald's","Pizza","Beers"];
 let FOOD_QUICK=FOOD_BASE;
 function foodUsuals(){ const c={}; for(const r of Object.values(S.days)) for(const f of r.food||[]) if(!/from the (plan|menu)$|logged late$/.test(f.n)) c[f.n]=(c[f.n]||0)+1; const mine=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]); return [...new Set([...mine,...FOOD_BASE])].slice(0,9) }
@@ -1351,7 +1477,7 @@ function renderFood(){
   const {day}=nowParts(), isMeal=ff.slot!=="snack", done=isMeal && dayRec(day).done[ff.slot];
   document.getElementById("foodBody").innerHTML=`<div class="h2 disp" style="margin-bottom:2px">What did you eat?</div><p class="sm mu" style="margin:0 0 12px">Ate the plan? One tap. Went off script? Tell me what it was. Lying to an app is a new low, even for you.</p>
   <div class="achips">${MEAL_SLOTS.map(([k,l])=>`<button class="ach ${ff.slot===k?"on":""}" onclick="ff.slot='${k}';renderFood()">${l}</button>`).join("")}</div>
-  ${isMeal&&!done?`<button class="btn green" style="margin-top:12px" onclick="saveFood(true)">✅ Ate the clean ${ff.slot} from the plan</button>`:""}
+  ${isMeal&&!done?`<button class="btn green" style="margin-top:12px" onclick="saveFood(true)">✅ Ate the menu pick: ${esc(menuPick(ff.slot).m.n)}</button>`:""}
   ${done?`<p class="xs mu" style="margin:10px 2px 0">${cap(ff.slot)}'s already logged. This adds to it.</p>`:""}
   <div class="field" style="margin-top:14px"><label>${isMeal?"Or what you actually ate":"What was it?"}</label><input id="foodIn" value="${esc(ff.txt)}" placeholder="e.g. egg and lettuce sandwich" oninput="foodTxt(this.value)"></div>
   <div class="achips" style="margin-top:8px">${FOOD_QUICK.map((n,i)=>`<button class="ach" style="font-size:12.5px;padding:7px 12px" onclick="foodQuick(FOOD_QUICK[${i}])">${esc(n)}</button>`).join("")}</div>
@@ -1360,7 +1486,7 @@ function renderFood(){
   foodGrades();
 }
 function saveFood(plan){
-  const {day}=nowParts(), r=dayRec(day), n=plan ? `Clean ${ff.slot} from the plan` : (ff.txt||"").trim();
+  const {day}=nowParts(), r=dayRec(day), n=plan ? menuPick(ff.slot).m.n : (ff.txt||"").trim();
   if(!plan && !n){ toast("Type what you ate first. All of it.","fire"); return }
   const g=plan?1:(ff.g||guessGrade(n));
   (r.food ||= []).push({id:"f"+Date.now().toString(36), slot:ff.slot, n, g, at:Date.now()});
@@ -1686,6 +1812,10 @@ function nextJob(){
   return late.find(t=>t.kind==="workout"||t.kind==="walk") || late[0] || l[0] || null;
 }
 function jobSub(t){
+  if(t.kind==="meal" && MEALS3.includes(t.id)) return `${menuPick(t.id).m.n} · ${jobWhen(t)}`;
+  return jobWhen(t);
+}
+function jobWhen(t){
   const {mins}=nowParts(), u=flow()&&!t.moved?usual(t.id):null;
   if(t.id==="water") return `${(dayRec(nowParts().day).water||0)/2} of 2 L. Tap for half a litre`;
   if(mins>=toMin(t.due)) return `${fmtLate(Math.max(1,mins-toMin(t.due)))} late`;
@@ -1849,7 +1979,7 @@ function lineChart(vals, labels, lowerIsBetter, goal){
 /* ---------- what I've got ---------- */
 const PANTRY = [
   ["Meat and fish", [
-    ["eggs","Eggs",/\beggs?\b|egg white/],
+    ["eggs","Eggs",/\beggs?\b|egg white/,/egg noodles/g],
     ["chicken","Chicken",/chicken|chook/,/chicken (or veg )?stock|butter chicken paste/g],
     ["beef","Beef or steak",/beef|steak|rump|sirloin|eye fillet|chuck|whopper/,/beef stock/g],
     ["pork","Pork",/pork/],
@@ -1879,22 +2009,22 @@ const PANTRY = [
   ["Bread, rice and pasta", [
     ["bread","Bread or rolls",/bread|sourdough|toast|\brolls?\b|\bbun\b|pita|bagel/,/breadcrumbs?|toasted|rice paper rolls?|hand rolls?|sushi rolls?|garlic bread/g],
     ["wraps","Wraps or tortillas",/wrap|tortilla/,/lettuce wraps?/g],
-    ["rice","Rice",/\brice\b|arborio|basmati|jasmine/,/rice cakes?|rice paper|rice noodles|toasted rice/g],
+    ["rice","Rice",/\brice\b|arborio|basmati|jasmine/,/rice cakes?|rice paper|rice noodles|toasted rice|rice vermicelli|rice (wine )?vinegar/g],
     ["ricecakes","Rice cakes or crackers",/rice cakes?|crispbread|cracker/],
     ["pasta","Pasta",/pasta|spaghetti|linguine|penne|lasagne sheets/],
     ["gnocchi","Gnocchi",/gnocchi/],
-    ["noodles","Noodles",/noodle/],
+    ["noodles","Noodles",/noodle|vermicelli/],
     ["oats","Oats",/\boats\b|muesli/],
     ["potato","Potatoes",/potato|spuds?\b|\bchips\b|\bmash\b/,/sweet potato|potato gnocchi|pita chips|corn chips/g],
     ["sweetpotato","Sweet potato",/sweet potato/],
-    ["grains","Quinoa or bulgur",/quinoa|bulgur|couscous/],
+    ["grains","Quinoa, bulgur, couscous",/quinoa|bulgur|couscous|barley/],
     ["crumbs","Breadcrumbs or panko",/panko|breadcrumb|crumbs/,/crumbs on your/g]
   ]],
   ["Veg", [
     ["spinach","Spinach",/spinach/],
     ["broccoli","Broccoli",/broccoli/],
     ["capsicum","Capsicum",/capsicum/],
-    ["tomato","Tomatoes",/tomato/,/tin(ned)? diced tomatoes|tomato sauce|tomato paste|tomato relish/g],
+    ["tomato","Tomatoes",/tomato/,/tin(ned)? diced tomatoes|tinned tomatoes|tomato sauce|tomato paste|tomato relish/g],
     ["onion","Onion or shallots",/onion|shallot/],
     ["garlic","Garlic",/garlic/],
     ["mushroom","Mushrooms",/mushroom/],
@@ -1905,6 +2035,7 @@ const PANTRY = [
     ["avocado","Avocado",/\bavo|guac/],
     ["corn","Corn",/\bcorn\b/,/corn tortillas|corn chips/g],
     ["pumpkin","Pumpkin",/pumpkin/],
+    ["eggplant","Eggplant",/eggplant/],
     ["cabbage","Cabbage or slaw",/cabbage|slaw|bok choy/],
     ["greens","Beans, peas or snow peas",/green beans|snow peas|\bpeas\b|edamame|bean sprouts/],
     ["frozenveg","Frozen veg",/frozen (mixed )?veg|stir-fry veg/]
@@ -1912,11 +2043,11 @@ const PANTRY = [
   ["Fruit", [
     ["banana","Banana",/banana/],
     ["berries","Berries",/berr/],
-    ["apple","Apple",/apple/,/pineapple|apple juice/g],
+    ["apple","Apple",/apple/,/pineapple|apple juice|apple cider/g],
     ["citrus","Lemon or lime",/lemon|lime/],
     ["mango","Mango",/mango/],
     ["pineapple","Pineapple",/pineapple/],
-    ["otherfruit","Other fruit",/mandarin|pear|grapes|watermelon|kiwi|orange/]
+    ["otherfruit","Other fruit",/mandarin|\bpears?\b|grapes|watermelon|kiwi|orange|cherries|passionfruit/]
   ]],
   ["Pantry", [
     ["tinnedtom","Tinned tomatoes or passata",/tin(ned)? diced tomatoes|passata/],
@@ -1926,7 +2057,7 @@ const PANTRY = [
     ["pb","Peanut butter",/peanut butter/],
     ["hummus","Hummus",/hummus/],
     ["nuts","Nuts",/almond|walnut|cashew|peanuts/],
-    ["curry","Curry or laksa paste",/curry paste|laksa paste|massaman paste|butter chicken paste|korma|madras/],
+    ["curry","Curry or laksa paste",/curry paste|laksa paste|tandoori paste|tom yum paste|massaman paste|butter chicken paste|korma|madras/],
     ["coconut","Coconut milk",/coconut milk/],
     ["chocolate","Dark chocolate",/chocolate/],
     ["pesto","Pesto",/pesto/]
@@ -1938,7 +2069,7 @@ function mealKeys(){
   if(_mealKeys) return _mealKeys;
   _mealKeys=[];
   const hit=t=>PANTRY_ITEMS.filter(([k,,re,strip])=>re.test(strip?t.replace(strip,""):t)).map(x=>x[0]);
-  for(const cat of ["breakfast","lunch","dinner","snacks"]) MEALS[cat].forEach((m,i)=>{
+  for(const cat of ["breakfast","lunch","dinner","snacks","sweet"]) MEALS[cat].forEach((m,i)=>{
     const req=[];
     for(const line of m.ing){ const t=line.toLowerCase(), ks=hit(t);
       if(!ks.length) continue;
@@ -1963,7 +2094,7 @@ function pantryMatches(){
     .sort((a,b)=>a.miss.length-b.miss.length || b.got.length-a.got.length);
 }
 const pantryLabel=r=>[].concat(r).map(k=>(PANTRY_ITEMS.find(x=>x[0]===k)||[,k])[1]).join(" or ");
-const CAT_LABEL={breakfast:"Breakfast",lunch:"Lunch",dinner:"Dinner",snacks:"Snack"};
+const CAT_LABEL={breakfast:"Breakfast",lunch:"Lunch",dinner:"Dinner",snacks:"Snack",sweet:"Dessert",flavour:"Flavour",out:"Eating out"};
 function renderPantry(){
   const have=pantryHave(), res=pantryMatches(), ready=res.filter(x=>!x.miss.length), near=res.filter(x=>x.miss.length);
   const chips=PANTRY.map(([g,items])=>`<div class="xs mu pg">${g}</div><div class="pchips">${items.map(([k,l])=>`<button class="pchip ${have.has(k)?"on":""}" onclick="togglePantry('${k}')" aria-pressed="${have.has(k)}">${have.has(k)?"✓ ":""}${l}</button>`).join("")}</div>`).join("");
@@ -1977,25 +2108,121 @@ function renderPantry(){
 }
 
 /* ---------- eat ---------- */
-let eatTab="breakfast", eatOpen=null;
-function mealCard(m,cat,key,extra){
-  const {day}=nowParts(), r=dayRec(day), open=eatOpen===key, isOut=cat==="out";
+let eatTab="today", eatOpen=null, eatQ="", eatMood="";
+/* picture for each meal: first match wins, name first, then what's in it */
+const ICONS=[[/taco|fajita|enchilada|tortilla|rancheros/,"🌮"],[/burrito|wrap|quesadilla|kebab|pita\b|flatbread|roll-up/,"🌯"],[/burger|maccas|hungry jack/,"🍔"],[/sausage/,"🌭"],[/^tofu and/,"🥡"],[/subway/,"🥪"],[/mexican rest/,"🌮"],[/thai take/,"🍜"],[/bbq at/,"🔥"],[/pizza/,"🍕"],[/prawn|seafood|mussel|laksa|tom yum/,"🍤"],[/sushi|poke|japanese/,"🍣"],[/ramen|noodle|pho|pad thai|vietnamese/,"🍜"],[/salmon|barra|snapper|fish|tuna/,"🐟"],[/spaghetti|pasta|linguine|lasagne|gnocchi|italian/,"🍝"],[/curry|vindaloo|rendang|massaman|dal\b|indian|tandoori/,"🍛"],[/soup|stew|minestrone|beef chilli$|miso soup/,"🍲"],[/smoothie|shake|lassi/,"🥤"],[/coffee|affogato|tiramisu|café/,"☕"],[/hot chocolate/,"🍫"],[/pancake|french toast/,"🥞"],[/cheesecake|carrot cake|mug cake|pavlova/,"🍰"],[/chocolate|choc |cherry ripe|protein ball|protein bar/,"🍫"],[/popcorn/,"🍿"],[/sandwich|toastie|melt|banh mi|bakery|roll\b/,"🥪"],[/salad$|salad,|roast chook salad|lettuce cups|greek or|san choy/,"🥗"],[/lamb|kofta|moussaka/,"🍖"],[/steak|beef|kangaroo|meatball|rissole|bulgogi|bibimbap|korean/,"🥩"],[/chicken|chook|turkey|kfc|nando|rooster/,"🍗"],[/pork|ham\b|bacon|san choy|yum cha|chinese/,"🥓"],[/omelette|egg|shakshuka|frittata|scramble/,"🍳"],[/oats|porridge|bircher|\bweet-|chia/,"🥣"],[/yoghurt|berr/,"🫐"],[/toast|crispbread|cracker/,"🍞"],[/banana/,"🍌"],[/apple/,"🍎"],[/pear/,"🍐"],[/mango/,"🥭"],[/pineapple/,"🍍"],[/watermelon/,"🍉"],[/grape/,"🍇"],[/mandarin/,"🍊"],[/corn/,"🌽"],[/potato|chips/,"🥔"],[/eggplant/,"🍆"],[/cucumber|pickle|zucchini/,"🥒"],[/carrot|hummus/,"🥕"],[/tomato|caprese/,"🍅"],[/capsicum/,"🫑"],[/cheese|haloumi|feta|ricotta|babybel/,"🧀"],[/nut|almond/,"🥜"],[/christmas/,"🎄"],[/pub|drinks|bistro/,"🍺"],[/golf/,"⛳"],[/airport|hotel/,"✈️"]];
+const CATICON={breakfast:"🍳",lunch:"🥗",dinner:"🍽️",snacks:"🥜",out:"🍴",sweet:"🍨",flavour:"🌶️"};
+function mealIcon(m,cat){ if(cat==="flavour") return m.t.includes("Spicy")?"🌶️":"🌿"; const n=m.n.toLowerCase(), h=ICONS.find(([re])=>re.test(n)); return h?h[1]:CATICON[cat] }
+const MEAT=/chicken|chook|beef|steak|rump|sirloin|mince|lamb|pork|ham\b|bacon|chorizo|sausage|turkey|kangaroo|salmon|tuna|fish|prawn|barra|snapper|ling\b|mussel|oyster|anchov|shrimp|stock|worcestershire|jerky|chuck|brisket|salami|prosciutto/;
+const allTxt=m=>m._x ||= [m.n,m.d,...m.ing,...m.t].join(" ").toLowerCase();
+const quickM=m=>m.t.some(x=>{ const k=/^(\d+) min$/.exec(x); return (k&&+k[1]<=15)||x==="No cook"||x==="Quick" });
+const MOODS=[
+  ["saved","❤️ Saved",m=>(S.favs||[]).includes(m.n)],
+  ["quick","⚡ Quick",quickM],
+  ["protein","💪 Big protein",(m,c)=>m.p>=({snacks:15,sweet:17,breakfast:28}[c]||40)],
+  ["spicy","🌶️ Spicy",m=>m.t.includes("Spicy")||/chilli|sriracha|jalape|gochujang|harissa|cajun|hot sauce|chipotle|laksa|vindaloo/.test([m.n,...m.ing].join(" ").toLowerCase())],
+  ["asian","🥢 Asian",m=>m.t.includes("Asian")||/soy|fish sauce|hoisin|teriyaki|oyster sauce|\bmiso|nori|kimchi|laksa|thai/.test(allTxt(m))],
+  ["mex","🌮 Mexican",m=>m.t.includes("Mexican")||/tortilla|taco|burrito|fajita|quesadilla/.test(allTxt(m))],
+  ["med","🫒 Med",m=>m.t.some(x=>x==="Mediterranean"||x==="Middle Eastern")||/souvlaki|greek (salad|chicken)|tzatziki|tabbouleh|hummus|shakshuka|turkish|cacciatore|kofta|caprese|haloumi/.test(allTxt(m))],
+  ["comfort","🍲 Comfort",m=>m.t.includes("Comfort")||/risotto|lasagne|\bpie\b|stew|\bmash\b|bolognese|bake\b|gnocchi|curry|casserole|parmi|toastie|porridge|traybake|soup/.test(m.n.toLowerCase())],
+  ["fake","🥡 Fakeaway",m=>m.t.some(x=>x==="Fakeaway"||x==="Pub at home")],
+  ["grill","🔥 BBQ or air fryer",m=>m.t.some(x=>x==="BBQ"||x==="Air fryer")||/barbecue|air fry/.test(m.how.join(" ").toLowerCase())],
+  ["prep","📦 Prep ahead",m=>m.t.some(x=>["Meal prep","Prep ahead","Batch","Freezes"].includes(x))],
+  ["nomeat","🥬 No meat",m=>!MEAT.test(m.ing.join(" ").toLowerCase().replace(/baby spinach/g,""))&&m.kcal>0],
+  ["xmas","🎄 Christmas",m=>m.t.some(x=>x==="Christmas"||x==="Holidays")]
+];
+const FOODCATS=["breakfast","lunch","dinner","snacks","sweet"], ALLCATS=[...FOODCATS,"flavour","out"];
+/* anything off the menu is graded as the menu, not by scary words like parmi or curry */
+let _menuG=null;
+function menuGrade(txt){ if(!_menuG){ _menuG=new Map(); for(const c of ALLCATS) for(const m of MEALS[c]) _menuG.set(m.n.toLowerCase(), c==="out"?2:1) } return _menuG.get(String(txt||"").trim().toLowerCase()) }
+
+/* ---------- today's menu ---------- */
+/* same picks all day, on every device: the date decides the order, Swap moves along it */
+function dayRand(str){ let h=2166136261; for(const c of str){ h^=c.charCodeAt(0); h=Math.imul(h,16777619) } return ()=>{ h=(h+0x6D2B79F5)|0; let t=Math.imul(h^h>>>15,1|h); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 } }
+const slotCat=s=>s==="snack"?"snacks":s;
+const NOAUTO=["Uses leftovers","Prep ahead","Slow cook","Slow cooker","Batch","Meal prep","Emergency","The test","Damage control","Late fallback"];
+let _pool={};
+function menuPool(slot,day){
+  const k=slot+day; if(_pool[k]) return _pool[k];
+  const cat=slotCat(slot), dow=new Date(day+"T12:00:00").getDay(), md=day.slice(5), xmas=md>="12-20"||md<="01-02";
+  const ate=new Set(); for(let i=1;i<=6;i++) for(const f of (S.days[addDays(day,-i)]||{}).food||[]) ate.add(f.n);
+  const rnd=dayRand(day+slot);
+  const p=MEALS[cat].map((m,i)=>({m,i,cat,r:rnd()})).filter(({m})=>m.kcal && !/leftover/i.test(m.n) && !ate.has(m.n) && !m.t.some(x=>NOAUTO.includes(x)) && (dow===0||dow===6||!m.t.includes("Weekend")) && (xmas||!m.t.includes("Christmas"))).sort((a,b)=>a.r-b.r);
+  return _pool[k]=p;
+}
+function menuState(){ const {day}=nowParts(); return S.menu&&S.menu.day===day?S.menu:{day,n:{},pin:{}} }
+function menuFind(n){ for(const cat of ALLCATS){ const i=MEALS[cat].findIndex(m=>m.n===n); if(i>=0) return {m:MEALS[cat][i],i,cat} } return null }
+function menuPick(slot){
+  const {day}=nowParts(), st=menuState(), pin=st.pin[slot]&&menuFind(st.pin[slot]); if(pin) return pin;
+  if(slot==="lunch" && day.endsWith("12-25") && !st.n.lunch) return menuFind("Christmas lunch");
+  const p=menuPool(slot,day); let at=st.n[slot]||0;
+  // dinner shouldn't be lunch again
+  if(slot==="dinner" && !at){ const l=menuPick("lunch"); at=Math.max(0,p.findIndex(x=>mealIcon(x.m,x.cat)!==mealIcon(l.m,l.cat))); }
+  return p[at%p.length];
+}
+function menuSwap(slot){ const {day}=nowParts(), st=menuState(), p=menuPool(slot,day), cur=menuPick(slot); delete st.pin[slot]; const at=p.findIndex(x=>x.m===cur.m); st.n[slot]=((at<0?(st.n[slot]||0):at)+1)%p.length||p.length; S.menu=st; eatOpen=null; save(); renderEat() }
+function menuShuffle(){ const {day}=nowParts(), r=dayRec(day); for(const [s] of MEAL_SLOTS) if(!r.done[s]) menuSwap(s); buzz() }
+function menuPin(cat,i){
+  const m=MEALS[cat][i], slot=cat==="snacks"||cat==="sweet"?"snack":cat==="out"?(slotNow()==="snack"?"dinner":slotNow()):cat, st=menuState();
+  st.pin[slot]=m.n; S.menu=st; save(); toast(`${m.n}. It's on today's menu, so now you have to ${cat==="out"?"order it like that":"actually make it"}.`,"good"); eatGo("today"); scrollTo(0,0); buzz();
+}
+function renderMenu(){
+  const {day}=nowParts(), r=dayRec(day), P=MEAL_SLOTS.map(([s,l])=>[s,l,menuPick(s)]), prot=P.reduce((a,x)=>a+(x[2].m.p||0),0), eaten=s=>s!=="snack"&&r.done[s];
+  document.getElementById("eatList").innerHTML=`<div class="row between"><div><div class="h2 disp" style="margin:0">Today's menu</div><div class="sm mu">About ${prot}g protein across the day</div></div><button class="btn sm" style="flex:none" onclick="menuShuffle()">🎲 Shuffle</button></div>`
+    + P.map(([s,l,x])=>{ const f=eaten(s)&&(r.food||[]).filter(f=>f.slot===s).at(-1);
+      if(eaten(s)) return `<div class="slotl"><span class="xs mu">${l}</span></div><div class="meal"><div class="row"><span class="mico">✅</span><span class="grow"><b>${esc(f?f.n:l+" logged")}</b><div class="tmeta">Eaten. That one's done.</div></span></div></div>`;
+      return `<div class="slotl"><span class="xs mu">${l}</span><button class="btn sm" style="padding:7px 12px" onclick="menuSwap('${s}')" aria-label="Swap ${l.toLowerCase()}">↻ Swap</button></div>`+mealCard(x.m,x.cat,`${x.cat}:${x.i}`,"",s) }).join("")
+    + `<div style="margin-top:18px"><div class="card"><div class="xs mu" style="margin-bottom:10px">The plate rule. Every meal.</div><div class="plate"><div><b>✋ Protein</b>1 palm</div><div><b>✊✊ Veg</b>2 fists</div><div><b>✊ Carbs</b>1 fist</div><div><b>👍 Fat</b>1 thumb</div></div></div></div>`;
+}
+
+/* ---------- eat ---------- */
+function mealCard(m,cat,key,extra,slot){
+  const {day}=nowParts(), r=dayRec(day), open=eatOpen===key, isOut=cat==="out", isFl=cat==="flavour", i=+key.split(":")[1], fav=(S.favs||[]).includes(m.n);
   const canLog=["breakfast","lunch","dinner"].includes(cat);
-  const mac=[m.p?`${m.p}g protein`:"",m.kcal?`about ${m.kcal} cal`:""].filter(Boolean).join(" · ");
-  return `<div class="meal ${open?"open":""}"><button class="mhead" onclick="eatOpen=${open?"null":`'${key}'`};renderEat()" aria-expanded="${open}"><span><b>${m.n}</b><span class="how">${m.d}</span></span><span class="chev">${open?"−":"+"}</span></button>
-    ${open?`<div class="recipe"><div class="xs mu rh">${isOut?"Order":"You need"}</div><ul>${m.ing.map(x=>`<li>${x}</li>`).join("")}</ul><div class="xs mu rh">${isOut?"How to play it":"How to make it"}</div><ol>${m.how.map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}
-    <div class="row between" style="margin-top:8px;gap:8px;align-items:flex-end"><div style="display:flex;flex-wrap:wrap;gap:4px 0">${extra||""}${mac?`<span class="pill hot">${mac}</span>`:""}${m.t.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${canLog?(r.done[cat]?`<span class="tag ok">Logged</span>`:`<button class="btn sm fire" style="flex:none" onclick="logMeal('${cat}')">Log it</button>`):""}</div></div>`;
+  const mac=isFl?`about ${m.kcal} cal a serve`:[m.p?`${m.p}g protein`:"",m.kcal?`about ${m.kcal} cal`:""].filter(Boolean).join(" · ");
+  const log=isFl?"":canLog&&r.done[cat]?`<span class="tag ok">Logged</span>`:isOut?`<button class="btn sm fire" style="flex:none" onclick="logOut(${i}${slot?`,'${slot}'`:""})">Log it</button>`:`<button class="btn sm fire" style="flex:none" onclick="logMeal('${cat}',${i})">Log it</button>`;
+  return `<div class="meal ${open?"open":""}" id="m-${cat}-${i}"><div class="mtop"><button class="mhead" onclick="eatOpen=${open?"null":`'${key}'`};renderEat()" aria-expanded="${open}"><span class="mico">${mealIcon(m,cat)}</span><span class="mtx"><b>${m.n}</b><span class="how">${m.d}</span></span></button><button class="fav ${fav?"on":""}" onclick="favMeal('${cat}',${i})" aria-label="${fav?"Unsave":"Save"} ${m.n.replace(/"/g,"")}" aria-pressed="${fav}">${fav?"♥":"♡"}</button></div>
+    ${open?`<div class="recipe"><div class="xs mu rh">${isOut?"Order":"You need"}</div><ul>${m.ing.map(x=>`<li>${x}</li>`).join("")}</ul><div class="xs mu rh">${isOut?"How to play it":"How to make it"}</div><ol>${m.how.map(x=>`<li>${x}</li>`).join("")}</ol>${slot||isFl?"":`<div class="mact"><button class="btn sm" onclick="menuPin('${cat}',${i})">📌 Put it on today's menu</button></div>`}</div>`:""}
+    <div class="row between" style="margin-top:8px;gap:8px;align-items:flex-end"><div style="display:flex;flex-wrap:wrap;gap:4px 0">${extra||""}${mac?`<span class="pill hot">${mac}</span>`:""}${m.t.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${log}</div></div>`;
+}
+function favMeal(cat,i){ const n=MEALS[cat][i].n, f=new Set(S.favs||[]); f.has(n)?f.delete(n):f.add(n); S.favs=[...f]; save(); renderEat(); buzz() }
+/* what the list is showing right now, after search and mood */
+function eatHits(noMood){
+  const words=eatQ.toLowerCase().split(/\s+/).filter(Boolean), mood=!noMood&&MOODS.find(x=>x[0]===eatMood), cats=words.length||eatTab==="today"?ALLCATS:[eatTab], out=[];
+  for(const cat of cats) (MEALS[cat]||[]).forEach((m,i)=>{ if(words.every(w=>allTxt(m).includes(w)) && (!mood||mood[2](m,cat))) out.push({m,i,cat}) });
+  // name matches first
+  return words.length?out.sort((a,b)=>words.every(w=>b.m.n.toLowerCase().includes(w))-words.every(w=>a.m.n.toLowerCase().includes(w))):out;
+}
+function eatFind(v){ eatQ=v.trim(); eatOpen=null; renderEat() }
+function setMood(k){ eatMood=eatMood===k?"":k; eatOpen=null; renderEat() }
+function eatGo(k){ eatTab=k; eatOpen=null; eatQ=""; eatMood=""; document.getElementById("eatQ").value=""; renderEat(); document.getElementById("eatMoods").scrollLeft=0; if(k==="today") document.getElementById("eatSeg").scrollLeft=0 }
+function surprise(){
+  let h=eatHits(); if(eatTab==="today"&&!eatQ&&!eatMood) h=h.filter(x=>x.cat===slotCat(slotNow())&&x.m.kcal);
+  h=h.filter(x=>`${x.cat}:${x.i}`!==eatOpen); if(!h.length){ toast("Nothing left to pick from. Loosen up the search.","fire"); return }
+  const x=pick(h); if(eatTab==="today"&&!eatQ&&!eatMood) eatTab=x.cat;
+  eatOpen=`${x.cat}:${x.i}`; renderEat(); buzz();
+  const el=document.getElementById(`m-${x.cat}-${x.i}`); if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:"smooth"});
 }
 function renderEat(){
-  const tabs=[["pantry","🧺 What I've got"],["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snacks","Snacks"],["out","Eating out"],["swaps","Swaps"]];
-  const cnt=k=>k==="swaps"?SWAPS.length:k==="pantry"?((S.pantry||[]).length?pantryMatches().filter(x=>!x.miss.length).length:""):MEALS[k].length;
-  document.getElementById("eatSeg").innerHTML = tabs.map(([k,l])=>`<button class="${k===eatTab?"on":""}" onclick="eatTab='${k}';eatOpen=null;renderEat()">${l} <span class="cnt">${cnt(k)}</span></button>`).join("");
-  if(eatTab==="pantry"){ renderPantry(); return }
-  if(eatTab==="swaps"){ const su=slipUps(30); document.getElementById("eatList").innerHTML = (su.length?`<div class="card" style="margin:0 0 14px"><div class="h2 disp" style="margin:0 0 4px;font-size:17px">Your usual slip-ups</div><p class="sm mu" style="margin:0 0 10px">Built from what you've logged in the last 30 days. These are the ones that keep getting you.</p>${su.map(x=>`<div class="swap"><s>${esc(x.n)}${x.c>1?` ×${x.c}`:""}</s><span>➜</span><b>${esc(betterFor(x.n)||"Use the plate rule: palm of protein, two fists of veg, a fist of carbs. Or cook one from the plan.")}</b></div>`).join("")}</div>`:`<p class="sm mu" style="margin:0 0 10px">Log what you actually eat and your own slip-ups show up here with better options.</p>`) + `<p class="sm mu" style="margin:0 0 10px">Left is what you want. Right is what you have instead.</p>`+SWAPS.map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join(""); return }
-  const intro = eatTab==="out" ? `<p class="sm mu" style="margin:0 0 10px">You'll eat out sometimes. Here's what to order so it doesn't undo the week.</p>` : eatTab==="snacks" ? `<p class="sm mu" style="margin:0 0 10px">Only if you're actually hungry. Bored doesn't count.</p>` : "";
-  document.getElementById("eatList").innerHTML = intro + MEALS[eatTab].map((m,i)=>mealCard(m,eatTab,`${eatTab}:${i}`)).join("");
+  const tabs=[["today","🗓️ Today"],["pantry","🧺 What I've got"],["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snacks","Snacks"],["sweet","Dessert"],["flavour","Flavour"],["out","Eating out"],["swaps","Swaps"]];
+  const cnt=k=>k==="today"?"":k==="swaps"?SWAPS.length:k==="pantry"?((S.pantry||[]).length?pantryMatches().filter(x=>!x.miss.length).length:""):MEALS[k].length;
+  document.getElementById("eatSeg").innerHTML = tabs.map(([k,l])=>`<button class="${k===eatTab&&!eatQ?"on":""}" onclick="eatGo('${k}')">${l} <span class="cnt">${cnt(k)}</span></button>`).join("");
+  const plain=!eatQ&&["pantry","swaps"].includes(eatTab), pool=plain?[]:eatHits(true);
+  document.getElementById("eatTools").style.display=plain?"none":"";
+  const moods=eatTab==="flavour"&&!eatQ?[]:MOODS.map(([k,l,f])=>[k,l,pool.filter(x=>f(x.m,x.cat)).length]).filter(x=>x[2]||x[0]===eatMood);
+  document.getElementById("eatMoods").innerHTML=moods.map(([k,l,n])=>`<button class="${eatMood===k?"on":""}" aria-pressed="${eatMood===k}" onclick="setMood('${k}')">${l} <span class="cnt">${n}</span></button>`).join("");
+  document.getElementById("eatMoods").style.display=moods.length?"":"none";
+  if(!eatQ&&!eatMood&&eatTab==="today"){ renderMenu(); return }
+  if(!eatQ&&eatTab==="pantry"){ renderPantry(); return }
+  if(!eatQ&&eatTab==="swaps"){ const su=slipUps(30); document.getElementById("eatList").innerHTML = (su.length?`<div class="card" style="margin:0 0 14px"><div class="h2 disp" style="margin:0 0 4px;font-size:17px">Your usual slip-ups</div><p class="sm mu" style="margin:0 0 10px">Built from what you've logged in the last 30 days. These are the ones that keep getting you.</p>${su.map(x=>`<div class="swap"><s>${esc(x.n)}${x.c>1?` ×${x.c}`:""}</s><span>➜</span><b>${esc(betterFor(x.n)||"Use the plate rule: palm of protein, two fists of veg, a fist of carbs. Or cook one from the plan.")}</b></div>`).join("")}</div>`:`<p class="sm mu" style="margin:0 0 10px">Log what you actually eat and your own slip-ups show up here with better options.</p>`) + `<p class="sm mu" style="margin:0 0 10px">Left is what you want. Right is what you have instead.</p>`+SWAPS.map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join(""); return }
+  const intro = eatQ||eatMood ? "" : {out:"You'll eat out sometimes. Here's what to order so it doesn't undo the week.",snacks:"Only if you're actually hungry. Bored doesn't count.",sweet:"Real dessert, sensible size. One serve, then the kitchen's closed.",flavour:"Plain chicken is why people quit. Make one of these on Sunday and nothing tastes boring all week."}[eatTab];
+  const h=eatHits(), many=eatQ||eatTab==="today";
+  document.getElementById("eatList").innerHTML = (intro?`<p class="sm mu" style="margin:0 0 10px">${intro}</p>`:"") + (many?`<p class="sm mu" style="margin:0 0 10px">${h.length} on the menu${h.length>60?". Showing the first 60":""}.</p>`:"")
+    + (h.length?h.slice(0,many?60:999).map(x=>mealCard(x.m,x.cat,`${x.cat}:${x.i}`,many?`<span class="pill">${CAT_LABEL[x.cat]}</span>`:"")).join(""):`<div class="card"><b>Nothing matches that.</b><p class="sm mu" style="margin:6px 0 0">Try one word, like prawns or noodles, or turn off a filter.</p></div>`);
 }
-function logMeal(k){ const {day}=nowParts(), r=dayRec(day); r.done[k]=Date.now(); (r.food ||= []).push({id:"f"+Date.now().toString(36), slot:k, n:`Clean ${k} from the menu`, g:1, at:Date.now()}); save(); toast(fill(fresh(ROASTS.done),{task:S.settings.tasks.find(t=>t.id===k).label}),"good"); renderEat(); buzz() }
+function logMeal(k,i){ const {day}=nowParts(), r=dayRec(day), m=MEALS[k][i], slot=k==="snacks"||k==="sweet"?"snack":k, was=dayWon(day); if(slot!=="snack") r.done[slot]=Date.now(); (r.food ||= []).push({id:"f"+Date.now().toString(36), slot, n:m.n, g:1, at:Date.now()}); save(); if(!was&&dayWon(day)) wonToast(); else toast(fill(fresh([...ROASTS.food.clean,...ROASTS.done]),{task:m.n,food:m.n}),"good"); renderEat(); buzz() }
+function logOut(i,slot){ openFood(slot); ff.txt=MEALS.out[i].n; ff.g=2; ff.auto=true; renderFood() }
+
 
 /* ---------- craving ---------- */
 let craveT, craveEnd;
@@ -2004,7 +2231,7 @@ function openCrave(){
   const lvl=Math.min(5, Math.max(1, r.urges + (r.caves||0)), S.settings.maxHeat);
   document.getElementById("craveTier").textContent = `Craving #${r.urges} today · ${ROASTS.tiers[lvl-1]}`;
   document.getElementById("craveRoast").textContent = fresh(ROASTS.snack[lvl]);
-  document.getElementById("craveSwaps").innerHTML = SWAPS.slice(0,4).map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join("");
+  document.getElementById("craveSwaps").innerHTML = [...SWAPS].sort(()=>Math.random()-.5).slice(0,4).map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join("");
   craveEnd = Date.now()+600000; clearInterval(craveT);
   const arc=document.getElementById("ringArc");
   const tk=()=>{ const left=Math.max(0,craveEnd-Date.now()), s=Math.ceil(left/1000); document.getElementById("ringT").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; arc.style.strokeDashoffset = 527.8*(1-left/600000); if(!left){ clearInterval(craveT); document.getElementById("ringT").textContent="0:00"; buzz() } };
@@ -2309,7 +2536,7 @@ async function pullCloud(){
   const {data:row,error}=await sb.from("roasted_users").select("data,import_key,health").eq("user_id",user.id).maybeSingle();
   if(error){ setSync("err"); return }
   HEALTH=row?.health||{};
-  if(row && row.data && Object.keys(row.data).length){ S=mergeState(S,row.data); seenKeys=keysNow(); try{ localStorage.setItem(K,JSON.stringify(S)) }catch(e){} }
+  if(row && row.data && Object.keys(row.data).length){ S=mergeState(S,row.data); _pool={}; seenKeys=keysNow(); try{ localStorage.setItem(K,JSON.stringify(S)) }catch(e){} }
   importKey=row?.import_key||null;
   await pushCloud();
   if(!importKey){ const r=await sb.from("roasted_users").select("import_key").eq("user_id",user.id).maybeSingle(); importKey=r.data?.import_key||null }
