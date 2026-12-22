@@ -168,6 +168,17 @@ nav svg{width:24px;height:24px;stroke:var(--mu2);fill:none;stroke-width:2;stroke
 .plate b{display:block;color:var(--tx);font-size:13px}
 .meal{padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);margin-bottom:8px}
 .meal .how{font-size:13px;color:var(--mu);margin:6px 0 10px}
+.wiz{min-height:88dvh;display:flex;flex-direction:column}
+#wizBody{flex:1;display:flex;flex-direction:column}
+.wbar{display:flex;gap:5px;margin:2px 0 18px}.wbar i{flex:1;height:5px;border-radius:9px;background:var(--s2)}.wbar i.on{background:var(--grad)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wopt{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;min-height:54px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-weight:700;font-size:13.5px;line-height:1.25}.wopt span{font-size:21px}
+.wrow{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line);margin-bottom:8px}.wrow b{display:block;font-size:15px}.wrow span{font-size:13px;color:var(--mu)}
+.wopt.on,.wrow.on,.wdays .on{border-color:var(--amber);background:rgba(255,159,26,.14)}
+.wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.wdays button{padding:13px 0;border-radius:12px;background:var(--s2);border:1px solid var(--line);font-size:12px;font-weight:800}
+.wheard{margin-top:10px;padding:12px;border-radius:14px;background:rgba(47,210,122,.1);border:1px solid rgba(47,210,122,.35);font-size:13.5px;line-height:1.45}
+.wsum{display:grid;gap:8px}.wsum div{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:var(--s2)}.wsum span{font-size:19px;line-height:1.2}.wsum p{margin:0;font-size:14px;line-height:1.4}
+.wnav{display:flex;gap:8px;position:sticky;bottom:calc(-1*var(--safe-b) - 18px);background:linear-gradient(transparent,var(--s1) 22%);padding:22px 0 calc(var(--safe-b) + 14px);margin-top:auto}.wnav .btn:not(.fire){flex:0 0 32%}
 .mtop{display:flex;align-items:flex-start;gap:4px}
 .mico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;font-size:23px}
 .mhead .mtx{flex:1;min-width:0}
@@ -388,8 +399,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
   <p class="mu sm" style="margin:0 0 14px" id="trainSub"></p>
   <div id="week" style="margin-bottom:12px"></div>
   <div id="session"></div>
+  <button class="btn" style="margin-bottom:12px" onclick="openWiz()">🛠️ Change my setup</button>
   <div class="card">
-    <div class="row between"><div class="h2 disp" style="margin:0">Bench log</div><span class="sm mu" id="benchBest"></span></div>
+    <div class="row between"><div class="h2 disp" style="margin:0" id="benchTtl">Bench log</div><span class="sm mu" id="benchBest"></span></div>
     <div id="benchChart"></div>
   </div>
 </section>
@@ -428,6 +440,10 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
   <div class="card">
     <div class="row between"><div class="h2 disp" style="margin:0">Account</div><span class="sync" id="syncChip">Not signed in</span></div>
     <div id="acctBox" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <div class="row between"><div class="h2 disp" style="margin:0">Your setup</div><button class="btn sm" onclick="openWiz()">Change it</button></div>
+    <div id="setupBox" style="margin-top:12px"></div>
   </div>
   <div class="card">
     <div class="row between"><div class="h2 disp" style="margin:0">Starting point</div><button class="btn sm" onclick="openSetup()">Edit</button></div>
@@ -508,7 +524,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.5</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.6</p>
 </section>
 </main>
 
@@ -577,15 +593,16 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
       <div><span>⚖️</span>Weigh-ins, check-ins and a goal tracker that never forgets</div>
       <div><span>📲</span>Push notifications that follow you around all day</div>
     </div>
+    <button class="btn fire" onclick="skipAuth()">I'm new. Set me up</button>
+    <p class="sm mu" style="text-align:center;margin:10px 0 18px">Six quick questions, then it's built around you. Saves on this phone. Adults only, it swears.</p>
     <div class="card" id="authBox">
-      <div class="h2 disp">Sign in</div>
+      <div class="h2 disp">Already got a login?</div>
       <p class="sm mu" style="margin:-4px 0 12px">Same email and password as Captain Contract. Your data saves online and follows you to any phone.</p>
       <div class="field"><label>Email</label><input type="email" id="auEmail" autocomplete="username" placeholder="you@email.com"></div>
       <div class="field"><label>Password</label><input type="password" id="auPass" autocomplete="current-password" placeholder="Password"></div>
-      <button class="btn fire" id="auGo" onclick="signIn()">Sign in</button>
+      <button class="btn" id="auGo" onclick="signIn()">Sign in</button>
       <button class="linkbtn" onclick="forgotPass()">Forgot password?</button>
     </div>
-    <button class="linkbtn" onclick="skipAuth()">Skip for now, keep it on this phone only</button>
   </div>
 </div>
 
@@ -599,6 +616,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
   </div>
 </div>
 
+<!-- LIFE SETUP -->
+<div class="modal" id="mWiz"><div class="sheet wiz"><div id="wizBody"></div></div></div>
+
 <!-- SETUP MODAL -->
 <div class="modal" id="mSetup" onclick="if(event.target===this&&S.profile)closeM('mSetup')">
   <div class="sheet">
@@ -608,7 +628,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="sec">The numbers</div>
     <div class="grid2">
       <div class="field"><label>Starting weight (kg)</label><input type="number" inputmode="decimal" step="0.1" id="suKg" placeholder="e.g. 112"></div>
-      <div class="field"><label>Goal weight (kg)</label><input type="number" inputmode="decimal" step="0.1" id="suGoal" placeholder="e.g. 95"></div>
+      <div class="field"><label id="suGoalL">Goal weight (kg)</label><input type="number" inputmode="decimal" step="0.1" id="suGoal" placeholder="e.g. 95"></div>
     </div>
     <div class="grid2">
       <div class="field"><label>Waist (cm, at belly button)</label><input type="number" inputmode="decimal" step="0.5" id="suWaist" placeholder="optional"></div>
@@ -670,7 +690,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
 const ROASTS = {"tiers":["Warm Up","Pulled Up","Off The Leash","No Mercy","Kill Tony Mode"],"overdue":{"1":["{task} is due. Not urgent. Just your entire personality riding on it, and that thing's already on thin ice.","Friendly reminder about {task}. Enjoy friendly. Friendly has the life span of a donut near you.","{task} o'clock. You set this time yourself. Past you believed in you. Past you is a fucking idiot.","Hey, big man. {task}. I'm asking nicely, which I hate, so take the deal.","{task} is on. Do it now and I go away. Wait and I start talking about your body.","{task}. You've done harder things hungover. You've done harder things getting out of that couch.","Not to be dramatic, but {task} is due and the only guy on shift is you. We're all fucked.","{task}. Quick one. Takes less time than you spend choosing a show to fall asleep in front of.","{task} is up. This is the easy version of me. You won't like the guy who takes over in half an hour.","{task}. You don't need motivation. You need to stand up. I know, I know, it's a whole production."],"2":["{task}, {late} late. What's the plan here, wait it out until it expires like your gym memberships?","\"I'll do it in a minute.\" That was {late} ago. Your minutes are longer than your golf rounds, and just as ugly.","{late} late on {task}. You'd write somebody up for this. Then you'd eat lunch over the paperwork.","{task} is {late} overdue and you're still doing whatever this is. It looks like nothing. You're even half-assing nothing.","{late} on {task}. Glaciers have a better work ethic, and they're losing weight.","You answer an on-call phone 24/7 and can't answer one alarm about {task}? {late}. Pick up, dumbass.","{task}, {late} late. This is where you say 'after this.' There's always an 'after this,' and it's always a snack.","{late} late. {task} is sitting there like a card you swore you'd list on eBay. Mint condition. Never been touched.","{task}. {late} late. You're not busy, you're buffering. Big file, I get it.","{late} on {task} and the excuse is getting creative. If you trained like you lie, you'd have abs."],"3":["{late} late on {task}. You're not procrastinating, you've turned pro. Finally a sport for your build.","\"I deserve a rest.\" From what, you lazy shit? {task} is {late} late and your hardest lift today was a fork.","{task}, {late} overdue. You're losing an argument to furniture, and the couch hasn't said a fucking word.","{late} on {task}. You've got the follow-through of a wet fart.","Proud of you. {late} without doing {task}. Real discipline. Shame it's all in your ass.","{late} late. You'll chase a ball you hit like shit for 18 holes, but {task} is where you draw the line?","{task}. {late}. That excuse is weaker than your push-ups, and I've seen your push-ups.","{late} on {task}, you lazy prick. Get up before your ass and the cushion need a lawyer to separate.","One job. {task}. {late} late. A Roomba does more laps than you, and it eats less off the floor.","{late} overdue. {task} isn't on your to-do list anymore, it's on your list of people you've let down."],"4":["{late} late on {task}. You said this year was different. This year is wearing last year's pants, and they're screaming.","\"Tomorrow I'll go hard.\" Tomorrow-you is a fat fuck too, he just hasn't disappointed me yet. {task}, {late} late.","{task}, {late} overdue. Your willpower folds faster than that lawn chair does when you sit in it.","{late} on {task}. You're not tired. Tired people did something. You did fuck all at a steady pace.","Big fella. {late} late on {task}. The fridge light has seen you more than the sun has. You're getting a tan off the cheese drawer.","{late}. If dodging {task} burned calories you'd have a jawline. You've got a neck with a face drawn on it.","{task}, {late} late. Every hour you sit there is a vote for the fat guy in the photos. He's winning in a landslide.","{late} late on {task}. You've got the ambition of a Great Dane and the energy of a dead one. Move.","{late} late. I'm out of polite. {task}, now, you soft, sweaty, excuse-making bastard.","{task}. {late}. Your gut gets to every room a full second before your work ethic."],"5":["{late} late on {task}. You fat, lying bastard. You looked me in the eye and promised. Get up and make it true.","Kill Tony Mode. {late} on {task}. If you were a contestant, the band would've played you off and the crowd would've thanked them.","{late}. You're not a work in progress, you're a crime scene with a snack drawer. {task}, right fucking now.","{task}, {late} late. Your couch has a better body than you, and it's made of foam, crumbs and regret.","{late} overdue. Six months from now: same couch, bigger dent, sadder pants. {task}, you useless fuck. Go.","\"I'll start Monday.\" Monday has a restraining order against you. {task}, {late} late, you fat fraud.","{late} late. You'd fire you. I'd fire you. The fridge would keep you, but only because you're carrying the relationship. {task}.","You absolute buffet of excuses. {late} on {task}. All you can eat, zero fucking protein. Move.","{late}. I've called you everything and you just lie there like it's a massage. {task}, you giant bag of shit. Up.","{task}. {late}. You've got the discipline of a raccoon in a dumpster, except the raccoon gets his steps in."]},"task":{"walk":["It's a walk. Toddlers do it. Drunks do it at 2am with one shoe. You've got two shoes and no dignity. Go.","Your longest walk today was to the fridge, and you stopped halfway to catch your breath.","Shoes on, door open, one foot after the other. It's not a fucking Mensa test.","The sidewalk's scared, but it'll hold. Get out there, you lazy prick.","Your ass needs a change of scenery. Take it around the block. Might need two trips.","Ten minutes in you'll feel better. You always do. Then you forget, because you're a fucking goldfish with thighs."],"workout":["Twenty push-ups. Can't do twenty? Well, that's the whole fucking point, isn't it, tubs.","The bench is collecting dust and you're collecting chins. One of you is about to be a full set.","That bar's not going to press itself, and right now neither the fuck are you.","Your resistance bands are the only thing in this house showing any resistance. You sure as shit don't.","Bench, bands or push-ups. Pick one, you jelly-armed prick, before a stiff breeze picks for you.","Your muscles filed a missing persons report. Under description they wrote 'heavily covered.'"],"meal":["You know exactly what real food looks like. You're just in a long-term relationship with the other stuff.","You're a grown man eating like a 19-year-old at a gas station at 2am. He's got a metabolism. You've got a belt extension.","Real plate, real protein, something green. If it came through a car window, it's not dinner, it's evidence.","Clean meal. Not clean-ish. Clean. 'There was lettuce on it' is not a legal defense, fat boy.","Make something you wouldn't have to hide the wrapper from."],"water":["Drink some water. It's free, it comes out of the wall, and you're somehow getting your ass kicked by it.","Your piss looks like a Jack and Coke. Drink some water, you human raisin.","Half your hunger is thirst, genius. Have a big glass and then see if you still want the chips.","You're 60 percent water and 40 percent bullshit. Top up the right one.","Water. No chewing, no walking, no effort. It was basically invented for you."],"weigh":["Step on the scale, you coward. It knows. The floorboards already told it.","Avoiding the scale doesn't make you lighter. It just makes you fat and a chicken.","Before breakfast, after the toilet, no clothes, no excuses. On you get.","The scale isn't judging you. I am. It's just the witness. Get on it."],"checkin":["Rate your day. And be honest, because you've got the poker face of a guy with chocolate on it.","Thirty seconds for the check-in. Even you can manage thirty seconds.","If you're dodging the check-in, it's because today was dogshit. Log the dogshit.","Check in, dickhead. Hiding a shit day from an app is a new low, even for you."],"weekly":["Sunday photo. Shirt off, same spot, same light. If it hurts to look at, imagine being the camera.","Tape around the gut and a photo. If the tape measure runs out, that's also data.","Photo day. You're not camera shy, you're guilty. Shirt off.","Shirt off, photo, tape measure. Two minutes of honesty a week. You can handle that."]},"snack":{"1":["Hungry, or bored? Glass of water, ten minutes, then decide like an adult.","That's not hunger. That's boredom with a mouth and no supervision. Water first.","You're a grown man negotiating with a bag of chips. And the chips have the better lawyer.","Will this be worth it on the scale tomorrow? You know the answer. Close the cupboard.","You just ate. Your stomach's fine. It's your head that's running on empty, dipshit."],"2":["Back again? Nothing in there changed in ten minutes. Neither did you, that's the whole fucking problem.","Second lap of the kitchen. Congrats, that's your cardio.","You opened the cupboard and stared at it like it owes you money. Walk out.","Stop grazing. You're one bell away from being livestock. Out."],"3":["Third trip. You're getting beat up by a bag of fucking chips. It's mostly air and it's winning.","Close the cupboard. Nothing in there fixes your day. It just adds a chin to it.","Every 'just one' is the exact reason you downloaded this app.","Third time. The pantry's not a therapist and it doesn't take your insurance."],"4":["Fourth trip. You're not snacking, you're grazing like a big sad cow.","Put it back, you human garbage disposal. At least the garbage disposal has an off switch.","You don't need it. You want it. Wanting it is how we got here.","Step away from the snacks. The guy in the mirror is watching, and he needs a wider mirror."],"5":["Five trips. Your stomach isn't a storage unit, you bottomless fucking pit.","Drop it. You're not feeding hunger, you're feeding the guy who takes his shirt off in the dark.","I'm not even mad, I'm impressed. Five trips. Elite athlete, wrong fucking sport.","You'll eat that and feel like shit in twenty minutes. Skip to the end. Don't eat it."]},"caved":["Caved. You folded faster than a lawn chair at a buffet.","That's {caves} today. The snacks are training you now, not the other way round.","Caved again. I'll be bringing this up at 6am. Loudly.","{caves} caves. You've got the self-control of a labrador at a barbecue, and he's got better hips.","Logged. At least you're honest. Honest and full of shit. And chips.","Gutless. Which is ironic, because Jesus, look at it. Logged. Extra lap tomorrow."],"resisted":["Beat it. That's a rep for your head. Look at you being a functioning adult.","Craving killed. I'm proud of you, you fat fuck. Don't make it weird.","Pantry nil, Josh one. First time that pantry's ever seen the back of you.","Walked away from the cupboard. Do that a hundred times and you're a different guy.","Willpower. Didn't even know you stocked it.","Small win. Stack enough of them and they stop being small."],"patrol":["Kitchen's closed. No, it doesn't open for regulars. Lights off, walk away.","Snack patrol. Nothing good has ever come out of a pantry after 8pm. Not once.","Caves today: {caves}. Don't make it a hat trick on the way to bed, you nocturnal hog.","If you're standing in front of the fridge right now, lit up like a fat angel, close it.","You're not hungry, you're bored and it's dark. Water, then bed.","Remote down, kitchen closed. Tomorrow's scale is listening, and it holds a fucking grudge."],"ghost":["Days without opening me. You've quit, haven't you, you gutless prick. Prove me wrong.","Ghosting your own goals now? Typical. Open the app, coward.","You disappeared faster than free donuts in a break room, and I think I know who did both. Get back here.","Radio silence. You're either dead or eating, and you don't look dead. Check in."],"morning":["Morning, big man. {plan} today. Streak's at {streak}. Don't be the fat fuck who kills it before lunch.","Up. {plan} today. Get it done early, before your brain wakes up and starts lawyering.","New day, same big bastard, new chance. {plan} today. Let's make the bastard smaller.","Morning. Weigh in, water, walk. {plan} later. A child could do it. You've got till bedtime.","Rise and grind. Mostly rise. I heard the mattress cheer. {plan} today, streak {streak}.","Morning. The bed did its job holding all that up for eight hours. Your turn. {plan} today."],"done":["{task}, done. Look at that. You're capable. Who knew.","Ticked. Don't get cocky. You're one good deed into a long criminal record.","{task} done. Bare minimum for a functioning adult, so for you, basically the Olympics.","Good. Now do the next one before you go soft again. Softer.","{task}, done. See? It didn't kill you. The stairs might, but this didn't.","Ticked off. Even a broken clock gets it right twice a day."],"alldone":["Every box ticked. That's the guy you said you'd be. Same again tomorrow.","Full day, no excuses, streak's alive. Go to bed proud, you animal."],"grudge":["And don't think I've forgotten about yesterday.","Yesterday was a write-off. Today won't be.","You still owe me for yesterday. Pay it back today.","Yesterday you folded. Today you don't."],"progress":{"first":["First check-in logged. This is your before. Make sure there's an after, or it's just a sad photo of a guy with no shirt and no plan."],"win":["Down {kg} kg. The mirror's starting to owe you an apology.","Actual progress. I had a whole page of fat jokes ready. Rude. Keep going.","Moving the right way. Keep stacking days like this and you'll be buying new jeans for the right reason.","Numbers are dropping. Shut up and keep going. And don't celebrate with a pizza, I know you."],"stall":["{weeks} weeks and the scale hasn't moved. It's not broken. You are.","Same body, different date. Are you just re-uploading the old photo?","Dead flat. Congratulations on maintaining the problem.","Nothing's changing because nothing's changing. Look at your ticks. Then look at the snacks.","Plateau? Bro, you're not on a plateau, you're on a couch.","The scale's not broken. It's just honest, which is more than I can say for your food log.","{weeks} weeks and nothing's moved, except the snacks from the cupboard to your face.","Same photo, same gut, same excuses. Are you trying, or are you just modelling for the before shot?","{weeks} weeks flat. Something you're doing isn't working, and I think you already know what it is. It's the snacks. It's always the snacks."],"back":["Up {kg} kg. Going backwards so hard you should be beeping.","Your pants didn't shrink in the wash, bro. You grew.","You're bulking. By accident. With cookies.","Put the photos side by side and tell me with a straight face you've been trying.","Up {kg} kg. You paid for that with every 'just one' you said this week.","You're not losing weight, you're collecting it.","The scale saw you coming and braced itself.","Up {kg} kg. You're not losing the war, you're catering for the other side.","Heavier than last time. Your scale should be getting hazard pay.","Up {kg} kg. You're going the wrong way so fast you'll lap yourself."]},"pre":["{task} in {mins} minutes. Start getting ready now so you can't pretend you forgot.","Heads up. {task} in {mins}. This is the last polite thing I'll say to your fat face.","{mins} minutes till {task}. Put the snack down and go find your shoes. They're under the gut. Look harder.","{task} in {mins}. Start moving now. We both know you've got the turning circle of a cruise ship.","{mins} minutes. If you're sitting, stand. If you're eating, stop. {task} is coming.","Warning shot: {task} in {mins}. Miss it and I start on the chins, one at a time.","{task} in {mins} minutes. Future you is begging present you. Listen to him for once."],"spot":["Spot check. What are you doing right now? If the answer starts with 'just', get your ass up.","Random inspection. Ten squats. Now. If your knees sound like bubble wrap, that's on you.","Spot check. If your hand is in a bag, take it out, lick it clean like we both know you will, and pick up a dumbbell.","Quick audit: {done} of {total} done. I've seen better numbers on a breathalyzer. Go do one.","When did you last move? If you have to think about it, moss is a real concern.","Spot check. Stand up, suck the gut in, walk one lap of the house. Let it out before you pass out.","Inspection. Drop and give me ten push-ups. Knees are fine. Lying there like a beached fucking whale isn't.","You're {toGo} kg from your goal and you're horizontal. Bold strategy, you magnificent slug.","Spot check. Walk to the mailbox and back. The bar is on the floor and you're still asking for a boost.","You've gone quiet. With toddlers and fat guys, quiet means they're into something. What are you eating?","Spot check. Drink a glass of water and do one job. Two minutes. Go."],"waternag":["Water. It's free, it's right there, and you're treating it like a fucking subpoena.","Big glass of water. Half your 'hunger' is thirst wearing a disguise.","Had actual water today, or just Coke Zero and vibes? Drink.","Water, you sweaty old raisin. One big glass. Then another.","Fish handle two liters a day with no hands and a brain the size of a pea. You're trailing the fish.","Drink some water before you go looking for something to eat. Then see if you still want it."],"midday":{"good":["Midday: on track. Don't get cocky. The afternoon is where you usually fold like a cheap suit on a fat guy.","Half the day gone, nothing late. Shocking. Keep going before you remember who you are.","{done} of {total}, all on time. Somebody check on Josh, he's acting weird."],"bad":["Midday: {done} of {total}. You're behind, which makes sense, because there's a lot of behind.","{done} of {total} by lunch. That's a fail. Get your head out of your ass. I know it's roomy.","Half the day gone, half the jobs ignored. The afternoon won't save you, but getting up might.","{done} of {total}. You're running today like a Denny's at 3am. Loud, sticky, and somebody's crying."],"zero":["Midday report: zero. A houseplant has done more today, and it lives in a pot.","Lunchtime and nothing ticked. Did you even get out of bed, or are you texting from it?","Zero by midday. Not one thing. Even by accident, you'd think. Get up, you useless lump."]},"wrap":{"good":["Every job ticked. That's the guy you said you'd be. Same again tomorrow.","Clean sweep. Don't get used to the praise. I'm back at sunrise.","All done. Go to bed proud, you animal. Then do it again."],"bad":["Today: {done} of {total}. You lost. To a list. That you wrote. Win tomorrow.","Final score: {done} of {total} and {caves} caves. Tomorrow starts at heat two.","You talked like a champion and moved like a mattress. Tomorrow, flip that.","{done} of {total}. If today was a job interview, security would be walking you out.","Half the day dodged. Those jobs will be waiting in the morning, and so will I, and I sleep great.","{done} of {total}. The excuses won. Tomorrow they don't get a seat."]},"weekly":{"down":["Down {kg} kg this week. That's real. Now do it again, and don't celebrate with a pizza.","Down {kg} kg. {toGo} to go. The guy in the mirror's starting to fit in the fucking thing.","Down {kg} kg. Proof it works when you stop being a little bitch about it. Keep stacking.","Down {kg} kg this week. Holy shit. Do it again and I might stop calling you a fat prick. Might."],"up":["Up {kg} kg this week. You had seven days and one job, and you went the other way, you greedy bastard.","Up {kg} kg. That's not water weight. That's Oreo weight. I can hear the crumbs.","Heavier than last Sunday, with {toGo} kg still to go. You're walking the wrong way."],"flat":["Flat. A whole week and nothing to show for it. Congrats on maintaining the problem.","No change. Seven days of effort, or seven days of bullshit? The scale knows.","Same as last week. You're not losing it, you're babysitting it."],"none":["No weigh-ins this week. Hiding from the scale doesn't make you lighter, you gutless prick.","Can't grade your week because you didn't weigh in, coward. That's a fail by default."]},"weighin":{"first":["{kg} kg. That's your line in the sand. Everything from here gets judged against it.","Starting weight logged. No more hiding from the number, big fella."],"down":["Down {kg} kg since last time. {toGo} to go. Don't let it go to your head, or your gut.","Lighter. Look at that, the scale finally has something nice to say.","Down {kg}. That's {lost} kg gone since day one. You're starting to look like you meant it.","{toGo} kg to go. Celebrate with a walk, not a cheeseburger.","Down {kg}. The big bastard's actually doing it. Don't fuck it up today."],"up":["Up {kg} kg. What did you eat last night, a wedding cake?","Heavier than last time. The scale's not broken. You are.","Up {kg}. That's the snacks talking. Tell them to shut up today.","Up again, with {toGo} kg still to go. You're adding to the pile, genius.","Up {kg} kg. Your scale just asked to be moved to a different bathroom."],"same":["Same as last time. 'Holding steady' is just a nice way of saying stuck.","No change. The scale's as bored of your bullshit as I am."],"milestone":["That's {lost} kg gone since you started. That's a real milestone. Don't you dare eat it back.","{lost} kg down from day one. The before photo's starting to look like a guy who ate you."]},"evening":{"good":["Solid day. You're slowly turning into someone I don't have to yell at.","Good score. Remember it, because you'll forget it tomorrow at 3pm.","You ate clean and you moved. Who are you? Keep it up."],"mid":["Average day. You half-assed it, and that's still a hell of a lot of ass. Do better tomorrow.","Three out of five. Not a disaster, not a win, just mediocre. Pick a side.","Middling. Middling gets you a middling gut, and yours is already upper management."],"bad":["Bad day and you know it. That eating score needs chalk around it.","You rated it low because it was shit. Remember this feeling next time the pantry calls.","Garbage day. You ate like a dumpster and moved like one too. Tomorrow, clean."]},"setup":["Starting point locked in. No more pretending you don't know the numbers.","That's your before. From now on everything gets measured against it, and so do you."],"health":{"good":["{steps} steps. Finally. Your Watch is proud, even if your gut isn't yet.","{steps} steps and {kcal} active calories. Look at that, the lazy prick can move.","{steps} steps, goal smashed. Don't celebrate with a pie.","{steps} steps. Walk's ticked off for you. Keep this up and your shoes might even survive."],"mid":["{steps} steps. Half-assed. The goal's {goal}. Go get the other cheek involved.","{steps} of {goal}. You did half the job, like a contractor on a Friday afternoon. Finish it.","{steps} steps. Not nothing, not enough. Close the gap before bed."],"bad":["{steps} steps. A houseplant leans harder than that. Go for a walk.","{steps} steps? Your Watch thinks somebody took it off and left it on a ham. Get up.","{steps} steps. That's not a step count, that's a fucking zip code with digits missing.","{steps} steps all day. You've walked further in your dreams, you lazy prick."],"none":["Health data synced, but no steps came through. Either your phone's broken or you didn't move.","Synced. Now go do something worth tracking."]},"food":{"clean":["{food}. Clean. Who are you and what did you do with the fat guy?","Logged. That's a real meal. Do it again next time and I'll shut up for an hour.","Clean plate. Don't ruin it at 3pm with your whole arm in a bag of chips.","Now that's food. Your gut's confused, but it'll get used to it.","{food}. Real food, real plate. Look at you, eating like somebody might be watching."],"decent":["{food}. Not bad, not great. A solid six out of ten, like your short game.","Decent. The bread's doing a lot of heavy lifting there, but I'll allow it.","Passable. That meal has the same energy as you in a polo shirt. Next one's cleaner.","Fine. Not a win, not a felony. The next meal better be better.","{food}. Middle of the road. Which is where they find most things that shape."],"off":["{food}. Off track and you know it. Points for logging it. Minus points for the noises you probably made.","Off the plan. Nobody held a gun to your head. You ordered that sober, like a psychopath.","Off track. One bad meal doesn't kill the day. Two does. Next one's clean.","Logged it, didn't hide it. Good. Now go for a walk and make the next one count.","That's how a quick bite becomes a second chin. Third, sorry. I lost count around the neck.","{food}. You didn't slip. You took a running start and cannonballed."],"feral":["{food}. Disgusting. Your arteries just filed a class action, and they'll fucking win.","Jesus Christ. That's not a meal, that's a dare.","You ate that like the scale owed you money. Next meal clean, no arguments.","That went straight to the gut, pulled up a lawn chair and cracked a beer.","You greedy fat bastard. Logged. Big glass of water, and get the next one right.","Own it, move on, and don't you dare go back for seconds."],"wrap":["Off-track meals today: {off}. Tomorrow that number's zero.","And {off} off-track meals logged. Don't think I didn't notice.","Plus {off} off-track meals. Honest, but still shit. Clean it up tomorrow."]},"excuse":{"weak":["\"Tired.\" You've been tired since 2009. Moved, and it's in the file, you delicate fucking flower.","\"Can't be bothered.\" Finally, honesty. Still has to happen, just later, and now you get roasted twice.","\"Forgot.\" Your phone screamed at you. Moved. Don't forget again.","That's not a reason, that's a mood. Moved, and the next push is going for the chins.","Weak excuse plus a delay. Two for one. Your record's getting thick.","Tired is what people say after they did something. Moved. Logged."],"fair":["Fair. Moved to {time}. You picked it, so no grace period.","Real reason. {time}. Don't make me come looking for you.","Accepted. {time}. Life happens. Excuses don't.","Noted. {time} it is. Be late to your own reschedule and I'll lose my mind."],"skip":["Fine. Skipped: {why}. It's on the record, and the record doesn't forget.","Skipped: {why}. Legit, so no roast. This time.","Okay, {why}. Skipped. Tomorrow it's back, and so am I."],"weakskip":["Skipped because \"{why}\"? That's not a reason, that's a confession, you soft shit. Logged.","\"{why}\". Somewhere a big guy who actually did it is laughing at you.","Skipped for \"{why}\". Write that on your headstone. Actually, let's not need one yet."]},"couch":{"1":["{idle} without moving. Not judging. I'm lying. I'm judging the hell out of you. Get up.","{idle} on the couch. Your legs called. They'd like to know if they're decorative now.","Couch check. {idle} still. Stand up, stretch, pick a quick win. Five minutes, tops.","{idle} parked. That's not rest, that's marinating. You're gonna be tender as hell.","Hey. {idle}. The couch is great. It'll still be there in ten minutes. Go do something."],"2":["{idle} on the couch. You're not watching TV anymore. The TV is watching you, and it looks worried.","\"Just one more episode.\" That was {idle} ago. Netflix is asking if you're still alive.","{idle} still. Lions lie around 20 hours a day too. Lions also hunt. You hunted a remote, and it was under your own ass.","{idle}. The cushion is filing for divorce, and it's got photos.","{idle} without moving. Google Maps has you down as terrain."],"3":["{idle} on the couch, you lazy fuck. Get up and do something. Anything with a pulse.","{idle} still. You're not a couch potato, you're the whole sack, and it's starting to sprout.","{idle}. You've been horizontal so long your phone switched to landscape. So did your body.","{idle} parked. Plants move more than you, and they're stuck in a fucking pot.","\"I'm just resting my eyes.\" Your eyes have been resting for {idle}. Take your legs for a walk instead."],"4":["{idle}. The remote's lost more weight than you today, and all it did was drop a battery cover.","{idle} still. You're not tired, you're comfortable being a disappointment. Change one of those.","{idle} on that couch. It's not furniture anymore, it's a hostage. It blinked at me twice. Get off it.","{idle}. You've sat there so long the dent has its own dent. Up, you giant sack of nothing.","{idle}. You soft, sitting, crumb-covered bastard. One quick win. That's all I want."],"5":["{idle}. You fat, lazy fuck. Off the couch. Right now. I'm not stopping, and I don't get tired. Unlike some lard-asses.","{idle}. If laziness burned calories you'd be a fucking supermodel. It doesn't, and you look like you ate two. Move.","Kill Tony Mode. {idle} on your ass. Even the dent in the couch is embarrassed to be seen with you.","{idle}. You human beanbag. No spine, full of shit, impossible to get out of. Stand up.","{idle} still. The guy you want to be isn't on that couch. You are. Swap places."]},"wins":["🏋️ 20 squats","💪 10 push-ups, knees are fine","🚶 Walk round the block","🧹 Tidy one room, 10 minutes","🧘 Stretch for 5 minutes","🍽️ Do the dishes properly","🪜 Stairs, up and down 5 times","🌱 15 minutes in the yard","🗑️ Bins out and a lap of the yard","🧺 Hang out or fold a load of washing","🚗 Clean out the car, 10 minutes","🏃 Walk to the shops instead of driving","⏱️ 2 minute plank, broken up is fine","🐕 Walk the dog, or pretend you have one","🦵 30 calf raises while you brush your teeth","🧽 Wipe down the kitchen","🎒 Carry something heavy round the house twice","📦 Sort one cupboard or drawer","🚿 Hose the driveway or wash the car","🔁 Stand up and sit down 15 times"],"couchwin":["Up and moving. See? The couch didn't even notice you left.","Quick win done. One more of those and you're basically an athlete. A slow one.","Look at you, vertical. Feels weird, right? That's called effort.","Done. That's how it works. Small thing, then another small thing. Don't sit straight back down.","Ticked. Your couch is sad. Good.","Off the couch and something got done. Write that on the fridge. Don't open the fridge."],"couchbusy":{"fair":["Fair. I'll leave you alone for {mins} minutes. Then we talk.","Real reason. Back off for {mins}. Don't make me regret it.","Fine. {mins} minutes. The couch timer keeps running though."],"weak":["That's not busy, that's lying down with extra steps. I'll be back in {mins} minutes.","Weak. Logged. You get {mins} minutes and then I get louder.","Nice try. {mins} minutes, then you're doing a quick win whether you like it or not."]},"back":["You're off the clock. {why} is over and {task} has been standing by the door like a dog with a leash.","Time's up. You said {why}. I said fine. Now it's {task}, and I'm done being fine.","And we're back. {why} was cute. {task} is next, so unglue your ass.","I gave you quiet, like a gentleman. {task}. Now. Gentleman's gone home.","{why}: finished. Excuses: also finished. Funny how that works. {task}, go.","Break's over, princess. {task} has been waiting longer than your belt has been begging."]};
 const API = "https://skxiumrqinvpauwkljwn.supabase.co/functions/v1/roasted";
 const VAPID = "BJlMyc0uVr7MdZqcBppcKIvmFs1b9Zi7lf0f39BE9j3ijmEdVkvXHahNZLNIJyR_-mZ1KaS2_aBmYcpg757so9c";
-const TZ = "Australia/Brisbane";
+let TZ = "Australia/Brisbane";
 
 /* ---------- data ---------- */
 const DEFAULT_TASKS = [
@@ -807,7 +827,42 @@ const MEALS = {
     {n:"Apple pie porridge", d:"Hot, thick, cinnamon all through it.", ing:["Half cup rolled oats","1 apple, diced","250ml light milk","1 scoop vanilla protein powder","Cinnamon, pinch of salt"], how:["Soften the apple in a pot with a splash of water and the cinnamon, 3 minutes.","Oats, milk and salt in. Simmer 4 minutes, stirring.","Take it off the heat, wait a minute, then stir the protein through so it doesn't go lumpy."], p:35, kcal:450, t:["10 min","Sweet","Comfort"]},
     {n:"Haloumi, corn and tomato stack", d:"Salty cheese, charred corn, runny yolk.", ing:["40g light haloumi, sliced","1 corn cob, kernels cut off","1 egg","Tomato, rocket, lime","Chilli flakes"], how:["Char the corn in a dry hot pan and tip it out.","Grill the haloumi a minute a side, then fry the egg.","Stack tomato, haloumi, corn, rocket and egg. Lime and chilli over it."], p:22, kcal:350, t:["12 min","Meat-free","Weekend"]},
     {n:"Christmas ham and egg hash", d:"What the leftover ham is actually for.", ing:["80g leg ham, fat trimmed, diced","150g cooked potato, diced","1 egg","Half a capsicum, half an onion","1 tsp wholegrain mustard, parsley"], how:["Crisp the potato in spray oil. Leave it alone so it colours.","Onion, capsicum and ham in for 4 minutes.","Stir the mustard through, make a gap, cook the egg in it. Parsley on top."], p:25, kcal:360, t:["15 min","Christmas","Uses leftovers"]},
-    {n:"Mango and coconut chia jar", d:"Summer in a jar. Make it at night, forget about it.", ing:["3 tbsp chia seeds","150ml light milk, 50ml light coconut milk","100g Greek yoghurt","Half a mango, diced","Lime zest"], how:["Stir the chia, both milks and the yoghurt together. Stir again after 10 minutes.","Fridge overnight.","Mango and lime zest on top."], p:18, kcal:390, t:["Prep ahead","No cook","Summer"]}
+    {n:"Mango and coconut chia jar", d:"Summer in a jar. Make it at night, forget about it.", ing:["3 tbsp chia seeds","150ml light milk, 50ml light coconut milk","100g Greek yoghurt","Half a mango, diced","Lime zest"], how:["Stir the chia, both milks and the yoghurt together. Stir again after 10 minutes.","Fridge overnight.","Mango and lime zest on top."], p:18, kcal:390, t:["Prep ahead","No cook","Summer"]},
+    {n:"Greek omelette", d:"Tomato, spinach and feta. Holiday eggs.", ing:["3 eggs","Tomato, baby spinach, 30g feta, oregano","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:27, kcal:330, t:["10 min","Mediterranean"]},
+    {n:"Mexican omelette", d:"Beans, salsa, jalapeño.", ing:["3 eggs","2 tbsp black beans, 2 tbsp salsa, jalapeño, 20g grated cheese","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:28, kcal:340, t:["10 min","Mexican","Spicy"]},
+    {n:"Ham, leek and mustard omelette", d:"French café, your kitchen.", ing:["3 eggs","50g shaved ham, half a leek softened, 1 tsp Dijon mustard","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:30, kcal:300, t:["10 min","Comfort"]},
+    {n:"Thai prawn omelette", d:"Herbs, chilli, sweet prawns.", ing:["3 eggs","80g cooked prawns, coriander, spring onion, chilli, 1 tsp fish sauce","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:35, kcal:300, t:["10 min","Asian","Spicy"]},
+    {n:"Smoked salmon and dill omelette", d:"Fancy without trying.", ing:["3 eggs","60g smoked salmon, dill, 1 tbsp light cream cheese, lemon","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:33, kcal:340, t:["10 min","Weekend"]},
+    {n:"Chorizo and capsicum omelette", d:"Smoky, a bit greasy, worth it.", ing:["3 eggs","25g chorizo, half a capsicum, parsley","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:27, kcal:360, t:["10 min","Spicy"]},
+    {n:"Roast pumpkin and sage omelette", d:"Good use of last night's roast veg.", ing:["3 eggs","80g roast pumpkin, sage, 20g parmesan","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:26, kcal:330, t:["10 min","Meat-free","Uses leftovers"]},
+    {n:"Pesto chicken omelette", d:"Leftover chicken with somewhere to be.", ing:["3 eggs","60g cooked chicken, 1 tbsp basil pesto, rocket","Salt, pepper, spray oil"], how:["Get the filling hot in the pan first, then tip it onto a plate.","Beat the eggs, pour them into the hot sprayed pan, drag the edges in as they set.","Filling on one half while the top's still soft. Fold it and slide it out."], p:38, kcal:390, t:["10 min","Uses leftovers"]},
+    {n:"Banana bread porridge", d:"Smells like a bakery.", ing:["Half cup rolled oats","250ml light milk","1 scoop vanilla protein powder","1 mashed banana, cinnamon, 1 tbsp chopped walnuts"], how:["Oats, milk and a pinch of salt in a pot. Simmer 4 minutes, stirring.","Take it off the heat for a minute, then stir in the protein powder so it stays smooth.","Everything else on top."], p:30, kcal:470, t:["10 min","Sweet","Comfort"]},
+    {n:"Choc peanut butter porridge", d:"Dessert dressed as breakfast.", ing:["Half cup rolled oats","250ml light milk","1 scoop vanilla protein powder","2 tsp cocoa, 1 tbsp natural peanut butter"], how:["Oats, milk and a pinch of salt in a pot. Simmer 4 minutes, stirring.","Take it off the heat for a minute, then stir in the protein powder so it stays smooth.","Everything else on top."], p:33, kcal:480, t:["10 min","Sweet","Comfort"]},
+    {n:"Blueberry lemon porridge", d:"Bright and fresh.", ing:["Half cup rolled oats","250ml light milk","1 scoop vanilla protein powder","Handful of blueberries, lemon zest, 1 tsp honey"], how:["Oats, milk and a pinch of salt in a pot. Simmer 4 minutes, stirring.","Take it off the heat for a minute, then stir in the protein powder so it stays smooth.","Everything else on top."], p:28, kcal:390, t:["10 min","Sweet","Comfort"]},
+    {n:"Pear and ginger porridge", d:"Cold morning food.", ing:["Half cup rolled oats","250ml light milk","1 scoop vanilla protein powder","1 pear diced, fresh ginger, pinch of nutmeg"], how:["Oats, milk and a pinch of salt in a pot. Simmer 4 minutes, stirring.","Take it off the heat for a minute, then stir in the protein powder so it stays smooth.","Everything else on top."], p:28, kcal:410, t:["10 min","Sweet","Comfort"]},
+    {n:"Raspberry coconut porridge", d:"Pink, sweet, tastes like a slice.", ing:["Half cup rolled oats","250ml light milk","1 scoop vanilla protein powder","Handful of raspberries, 1 tbsp desiccated coconut"], how:["Oats, milk and a pinch of salt in a pot. Simmer 4 minutes, stirring.","Take it off the heat for a minute, then stir in the protein powder so it stays smooth.","Everything else on top."], p:29, kcal:410, t:["10 min","Sweet","Comfort"]},
+    {n:"Mocha overnight oats", d:"Coffee and breakfast in one jar.", ing:["Half cup rolled oats","1 scoop vanilla protein powder","200ml light milk","1 tsp chia seeds","1 shot cold espresso, 2 tsp cocoa"], how:["Stir it all together in a jar.","Lid on, fridge overnight.","Splash of milk in the morning if it's too thick."], p:32, kcal:400, t:["Prep ahead","Sweet","Grab and go"]},
+    {n:"Peanut butter and jam overnight oats", d:"The sandwich, but oats.", ing:["Half cup rolled oats","1 scoop vanilla protein powder","200ml light milk","1 tsp chia seeds","1 tbsp natural peanut butter, crushed raspberries"], how:["Stir it all together in a jar.","Lid on, fridge overnight.","Splash of milk in the morning if it's too thick."], p:35, kcal:470, t:["Prep ahead","Sweet","Grab and go"]},
+    {n:"Apple and cinnamon overnight oats", d:"Crunchy, sweet, sorted.", ing:["Half cup rolled oats","1 scoop vanilla protein powder","200ml light milk","1 tsp chia seeds","1 small apple grated, cinnamon, 1 tbsp sultanas"], how:["Stir it all together in a jar.","Lid on, fridge overnight.","Splash of milk in the morning if it's too thick."], p:31, kcal:430, t:["Prep ahead","Sweet","Grab and go"]},
+    {n:"Lemon cheesecake overnight oats", d:"Tastes like you shouldn't.", ing:["Half cup rolled oats","1 scoop vanilla protein powder","200ml light milk","1 tsp chia seeds","50g light cream cheese, lemon zest, 1 tsp honey"], how:["Stir it all together in a jar.","Lid on, fridge overnight.","Splash of milk in the morning if it's too thick."], p:34, kcal:450, t:["Prep ahead","Sweet","Grab and go"]},
+    {n:"Strawberry and vanilla overnight oats", d:"Simple. Never gets old.", ing:["Half cup rolled oats","1 scoop vanilla protein powder","200ml light milk","1 tsp chia seeds","Handful of strawberries, vanilla"], how:["Stir it all together in a jar.","Lid on, fridge overnight.","Splash of milk in the morning if it's too thick."], p:31, kcal:390, t:["Prep ahead","Sweet","Grab and go"]},
+    {n:"Green machine smoothie", d:"Tastes like mango, works like a salad.", ing:["1 scoop vanilla protein powder","200ml light milk","80g Greek yoghurt","Big handful of spinach, 1 cup frozen mango, squeeze of lime"], how:["Liquid in the blender first, then everything else.","Blend a full minute. Drink it before it separates."], p:32, kcal:350, t:["5 min","No cook","On the go"]},
+    {n:"Peanut butter cup smoothie", d:"Milkshake energy.", ing:["1 scoop vanilla protein powder","200ml light milk","80g Greek yoghurt","1 frozen banana, 1 tbsp natural peanut butter, 2 tsp cocoa"], how:["Liquid in the blender first, then everything else.","Blend a full minute. Drink it before it separates."], p:36, kcal:440, t:["5 min","No cook","On the go"]},
+    {n:"Tropical smoothie", d:"Beach bar, no beach.", ing:["1 scoop vanilla protein powder","200ml light milk","80g Greek yoghurt","Half cup frozen pineapple, half cup frozen mango, mint"], how:["Liquid in the blender first, then everything else.","Blend a full minute. Drink it before it separates."], p:30, kcal:340, t:["5 min","No cook","On the go"]},
+    {n:"Berry and beetroot smoothie", d:"Purple. Trust it.", ing:["1 scoop vanilla protein powder","200ml light milk","80g Greek yoghurt","1 cup mixed berries, 1 small cooked beetroot"], how:["Liquid in the blender first, then everything else.","Blend a full minute. Drink it before it separates."], p:30, kcal:310, t:["5 min","No cook","On the go"]},
+    {n:"Coffee breakfast smoothie", d:"Breakfast and caffeine, one glass, one job.", ing:["1 scoop vanilla protein powder","200ml light milk","80g Greek yoghurt","1 cold espresso, 1 frozen banana, 2 tbsp rolled oats"], how:["Liquid in the blender first, then everything else.","Blend a full minute. Drink it before it separates."], p:33, kcal:390, t:["5 min","No cook","On the go"]},
+    {n:"Peach and ginger smoothie", d:"Sweet with a kick.", ing:["1 scoop vanilla protein powder","200ml light milk","80g Greek yoghurt","2 frozen peach halves, fresh ginger, cinnamon"], how:["Liquid in the blender first, then everything else.","Blend a full minute. Drink it before it separates."], p:30, kcal:310, t:["5 min","No cook","On the go"]},
+    {n:"Garlic mushrooms and feta on toast", d:"Café order, five bucks saved.", ing:["1 thick slice sourdough, toasted","150g mushrooms, garlic, thyme","30g feta"], how:["Mushrooms in a hot dry pan until brown, garlic and thyme for the last minute.","Pile on the toast, feta over the top."], p:16, kcal:300, t:["10 min","Meat-free"]},
+    {n:"Sardines, tomato and chilli on toast", d:"Old school. Huge on protein.", ing:["1 thick slice sourdough, toasted","1 tin sardines in springwater, drained","Tomato, chilli flakes, lemon, parsley"], how:["Grate the tomato onto the toast.","Sardines on, then lemon, chilli and parsley."], p:25, kcal:330, t:["5 min","Pantry","Spicy"]},
+    {n:"Hummus, egg and dukkah toast", d:"Creamy, crunchy, runny.", ing:["1 thick slice sourdough, toasted","2 tbsp hummus","1 egg","1 tsp dukkah, lemon"], how:["Boil the egg 6 and a half minutes, cold water, peel.","Hummus on the toast, egg on top, dukkah over it."], p:16, kcal:340, t:["10 min","Meat-free","Middle Eastern"]},
+    {n:"Pea, mint and ricotta toast", d:"Fresh and green.", ing:["1 thick slice sourdough, toasted","Half cup frozen peas","80g light ricotta","Mint, lemon, chilli"], how:["Boiling water on the peas for 2 minutes, drain, crush with a fork.","Ricotta on the toast, peas on top, mint, lemon and chilli."], p:18, kcal:310, t:["5 min","Meat-free"]},
+    {n:"Cottage cheese, honey and fig toast", d:"Sweet, salty, done.", ing:["1 thick slice sourdough, toasted","120g cottage cheese","1 fig or a few dates, 1 tsp honey","Cracked pepper"], how:["Cottage cheese on the toast, fruit on top.","Honey and pepper over it."], p:18, kcal:300, t:["3 min","Sweet"]},
+    {n:"Vegemite, avo and egg toast", d:"The national dish with some protein.", ing:["1 thick slice sourdough, toasted","1 tsp Vegemite, quarter of an avocado","1 egg"], how:["Fry or boil the egg.","Vegemite first, avo on top, egg on that."], p:12, kcal:310, t:["5 min"]},
+    {n:"Congee with chicken and ginger", d:"Rice porridge. Best thing going when you feel rough.", ing:["Third of a cup jasmine rice","600ml chicken stock","100g cooked chicken, shredded","Ginger, spring onion, soy, white pepper"], how:["Simmer the rice in the stock for 35 minutes, stirring now and then, until it collapses.","Chicken and ginger in for 5.","Spring onion, soy and pepper on top."], p:32, kcal:370, t:["Weekend","Asian","Comfort"]},
+    {n:"Menemen", d:"Turkish scrambled eggs, soft and saucy.", ing:["3 eggs","1 capsicum, 1 tomato, chopped","Paprika, chilli flakes","1 small wholemeal pita"], how:["Soften the capsicum, then the tomato, until it's jammy.","Eggs in, stir slowly, stop while it's still loose.","Scoop it up with the pita."], p:24, kcal:400, t:["15 min","Middle Eastern","Meat-free"]},
+    {n:"Kimchi fried egg rice", d:"Sour, hot, salty. Hangover grade.", ing:["Three quarters cup cooked rice, chilled leftovers","Third of a cup kimchi","2 eggs","Sesame oil, spring onion"], how:["Fry the kimchi until it catches.","Rice in on high until it's steaming hot.","Fried eggs on top."], p:18, kcal:400, t:["10 min","Asian","Spicy","Uses leftovers"]},
+    {n:"Turkey sausage breakfast plate", d:"The big breakfast, tidied up.", ing:["2 lean chicken or turkey sausages","1 egg","Mushrooms, tomato, spinach","2 tbsp baked beans"], how:["Sausages on first, 12 minutes, turning, until cooked through.","Mushrooms and tomato alongside, spinach at the end.","Egg last, beans warm."], p:38, kcal:430, t:["20 min","Weekend","Big protein"]},
+    {n:"Banana oat pancakes", d:"Three ingredients and a hot pan.", ing:["1 banana","2 eggs","Third of a cup rolled oats, cinnamon","100g high-protein yoghurt, berries"], how:["Blend the banana, eggs, oats and cinnamon.","Small pancakes, medium heat, 2 minutes a side.","Yoghurt and berries on top."], p:26, kcal:420, t:["10 min","Sweet"]}
   ],
   lunch:[
     {n:"Chicken, rice and greens bowl", d:"Batch 4 at once and lunch is done till Thursday.", ing:["600g chicken thigh, trimmed (makes 4)","1 cup uncooked jasmine rice (makes 4)","2 heads broccoli","Soy sauce, chilli, sesame seeds"], how:["Season the chicken, grill or pan-fry 5 to 6 minutes each side, rest and slice.","Cook the rice. Steam the broccoli 3 minutes.","Split into 4 containers: a fist of rice, a palm of chicken, two fists of greens. Soy and chilli when you eat."], p:38, kcal:480, t:["Meal prep","Protein"]},
@@ -859,7 +914,19 @@ const MEALS = {
     {n:"Beef and barley soup", d:"Thick enough to stand a spoon in.", ing:["400g lean chuck, diced (makes 4)","Half cup pearl barley","2 carrots, 2 celery sticks, 1 onion","1.2L beef stock","Thyme, bay leaf, 1 tbsp tomato paste"], how:["Brown the beef hard in batches.","Soften the veg, stir in the tomato paste, everything back in the pot.","Lid on, low simmer for 90 minutes until the beef falls apart."], p:30, kcal:340, t:["Slow cook","Freezes","Comfort"]},
     {n:"Turkey and cranberry toastie", d:"The Boxing Day sandwich that beats Christmas lunch.", ing:["2 slices sourdough","100g cooked turkey breast","1 tbsp cranberry sauce","20g brie or Swiss cheese","Rocket, Dijon"], how:["Dijon on one side, cranberry on the other.","Turkey, cheese and rocket in the middle.","Dry pan, medium heat, press it down. 3 minutes a side."], p:39, kcal:450, t:["8 min","Christmas","Uses leftovers"]},
     {n:"Prawn, mango and chilli salad", d:"Christmas prawns, still working.", ing:["180g cooked prawns, peeled","Half a mango, sliced","Cos lettuce, cucumber, mint, coriander","Lime, 1 tsp fish sauce, half tsp honey, chilli","1 tbsp crushed peanuts"], how:["Shake the lime, fish sauce, honey and chilli in a jar.","Toss the leaves, herbs, cucumber and mango in it.","Prawns and peanuts on top."], p:38, kcal:330, t:["10 min","Summer","Low carb","Christmas"]},
-    {n:"Loaded jacket potato", d:"One spud, properly loaded.", ing:["1 medium potato","100g lean beef chilli or baked beans","2 tbsp cottage cheese","Spring onion, jalapeño, paprika"], how:["Prick the potato, microwave 7 minutes, turning halfway.","Air fry at 200°C for 8 minutes so the skin goes crisp.","Split it, load it, cottage cheese and jalapeño on top."], p:27, kcal:410, t:["20 min","Comfort","Uses leftovers","Air fryer"]}
+    {n:"Loaded jacket potato", d:"One spud, properly loaded.", ing:["1 medium potato","100g lean beef chilli or baked beans","2 tbsp cottage cheese","Spring onion, jalapeño, paprika"], how:["Prick the potato, microwave 7 minutes, turning halfway.","Air fry at 200°C for 8 minutes so the skin goes crisp.","Split it, load it, cottage cheese and jalapeño on top."], p:27, kcal:410, t:["20 min","Comfort","Uses leftovers","Air fryer"]},
+    {n:"Okonomiyaki", d:"Japanese cabbage pancake. Way more fun than a salad.", ing:["2 eggs, 3 tbsp plain flour","2 cups shredded cabbage, spring onion","80g prawns, chopped","1 tbsp okonomiyaki or BBQ sauce, 2 tsp light mayo"], how:["Mix the eggs, flour, cabbage, onion and prawns.","One fat pancake, medium heat, 5 minutes a side until cooked through.","Zigzag the sauces over it."], p:34, kcal:430, t:["20 min","Asian","Comfort"]},
+    {n:"Chicken gyros plate", d:"Everything from the shop except the regret.", ing:["150g chicken thigh, oregano, garlic, lemon","1 small pita","Tomato, cucumber, red onion","3 tbsp tzatziki"], how:["Marinate the chicken while you chop the salad.","Hot pan, 5 to 6 minutes a side until cooked through. Slice it.","Warm the pita and build it."], p:40, kcal:470, t:["20 min","Mediterranean","Fakeaway"]},
+    {n:"Dan dan noodles, lighter", d:"Spicy sesame pork noodles.", ing:["100g lean pork mince","60g dry egg noodles","1 tbsp tahini, 1 tbsp soy, 2 tsp chilli oil, black vinegar","Bok choy, spring onion"], how:["Fry the mince until really crisp.","Mix the sauce with a splash of noodle water.","Toss it with the noodles and greens, mince on top."], p:33, kcal:520, t:["15 min","Asian","Spicy"]},
+    {n:"Fattoush with grilled chicken", d:"Crunchy pita, sumac, lots of herbs.", ing:["130g chicken breast","1 small pita, baked until crisp","Cos, tomato, cucumber, radish, mint, parsley","Sumac, lemon, 2 tsp olive oil"], how:["Grill the chicken 5 to 6 minutes a side until cooked through. Slice.","Dress the salad with lemon, oil and sumac.","Break the pita over the top right before you eat."], p:40, kcal:430, t:["20 min","Middle Eastern"]},
+    {n:"Gazpacho and prawn toast", d:"Cold soup for a stupidly hot day.", ing:["4 ripe tomatoes, half a cucumber, half a capsicum","Garlic, 1 tbsp sherry vinegar, 2 tsp olive oil","120g cooked prawns","1 slice sourdough"], how:["Blend the veg, garlic, vinegar and oil. Chill it hard.","Prawns and lemon on the toast.","Eat them together."], p:31, kcal:360, t:["10 min","No cook","Summer","Mediterranean"]},
+    {n:"Loaded sweet potato, tuna and chilli", d:"Pantry lunch with a bit of heat.", ing:["1 small sweet potato","95g tin chilli tuna","2 tbsp Greek yoghurt, spring onion","Corn, coriander, lime"], how:["Microwave the sweet potato 7 minutes, split it.","Tuna and corn in, yoghurt, onion and lime on top."], p:26, kcal:360, t:["10 min","Pantry","Spicy"]},
+    {n:"Reuben, lighter", d:"Pastrami, sauerkraut, melted Swiss.", ing:["2 slices rye","80g lean pastrami","3 tbsp sauerkraut, squeezed dry","1 slice Swiss cheese","1 tbsp Greek yoghurt, tomato sauce and mustard"], how:["Mix the yoghurt, sauce and mustard.","Build it, dry pan, medium heat.","Press it down, 3 minutes a side until the cheese goes."], p:32, kcal:430, t:["10 min","Comfort"]},
+    {n:"Ceviche tostadas", d:"Lime, chilli, raw-style fish. Buy it fresh.", ing:["150g sashimi-grade white fish, small dice","Juice of 3 limes, chilli, coriander, red onion","2 baked corn tostadas","Quarter of an avocado"], how:["Fish in the lime with the onion and chilli for 20 minutes. Keep it cold.","Drain most of the juice.","Avocado on the tostadas, fish on that."], p:34, kcal:370, t:["30 min","Mexican","Spicy","Summer"]},
+    {n:"Mujadara", d:"Lentils, rice, dark sweet onions. Cheap and brilliant.", ing:["Half cup cooked lentils, half cup cooked rice","2 onions, sliced","Cumin, coriander, cinnamon","3 tbsp Greek yoghurt, parsley"], how:["Cook the onions slowly until deep brown, 20 minutes. Don't rush it.","Spices in for a minute, then the lentils and rice until hot.","Yoghurt and parsley on top."], p:19, kcal:430, t:["30 min","Meat-free","Middle Eastern","Cheap"]},
+    {n:"Chicken and corn soup", d:"Takeaway starter turned into lunch.", ing:["130g chicken breast","500ml chicken stock","Half a cup corn kernels, 1 tbsp cornflour","1 egg, beaten","Ginger, spring onion, white pepper"], how:["Poach the chicken in the stock 12 minutes until cooked through. Shred it.","Corn and ginger in, cornflour mixed with water to thicken.","Stir the soup and drizzle in the egg."], p:42, kcal:340, t:["20 min","Asian","Comfort","Fakeaway"]},
+    {n:"Steak and blue cheese salad", d:"Big flavours, no bread needed.", ing:["130g rump","Rocket, pear, walnuts, 1 tbsp","20g blue cheese","Balsamic, 1 tsp olive oil"], how:["Steak in a smoking pan, 2 to 3 minutes a side, rest 5.","Dress the rocket and pear.","Slice the steak over it, cheese and walnuts on top."], p:36, kcal:410, t:["15 min","Low carb"]},
+    {n:"Vietnamese chicken slaw", d:"Crunchy, fishy, limey, minty.", ing:["130g cooked chicken, shredded","Cabbage, carrot, cucumber","Mint, coriander, chilli","Lime, fish sauce, pinch of sugar, 1 tbsp peanuts"], how:["Mix the lime, fish sauce and sugar.","Toss everything in it and let it sit 5 minutes.","Peanuts at the end."], p:41, kcal:330, t:["10 min","No cook","Asian","Low carb"]}
   ],
   dinner:[
     {n:"Steak, roast veg and greens", d:"Hard sear, proper rest, veg that actually got some colour.", ing:["150g rump, trimmed","Pumpkin, zucchini, red onion, chopped","Green beans or broccolini","Rosemary, garlic, salt and pepper, spray oil"], how:["Veg on a tray, spray oil, rosemary and salt. 220°C for 25 minutes.","Steak out of the fridge 20 minutes before. Smoking hot pan, 3 minutes a side for medium-rare, rest 5.","Beans steamed 3 minutes. Slice the steak against the grain."], p:45, kcal:520, t:["30 min","Protein"]},
@@ -946,7 +1013,27 @@ const MEALS = {
     {n:"Singapore noodles", d:"Thin noodles, curry powder, prawns, wok smoke.", ing:["50g dry rice vermicelli","100g green prawns, 60g lean pork","1 egg, scrambled","2 tsp curry powder, 1 tbsp soy","Capsicum, bean sprouts, spring onion"], how:["Soak the noodles until bendy and drain them well.","Cook the pork and prawns hard until done. Out they come.","Veg for a minute, curry powder, noodles and soy, then everything back with the egg."], p:42, kcal:490, t:["20 min","Asian","Fakeaway"]},
     {n:"Turkish chicken with bulgur", d:"Paprika chicken over tomato bulgur. Everything in one pan.", ing:["180g chicken thigh, trimmed","Third of a cup bulgur","1 tbsp tomato paste, 200ml chicken stock","Paprika, cumin, garlic, 1 capsicum","Greek yoghurt, parsley, lemon"], how:["Rub the chicken with the paprika, cumin and garlic. Brown it both sides.","Capsicum, tomato paste, bulgur and stock around it.","Lid on, low, 18 minutes until the chicken's cooked and the stock's gone. Yoghurt and lemon."], p:43, kcal:520, t:["One pot","30 min","Middle Eastern"]},
     {n:"Christmas ham fried rice", d:"Day three of the ham. It's still got something left.", ing:["90g leg ham, fat trimmed, diced","Three quarters cup cooked rice, chilled leftovers","2 eggs","Frozen peas and corn, spring onion","1 tbsp soy, white pepper, chilli"], how:["Scramble the eggs and set aside.","Fry the ham until the edges crisp. Veg in.","Rice in on full heat until steaming hot. Soy, pepper, egg back through."], p:34, kcal:490, t:["10 min","Christmas","Uses leftovers","Asian"]},
-    {n:"Seafood platter for one", d:"Christmas Eve on ice. Cold, clean, massive protein.", ing:["200g cooked prawns","60g smoked salmon","4 oysters, if you like them","Cos lettuce, avocado quarter, cucumber","Lemon, 1 tbsp light mayo with tomato sauce and Tabasco"], how:["Keep everything on ice until you sit down.","Mix the sauce. Peel as you go so it slows you down.","One slice of good bread if you want it."], p:58, kcal:460, t:["No cook","Christmas","Low carb","Big protein"]}
+    {n:"Seafood platter for one", d:"Christmas Eve on ice. Cold, clean, massive protein.", ing:["200g cooked prawns","60g smoked salmon","4 oysters, if you like them","Cos lettuce, avocado quarter, cucumber","Lemon, 1 tbsp light mayo with tomato sauce and Tabasco"], how:["Keep everything on ice until you sit down.","Mix the sauce. Peel as you go so it slows you down.","One slice of good bread if you want it."], p:58, kcal:460, t:["No cook","Christmas","Low carb","Big protein"]},
+    {n:"Paella for one", d:"Crispy bottom, saffron, prawns and chicken.", ing:["80g chicken thigh, 100g prawns","Third of a cup paella or arborio rice","Half a capsicum, half a tomato grated, garlic","300ml chicken stock, saffron, smoked paprika","Lemon, peas"], how:["Brown the chicken, then the capsicum, garlic, tomato and paprika.","Rice and hot stock in. Don't stir it again. 15 minutes.","Prawns and peas on top for 5 until pink. Crank the heat for the last minute to crisp the base."], p:43, kcal:520, t:["One pot","30 min","Mediterranean"]},
+    {n:"Beef bourguignon, lighter", d:"Red wine, mushrooms, two hours of doing nothing.", ing:["800g lean chuck, diced (makes 5)","250ml red wine, 400ml beef stock","2 carrots, 1 onion, 300g mushrooms","Thyme, bay, 1 tbsp tomato paste"], how:["Brown the beef properly in batches.","Veg, tomato paste, wine, stock and herbs in with it.","Lid on, low, 2 hours. Mushrooms in for the last 30 minutes."], p:39, kcal:420, t:["Slow cook","Freezes","Comfort","Weekend"]},
+    {n:"Gumbo", d:"Smoky, thick, Louisiana in a bowl.", ing:["300g chicken thigh, 100g lean smoked sausage (makes 4)","1 onion, 1 capsicum, 2 celery sticks","2 tbsp flour, 1 tbsp oil","700ml chicken stock, 2 tsp Cajun seasoning","200g prawns, half cup cooked rice per serve"], how:["Cook the flour and oil slowly until it's the colour of peanut butter.","Veg in, then the seasoning, stock, chicken and sausage. 35 minutes.","Prawns for the last 3 until pink. Over rice."], p:36, kcal:490, t:["One pot","Spicy","Freezes"]},
+    {n:"Jambalaya", d:"Rice, spice, everything in one pan.", ing:["120g chicken thigh, 80g prawns","30g chorizo","Third of a cup long grain rice","Onion, capsicum, celery, half a tin diced tomatoes","2 tsp Cajun seasoning, 250ml chicken stock"], how:["Brown the chorizo and chicken. Veg in to soften.","Rice, spice, tomatoes and stock. Lid on, 18 minutes.","Prawns on top, lid back on for 4 until pink."], p:43, kcal:540, t:["One pot","Spicy","30 min"]},
+    {n:"Bun cha", d:"Grilled pork patties, cold noodles, herbs, dipping sauce.", ing:["170g lean pork mince","Lemongrass, garlic, fish sauce, pinch of sugar","50g dry rice vermicelli","Lettuce, mint, cucumber, carrot","Nuoc cham from the Flavour tab"], how:["Mix the mince with the lemongrass, garlic and fish sauce. Small flat patties.","Grill hard, 4 minutes a side until cooked through.","Noodles and herbs in a bowl, patties on, sauce over."], p:37, kcal:490, t:["25 min","Asian","BBQ"]},
+    {n:"Chicken katsu curry, baked", d:"Crunchy chicken, thick mild curry.", ing:["170g chicken breast, flattened","1 egg, half cup panko","Onion, carrot, 2 tsp curry powder, 250ml chicken stock, 1 tsp honey","Half cup cooked rice"], how:["Egg, then panko on the chicken. Spray it. 200°C for 18 minutes until cooked through.","Soften the onion and carrot, curry powder in, stock, simmer 10, blend it.","Slice the chicken over rice, sauce on one side so the crumb stays crisp."], p:50, kcal:560, t:["30 min","Asian","Fakeaway","Comfort"]},
+    {n:"Pork souvlaki with lemon potatoes", d:"Greek barbecue, proper roast spuds.", ing:["170g pork fillet, cubed","Oregano, garlic, lemon, 2 tsp olive oil","200g potato wedges","Greek salad, 2 tbsp tzatziki"], how:["Potatoes with lemon, oregano and half the oil, 220°C for 30 minutes.","Marinate the pork while they roast. Skewer it.","Hot grill, 10 minutes, turning, until cooked through."], p:43, kcal:500, t:["BBQ","30 min","Mediterranean"]},
+    {n:"Turkey meatloaf with tomato glaze", d:"Diner food without the food coma.", ing:["600g turkey mince (makes 4)","1 onion, 1 carrot, grated","1 egg, third of a cup rolled oats","2 tbsp tomato sauce, 1 tsp mustard","Green beans, mash"], how:["Mix everything but the sauce. Shape it on a tray.","Tomato sauce and mustard over the top.","190°C for 45 minutes until cooked through. Rest 10 before slicing."], p:37, kcal:430, t:["Meal prep","Family","Comfort"]},
+    {n:"Beef stroganoff, lighter", d:"Mushrooms, mustard, yoghurt instead of cream.", ing:["160g rump, sliced thin","200g mushrooms, half an onion","1 tsp paprika, 1 tsp Dijon, 100ml beef stock","2 tbsp Greek yoghurt","60g dry pasta"], how:["Sear the beef fast and get it out.","Onion and mushrooms until brown, paprika, mustard and stock in.","Off the heat, stir in the yoghurt, beef back through. Over the pasta."], p:48, kcal:540, t:["20 min","Comfort"]},
+    {n:"Chicken and leek pie, one lid", d:"Pie. With a crust on top only.", ing:["500g chicken breast, diced (makes 4)","2 leeks, 200g mushrooms","1 tbsp flour, 300ml chicken stock, 1 tsp Dijon","100ml light evaporated milk","1 sheet reduced fat puff pastry"], how:["Soften the leeks and mushrooms. Chicken in until it colours.","Flour, stock, mustard and milk, simmer until thick.","Into a dish, pastry over, 200°C for 25 minutes until golden."], p:37, kcal:440, t:["Family","Comfort","Weekend"]},
+    {n:"Tamarind fish curry", d:"Sour, hot, south Indian.", ing:["180g firm white fish fillet","1 tbsp tamarind paste, 1 tsp each cumin, coriander, turmeric","1 tomato, 1 onion, green chilli, curry leaves","80ml light coconut milk","Half cup cooked rice"], how:["Soften the onion, spices, chilli and curry leaves.","Tomato, tamarind, coconut milk and a splash of water. Simmer 10.","Fish in, 6 minutes, don't stir it to bits."], p:38, kcal:440, t:["20 min","Indian","Spicy"]},
+    {n:"Saag chicken", d:"Spinach curry that eats like comfort food.", ing:["180g chicken thigh, diced","200g frozen spinach","Onion, garlic, ginger, garam masala, cumin","3 tbsp Greek yoghurt","Half cup cooked basmati"], how:["Brown the chicken with the onion, garlic and ginger. Spices in.","Spinach and a splash of water, 15 minutes until cooked through.","Off the heat, yoghurt in."], p:43, kcal:480, t:["25 min","Indian"]},
+    {n:"Chickpea and spinach curry", d:"Twenty minutes, one pan, no meat.", ing:["Half a tin chickpeas, 100g baby spinach","200g tinned diced tomatoes, onion, garlic, ginger","1 tbsp curry powder, 80ml light coconut milk","100g firm tofu, cubed","Half cup cooked rice"], how:["Brown the tofu and set aside.","Onion, garlic, ginger, spice, then tomatoes and coconut milk for 10 minutes.","Chickpeas, spinach and tofu in until hot."], p:25, kcal:480, t:["20 min","Meat-free","Indian"]},
+    {n:"Lamb kebabs with burnt eggplant", d:"Smoke, garlic, yoghurt.", ing:["160g lean lamb leg, cubed","1 small eggplant","Garlic, lemon, 2 tbsp Greek yoghurt","Cumin, paprika","Tomato and parsley salad, 1 small pita"], how:["Burn the eggplant whole over a flame or under the grill until it collapses. Scoop, mash with garlic, lemon, yoghurt.","Spice and skewer the lamb.","Grill 8 minutes, turning. Serve it on the eggplant."], p:42, kcal:470, t:["30 min","BBQ","Middle Eastern"]},
+    {n:"Mushroom and black bean chilli", d:"Meaty without any meat.", ing:["300g mushrooms, chopped (makes 3)","1 tin black beans, 1 tin kidney beans","400g tin diced tomatoes, onion, garlic","Chilli powder, cumin, smoked paprika, square of dark chocolate","Greek yoghurt, coriander"], how:["Fry the mushrooms hard until they're brown and dry.","Onion, garlic, spices, then the tomatoes and beans.","Simmer 25 minutes. Chocolate in at the end."], p:22, kcal:380, t:["Meat-free","Meal prep","Freezes","Spicy","Mexican"]},
+    {n:"Tofu katsu", d:"Crispy tofu, tonkatsu sauce, cabbage.", ing:["200g firm tofu, pressed, thick slices","1 egg, half cup panko","Shredded cabbage, lemon","1.5 tbsp tonkatsu or BBQ sauce","Half cup cooked rice"], how:["Egg, then panko on the tofu. Spray well.","Air fry at 200°C for 14 minutes, flipping once.","Slice, sauce over, cabbage and lemon next to it."], p:32, kcal:510, t:["Air fryer","25 min","Asian","Meat-free"]},
+    {n:"Baked feta pasta with chicken", d:"The internet one, with protein.", ing:["120g chicken breast, diced","Punnet cherry tomatoes, garlic, chilli","50g light feta","60g dry pasta, basil"], how:["Tomatoes, garlic, chicken and the feta in a dish, 200°C for 22 minutes until the chicken's cooked through.","Mash it into a sauce.","Pasta and basil through."], p:46, kcal:530, t:["30 min","Mediterranean","Comfort"]},
+    {n:"Whole baked snapper, ginger and soy", d:"Looks like a restaurant, takes no skill.", ing:["1 plate-size snapper, cleaned (feeds 2)","Ginger, spring onion, coriander","2 tbsp soy, 1 tsp sesame oil","Bok choy, half cup cooked rice each"], how:["Slash the fish, stuff it with ginger. Foil, 200°C for 22 minutes until it flakes.","Pile spring onion and ginger on top.","Heat the soy and sesame, pour it over."], p:42, kcal:430, t:["30 min","Asian","Feeds 2","Weekend"]},
+    {n:"Cottage pie with cauliflower top", d:"All the comfort, half the spud.", ing:["500g lean beef mince (makes 4)","Onion, carrot, celery, 1 cup peas","2 tbsp tomato paste, 300ml beef stock, Worcestershire","1 cauliflower, steamed and mashed with 1 tbsp butter"], how:["Brown the mince, soften the veg, simmer with the paste and stock 20 minutes.","Cauliflower mash on top, rough it up with a fork.","200°C for 25 minutes until it catches."], p:34, kcal:350, t:["Family","Freezes","Low carb","Comfort"]},
+    {n:"Chicken pho at home", d:"Clear, hot, full of herbs.", ing:["160g chicken breast","700ml chicken stock, star anise, cinnamon, ginger","60g dry rice noodles","Bean sprouts, basil, coriander, lime, chilli"], how:["Simmer the stock with the spices and ginger 10 minutes.","Chicken in, low, 12 minutes until cooked through. Slice it.","Noodles in a bowl, broth over, everything on top."], p:44, kcal:430, t:["30 min","Asian","Light"]}
   ],
   snacks:[
     {n:"Boiled eggs", d:"Boil 6 on Sunday. Two with salt and pepper beats any packet.", ing:["2 eggs","Salt, pepper or chilli salt"], how:["Boil 8 minutes, into cold water, peel."], p:12, kcal:140, t:["Protein"]},
@@ -1006,7 +1093,26 @@ const MEALS = {
     {n:"Caprese skewers", d:"Tomato, bocconcini, basil. Three bites of Italy.", ing:["4 small bocconcini","8 cherry tomatoes","Basil, balsamic, cracked pepper"], how:["Thread it on toothpicks. Balsamic and pepper over it."], p:10, kcal:160, t:["No cook","Quick"]},
     {n:"Popcorn, spicy cheese", d:"Tastes like the bag. Isn't the bag.", ing:["20g popcorn kernels, air popped","1 tbsp finely grated parmesan","Smoked paprika, cayenne"], how:["Pop it, spray it lightly so the flavour sticks.","Parmesan and spices on, shake hard."], p:5, kcal:115, t:["Volume","Spicy","Crunch"]},
     {n:"Mini pita pizza", d:"Four minutes. Kills the pizza thought.", ing:["1 small wholemeal pita","1 tbsp tomato paste","25g light mozzarella","Mushroom, chilli flakes, basil"], how:["Build it.","Air fryer at 190°C for 4 minutes."], p:12, kcal:200, t:["Air fryer","Hot","Cheat-proof"]},
-    {n:"Cold watermelon, feta and mint", d:"Sweet and salty on a stinking hot day.", ing:["200g watermelon, cubed","20g feta","Mint, lime"], how:["Everything in a bowl straight from the fridge."], p:5, kcal:120, t:["Summer","No cook"]}
+    {n:"Cold watermelon, feta and mint", d:"Sweet and salty on a stinking hot day.", ing:["200g watermelon, cubed","20g feta","Mint, lime"], how:["Everything in a bowl straight from the fridge."], p:5, kcal:120, t:["Summer","No cook"]},
+    {n:"Salt and vinegar popcorn", d:"Vinegar in a spray bottle. That's the trick.", ing:["20g popcorn kernels, air popped","Spray oil","Malt vinegar, salt"], how:["Pop it.","Spray it lightly, flavour on while it's hot, shake hard."], p:3, kcal:100, t:["Volume","Crunch","Salty fix"]},
+    {n:"Chilli lime popcorn", d:"Movie night with a kick.", ing:["20g popcorn kernels, air popped","Spray oil","Lime zest, chilli powder, salt"], how:["Pop it.","Spray it lightly, flavour on while it's hot, shake hard."], p:3, kcal:100, t:["Volume","Crunch","Spicy"]},
+    {n:"Cinnamon popcorn", d:"Donut smell, popcorn numbers.", ing:["20g popcorn kernels, air popped","Spray oil","Cinnamon, half tsp sugar"], how:["Pop it.","Spray it lightly, flavour on while it's hot, shake hard."], p:3, kcal:110, t:["Volume","Crunch","Sweet fix"]},
+    {n:"Curry popcorn", d:"Strange, then gone.", ing:["20g popcorn kernels, air popped","Spray oil","Curry powder, turmeric, salt"], how:["Pop it.","Spray it lightly, flavour on while it's hot, shake hard."], p:3, kcal:105, t:["Volume","Crunch","Spicy"]},
+    {n:"Rice cakes with ricotta and tomato", d:"Light and fresh.", ing:["2 rice cakes","50g light ricotta, sliced tomato, basil"], how:["Top them.","Eat them before they go soft."], p:9, kcal:150, t:["No cook","Quick"]},
+    {n:"Rice cakes with egg and hot sauce", d:"Boiled egg, done better.", ing:["2 rice cakes","1 boiled egg, hot sauce, spring onion"], how:["Top them.","Eat them before they go soft."], p:9, kcal:150, t:["No cook","Spicy","Protein"]},
+    {n:"Rice cakes with smoked salmon", d:"Two minutes, tastes expensive.", ing:["2 rice cakes","50g smoked salmon, 1 tbsp light cream cheese, dill"], how:["Top them.","Eat them before they go soft."], p:14, kcal:170, t:["No cook","Protein","Quick"]},
+    {n:"Rice cakes with strawberry and yoghurt", d:"Cheesecake-ish.", ing:["2 rice cakes","3 tbsp thick Greek yoghurt, sliced strawberries, drop of honey"], how:["Top them.","Eat them before they go soft."], p:6, kcal:130, t:["No cook","Sweet fix"]},
+    {n:"Yoghurt with passionfruit", d:"Sharp, creamy, cold.", ing:["170g high-protein Greek yoghurt","2 passionfruit"], how:["Stir it or pile it on top."], p:17, kcal:150, t:["2 min","No cook","Protein","Sweet fix"]},
+    {n:"Yoghurt with mango and lime", d:"Summer in a cup.", ing:["170g high-protein Greek yoghurt","Half a mango, lime zest"], how:["Stir it or pile it on top."], p:18, kcal:190, t:["2 min","No cook","Protein","Sweet fix","Summer"]},
+    {n:"Yoghurt with peanut butter swirl", d:"Rich. One spoon of peanut butter, not three.", ing:["170g high-protein Greek yoghurt","2 tsp natural peanut butter, cinnamon"], how:["Stir it or pile it on top."], p:20, kcal:210, t:["2 min","No cook","Protein","Sweet fix"]},
+    {n:"Yoghurt with cucumber and za'atar", d:"Savoury. Better than it sounds.", ing:["170g high-protein Greek yoghurt","Cucumber, za'atar, lemon, salt"], how:["Stir it or pile it on top."], p:17, kcal:130, t:["2 min","No cook","Protein","Salty fix","Middle Eastern"]},
+    {n:"Prawn rice paper rolls, two", d:"Make four, eat two, hide two.", ing:["2 rice paper sheets","60g cooked prawns","Lettuce, mint, carrot","Sweet chilli and lime"], how:["Dip the paper 10 seconds.","Fill, fold, roll tight."], p:15, kcal:150, t:["Asian","Low cal"]},
+    {n:"Marinated olives and feta", d:"Drinks snack without the chips.", ing:["10 olives","25g feta","Lemon zest, chilli, oregano"], how:["Toss it together. Leave it 10 minutes if you can."], p:5, kcal:140, t:["Salty fix","Mediterranean"]},
+    {n:"Smashed cucumber salad", d:"Garlic, sesame, chilli.", ing:["1 Lebanese cucumber, smashed","Garlic, rice vinegar, half tsp sesame oil, chilli oil, sesame seeds"], how:["Smash it, salt it, wait 5 minutes, drain.","Dress it."], p:2, kcal:60, t:["Asian","Spicy","Low cal"]},
+    {n:"Crispy tofu bites", d:"Crunchy cubes, sweet chilli dip.", ing:["120g firm tofu, cubed","1 tsp cornflour, garlic powder, salt","1 tbsp sweet chilli"], how:["Toss, spray, air fry at 200°C for 14 minutes.","Dip."], p:15, kcal:190, t:["Air fryer","Protein","Meat-free"]},
+    {n:"Mini chicken skewers", d:"Batch them Sunday.", ing:["100g chicken breast, small pieces","Lemon, paprika, garlic","1 tbsp tzatziki"], how:["Skewer and season.","Air fry at 200°C for 10 minutes until cooked through."], p:24, kcal:140, t:["Air fryer","Protein"]},
+    {n:"Kale chips", d:"Crunchy, salty, gone in a minute.", ing:["2 big handfuls kale, stalks out, bone dry","Spray oil, salt, chilli"], how:["One layer, 150°C for 12 minutes. Watch it, it burns fast."], p:3, kcal:50, t:["Crunch","Salty fix","Low cal"]},
+    {n:"Bruschetta, one slice", d:"Tomatoes, garlic, good bread.", ing:["1 slice sourdough, grilled, rubbed with garlic","Tomato, basil, balsamic"], how:["Salt the tomato first.","Pile it on."], p:4, kcal:130, t:["Mediterranean","Quick"]}
   ],
   out:[
     {n:"Pub: grilled fish or steak", d:"Best pub order there is.", ing:["Ask for salad or veg instead of chips","Sauce on the side"], how:["Grilled barra or a rump. Swap the chips for salad or veg, they always will."], p:45, kcal:600, t:["Pub"]},
@@ -1054,7 +1160,17 @@ const MEALS = {
     {n:"Poke shop", d:"Build it right and it's nearly homemade.", ing:["Double salmon, tuna or chicken","Half rice, half greens","Edamame, cucumber, seaweed, ginger","Soy or ponzu, not the creamy sauces"], how:["Skip the crispy shallots and tempura bits.","One sauce. Two is a soup."], p:38, kcal:520, t:["Asian","Takeaway"]},
     {n:"Tapas or share plates", d:"Death by a thousand small plates if you're not watching.", ing:["Garlic prawns, grilled octopus, skewers","Padrón peppers, tomato salad","One fried thing for the whole table"], how:["Order protein first.","Put what you're having on your own plate so you can see it.","Bread is for one dip, not all six."], p:40, kcal:650, t:["Restaurant","Social"]},
     {n:"The golf club", d:"Eighteen holes doesn't cancel a pie and four beers.", ing:["Steak or grilled chicken sandwich, salad not chips","Water at every second tee","Banana or jerky in the bag for the back nine"], how:["Eat before you tee off so the halfway house has no power over you.","One drink at the end, with food."], p:38, kcal:520, t:["Social"]},
-    {n:"Food truck or markets", d:"Every smell is a trap. Walk one full lap first.", ing:["Grilled skewers, tacos, gözleme with spinach","A bowl over anything in a bun","Fruit or an iced coffee without syrup"], how:["Do the lap, then pick one thing.","Eat it sitting down."], p:28, kcal:550, t:["Takeaway","Social"]}
+    {n:"Food truck or markets", d:"Every smell is a trap. Walk one full lap first.", ing:["Grilled skewers, tacos, gözleme with spinach","A bowl over anything in a bun","Fruit or an iced coffee without syrup"], how:["Do the lap, then pick one thing.","Eat it sitting down."], p:28, kcal:550, t:["Takeaway","Social"]},
+    {n:"Vegetarian anywhere", d:"When the menu says chips or salad.", ing:["Lentil, bean, tofu, egg or paneer dish first","Extra side of veg or salad","Share the bread and the fried bits"], how:["Ask what the protein is. If it's only cheese, add eggs or beans.","Two sides can beat one main."], p:22, kcal:550, t:["Restaurant"]},
+    {n:"Ethiopian or African", d:"Stews and flatbread, eat with your hands.", ing:["Lentil and chickpea stews, grilled or stewed meat","Greens","One piece of flatbread, not the basket"], how:["Load the plate with stew, use the bread as a spoon."], p:35, kcal:600, t:["Restaurant"]},
+    {n:"Spanish or Portuguese chicken", d:"Charcoal does the work.", ing:["Quarter or half chicken, skin off","Salad and grilled veg","Peri peri as hot as you can take"], how:["Skip the chips, or steal five."], p:48, kcal:500, t:["Restaurant","Spicy"]},
+    {n:"Malaysian", d:"Go for the grill and the soup.", ing:["Satay skewers, sauce on the side","Clear or asam laksa over coconut laksa","Greens in garlic"], how:["Half the rice. One roti for the table."], p:36, kcal:580, t:["Asian","Restaurant"]},
+    {n:"Hotpot", d:"All broth, meat and greens.", ing:["Clear or tomato broth","Lean beef, prawns, tofu, heaps of greens","One noodle portion"], how:["Protein and greens in first. Go easy on the sesame sauce."], p:45, kcal:550, t:["Asian","Social"]},
+    {n:"Salad bar or healthy chain", d:"Easy to stuff up with toppings.", ing:["Leaves, grains, double protein","Dressing on the side","Two toppings, not seven"], how:["The crunchy bits and dressing are where it goes wrong."], p:35, kcal:480, t:["Takeaway"]},
+    {n:"School or kids' party", d:"Fairy bread is not a food group.", ing:["Fruit, any meat skewers, one sausage in bread","One bit of cake"], how:["Eat before you go. Stand away from the table."], p:15, kcal:400, t:["Social"]},
+    {n:"Work lunch or conference", d:"Beige food as far as the eye can see.", ing:["Sandwich fillings, two of them, one bit of bread","Any fruit, any salad","Coffee, not juice"], how:["Take one plate, once.","Keep jerky or a bar in your bag."], p:28, kcal:480, t:["Travel","Social"]},
+    {n:"Cinema", d:"Dark room, bucket of butter.", ing:["Small popcorn, no butter","Water or a zero sugar drink"], how:["Eat dinner first. Share the small."], p:4, kcal:280, t:["Social"]},
+    {n:"Brazilian or American BBQ", d:"Meat's not the problem. The sides are.", ing:["Brisket or chicken, lean cuts","Slaw, pickles, corn","Skip mac and cheese, or take one spoon"], how:["Sauce on the side. Stop at the first full."], p:50, kcal:700, t:["Restaurant","Social"]}
   ],
   sweet:[
     {n:"Protein tiramisu pot", d:"Coffee, cream, cocoa. Twenty-odd grams of protein.", ing:["150g high-protein Greek yoghurt","50g light ricotta","2 sponge finger biscuits","1 shot espresso, 1 tsp honey, cocoa"], how:["Beat the yoghurt, ricotta and honey.","Dip the biscuits in the coffee and layer it up.","Fridge for an hour. Cocoa on top."], p:23, kcal:230, t:["Prep ahead","Protein"]},
@@ -1068,7 +1184,15 @@ const MEALS = {
     {n:"Berry pavlova bowl", d:"The Christmas dessert at a third of the damage.", ing:["1 small meringue nest","100g high-protein Greek yoghurt","Mixed berries, passionfruit"], how:["Crush the meringue into a bowl.","Yoghurt, then all the fruit.","Eat it straight away while it's crunchy."], p:11, kcal:170, t:["2 min","Christmas","Summer"]},
     {n:"Affogato", d:"Ice cream, but it's mostly coffee.", ing:["1 small scoop light vanilla ice cream","1 hot espresso"], how:["Pour the coffee on. Eat it before it's soup."], p:3, kcal:110, t:["2 min"]},
     {n:"Poached pears", d:"Dinner party dessert. Fruit in a fancy outfit.", ing:["4 pears, peeled (makes 4)","1L water, 3 tbsp honey","Cinnamon stick, orange peel, star anise","2 tbsp Greek yoghurt per serve"], how:["Simmer the honey, water and spices.","Pears in, baking paper on top, 25 minutes until a knife slides in.","Boil a cup of the liquid down to a syrup and spoon it over."], p:3, kcal:180, t:["Weekend"]},
-    {n:"Choc orange yoghurt", d:"Ninety seconds. Tastes like the Christmas one you smash open.", ing:["170g high-protein Greek yoghurt","2 tsp cocoa, 1 tsp honey","Orange zest","1 square dark chocolate, grated"], how:["Stir the cocoa, honey and zest through the yoghurt.","Chocolate on top."], p:19, kcal:190, t:["2 min","Protein","No cook"]}
+    {n:"Choc orange yoghurt", d:"Ninety seconds. Tastes like the Christmas one you smash open.", ing:["170g high-protein Greek yoghurt","2 tsp cocoa, 1 tsp honey","Orange zest","1 square dark chocolate, grated"], how:["Stir the cocoa, honey and zest through the yoghurt.","Chocolate on top."], p:19, kcal:190, t:["2 min","Protein","No cook"]},
+    {n:"Strawberries, balsamic and pepper", d:"Sounds wrong. Isn't.", ing:["Punnet strawberries, halved","1 tsp balsamic, 1 tsp honey, black pepper","2 tbsp Greek yoghurt"], how:["Toss, leave 10 minutes.","Yoghurt on the side."], p:4, kcal:110, t:["10 min","Summer"]},
+    {n:"Sticky date pudding, small", d:"The classic, cut down to size.", ing:["100g dates, 100ml boiling water, half tsp bicarb (makes 6)","2 eggs, half cup self-raising flour, 2 tbsp brown sugar","1 tbsp golden syrup, 100ml light evaporated milk for the sauce"], how:["Soak the dates 10 minutes, mash. Mix in the eggs, sugar and flour.","Six muffin holes, 180°C for 18 minutes.","Simmer the syrup and milk until it coats a spoon."], p:6, kcal:190, t:["Weekend","Comfort"]},
+    {n:"Lemon ricotta pancakes, two", d:"Dessert or Sunday breakfast. Your call.", ing:["80g light ricotta, 1 egg","2 tbsp flour, lemon zest, 1 tsp sugar","Berries"], how:["Mix gently, leave some lumps.","Two pancakes, medium heat, 3 minutes a side."], p:17, kcal:240, t:["10 min"]},
+    {n:"Frozen yoghurt, five minutes", d:"Blender, not ice cream truck.", ing:["1.5 cups frozen berries or mango","150g Greek yoghurt","1 tsp honey"], how:["Blitz until smooth. Eat it now, it won't wait."], p:11, kcal:190, t:["5 min","No cook","Summer"]},
+    {n:"Rice pudding, cinnamon and orange", d:"Warm, slow, cheap.", ing:["Quarter cup arborio rice (makes 2)","500ml light milk, vanilla","Orange peel, cinnamon, 2 tsp sugar"], how:["Everything in a pot, low heat, 30 minutes, stir often.","Good hot, better cold."], p:11, kcal:240, t:["30 min","Comfort"]},
+    {n:"Choc dipped strawberries", d:"Six. Not twelve.", ing:["6 strawberries","20g dark chocolate, melted"], how:["Dip, tray, fridge 10 minutes."], p:2, kcal:130, t:["Quick"]},
+    {n:"Panna cotta with berries", d:"Wobbly, creamy, made the night before.", ing:["300ml light milk, 150g vanilla yoghurt (makes 3)","2 tsp gelatine, 1 tbsp honey","Berries"], how:["Warm half the milk with the honey, dissolve the gelatine in it.","Whisk in the rest. Into glasses, overnight."], p:9, kcal:140, t:["Prep ahead"]},
+    {n:"Warm peaches and ricotta", d:"Five minutes under the grill.", ing:["2 peaches, halved","60g light ricotta, 1 tsp honey","Thyme or cinnamon"], how:["Grill the peaches cut side up 5 minutes.","Ricotta in the middle, honey over."], p:9, kcal:170, t:["10 min","Summer"]}
   ],
   flavour:[
     {n:"Chimichurri", d:"Steak, chicken, fish, eggs. Fixes all of them.", ing:["1 bunch parsley, 2 tbsp oregano","3 garlic cloves, chilli flakes","3 tbsp red wine vinegar, 3 tbsp olive oil (makes 8)"], how:["Chop it all by hand so it stays chunky.","Vinegar, oil, big pinch of salt. Sit 10 minutes.","Keeps 4 days in the fridge."], p:0, kcal:50, t:["Steak","Chicken","Keeps 4 days"]},
@@ -1139,6 +1263,7 @@ const SWAPS = [
 /* ---------- state ---------- */
 const K = "roasted_v1";
 let S = load();
+if(S.settings.tz) TZ=S.settings.tz;
 try{ localStorage.setItem(K, JSON.stringify(S)) }catch(e){}
 function load(){
   let s; try{ s = JSON.parse(localStorage.getItem(K)) }catch(e){}
@@ -1169,7 +1294,7 @@ function nowParts(){
 }
 const toMin = t => { const [h,m]=(t||"0:0").split(":").map(Number); return h*60+m };
 const pick = a => a[Math.floor(Math.random()*a.length)];
-function fresh(a){ S.used = S.used || []; const o=a.filter(x=>!S.used.includes(x.slice(0,40))); const out=pick(o.length?o:a); S.used=[out.slice(0,40),...S.used.filter(u=>u!==out.slice(0,40))].slice(0,150); try{localStorage.setItem(K,JSON.stringify(S))}catch(e){} return out }
+function fresh(a){ if(S.guest){ const g=a.filter(lineOk); if(g.length) a=g } S.used = S.used || []; const o=a.filter(x=>!S.used.includes(x.slice(0,40))); const out=pick(o.length?o:a); S.used=[out.slice(0,40),...S.used.filter(u=>u!==out.slice(0,40))].slice(0,150); try{localStorage.setItem(K,JSON.stringify(S))}catch(e){} return out }
 const fill = (s,v) => cap(s.replace(/\{(\w+)\}/g,(_,k,o,str)=>{ let x=String(v[k]??""); if(k==="task"&&o>0&&!/[.!?:]\s*$/.test(str.slice(0,o))) x=x.charAt(0).toLowerCase()+x.slice(1); return x }));
 const cap = t => t.charAt(0).toUpperCase()+t.slice(1);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1576,9 +1701,10 @@ const dayType = d => { const t=(S.days[d]||{}).type; if(DAYTYPES[t]) return t; c
 function effTasks(d){
   const r=S.days[d]||{}, type=dayType(d), over=r.over||{}, skip=r.skip||{};
   let ts=tasksFor(dowOf(d)).map(t=>({...t}));
-  if(flow()) ts.forEach(t=>{ t.due=flowDue(t); if(t.kind==="walk") t.label="Go for a walk" });
+  if(flow()) ts.forEach(t=>{ t.due=flowDue(t); if(t.kind==="walk") t.label=moveLbl() });
+  if(S.setup) ts.forEach(t=>{ if(t.kind==="walk") t.label=moveLbl() });
   if(type==="off"||type==="holiday") ts.forEach(t=>{ if(toMin(t.due)<720) t.due=addMin(t.due,90) });
-  if(type==="work") ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Go for a walk"; if(!flow()) t.due="17:30" } if(t.id==="workout") t.label="Quick 20 session" });
+  if(type==="work") ts.forEach(t=>{ if(t.kind==="walk"){ t.label=moveLbl(); if(!flow()) t.due="17:30" } if(t.id==="workout") t.label=planOf("quick").name+" session" });
   if(type==="crook"){ ts=ts.filter(t=>!["walk","weigh","weekly"].includes(t.kind)); ts.forEach(t=>{ if(t.id==="workout") t.label="Easy stretch" }) }
   if(type==="out") ts.forEach(t=>{ if(t.id==="workout" && toMin(t.due)>1050) t.due="17:30"; if(t.id==="dinner"){ t.label="Eat out, order smart"; t.due="21:30" } if(t.id==="checkin") t.due="21:40" });
   if(type==="away"){ ts=ts.filter(t=>t.kind!=="weigh"); ts.forEach(t=>{ if(t.kind==="walk"){ t.label="Get your steps in"; t.due="19:00" } if(t.id==="workout") t.label="Hotel room session" }) }
@@ -1590,14 +1716,14 @@ function effTasks(d){
   // jobs that no longer need doing stop counting and stop nagging
   const {day,mins}=nowParts(), dn=r.done||{}, late=["off","holiday"].includes(type)?90:0;
   ts.forEach(t=>{ if(dn[t.id]||t.skip) return;
-    if(t.id==="workout" && banked(d)) t.opt=`Optional. ${wkTarget("train")} sessions done this week`;
+    if(t.id==="workout" && banked(d)) t.opt=offDay(d)?"Rest day. Do it anyway if you owe me one":`Optional. ${wkTarget("train")} sessions done this week`;
     else if(t.kind==="walk" && !t.isAct && moveHit(d)) t.opt="Covered. You've already moved today";
     else if(flow() && !t.moved && EXPIRE[t.id]){ t.exp=EXPIRE[t.id]+late; if(d===day && mins>=t.exp) t.opt=t.id==="weigh"?"Too late to be accurate. Catch it tomorrow":"That one's gone. Log it if you ate" } });
   return ts.sort((a,b)=>toMin(a.due)-toMin(b.due));
 }
 const reqTasks = d => effTasks(d).filter(t=>!t.skip&&!t.opt);
 function planKey(d){ const r=S.days[d]||{}; if(r.did!=null) return r.did; if(r.plan!=null && r.plan!=="") return r.plan; return DAYTYPES[dayType(d)].plan ?? (d<nowParts().day ? dowOf(d) : nextPlan()) }
-function planOf(k){ return XPLAN[k] || PLAN[k] || PLAN[1] }
+function planOf(k){ const g=built(); return (g&&g[k]) || XPLAN[k] || (g?g[1]:PLAN[k]) || PLAN[1] }
 const todayPlan = () => planOf(planKey(nowParts().day));
 const whenLbl = due => { const m=toMin(due); return m<660?"This morning":m<870?"Around lunch":m<1050?"This afternoon":"Tonight" };
 function setDayType(k){
@@ -1657,14 +1783,14 @@ function moveHit(d){ const r=S.days[d]||{}; return !!((r.done||{}).walk || actDo
 function trainHit(d){ const r=S.days[d]||{}; return !!((r.done||{}).workout || actDone(r,"workout")) }
 const weekCount = (d,fn) => weekDays(d).filter(x=>x<=d && fn(x)).length;
 // rest is earned: once the week's sessions are in, training is optional
-function banked(d){ return !trainHit(d) && weekDays(d).filter(x=>x<d && trainHit(x)).length>=wkTarget("train") }
+function banked(d){ return !trainHit(d) && (offDay(d) || weekDays(d).filter(x=>x<d && trainHit(x)).length>=wkTarget("train")) }
 function dayGoals(d){
   const r=S.days[d]||{}, dn=r.done||{}, food=r.food||[];
   const meals=MEALS3.filter(m=>dn[m]).length, bad=food.filter(f=>f.g>=3).length+(r.caves||0);
   const w=dn.water?WATER_FULL:Math.min(WATER_FULL,r.water||0), bk=banked(d), mv=moveHit(d), tr=trainHit(d), wins=(r.wins||[]).length;
   return {
     move:{hit:mv, f:mv?1:Math.min(.9,wins/3), t:mv?"Done":wins?`${wins} of 3 wins`:"Not yet"},
-    train:{hit:tr||bk, f:tr||bk?1:0, t:tr?"Done":bk?"Rest earned":"Not yet"},
+    train:{hit:tr||bk, f:tr||bk?1:0, t:tr?"Done":bk?(offDay(d)?"Rest day":"Rest earned"):"Not yet"},
     eat:{hit:meals>=2&&bad<=1, blown:bad>1, f:bad>1?1:Math.min(1,meals/2), t:bad>1?`${bad} off track`:meals>=2?"On track":`${meals} of 2 meals`},
     water:{hit:w>=WATER_FULL, f:w/WATER_FULL, t:w>=WATER_FULL?"Done":`${w/2} of 2 L`}
   };
@@ -1673,7 +1799,8 @@ const hits = d => Object.values(dayGoals(d)).filter(g=>g.hit).length;
 const dayNeed = d => DAYTYPES[dayType(d)].need || 3;
 const dayWon = d => !!S.days[d] && hits(d)>=dayNeed(d);
 // learns when you really do things: middle time of the last three weeks, needs three goes at it first
-const minsOf = ts => Math.floor(ts/60000+600)%1440, dayOfTs = ts => new Date(ts+36e6).toISOString().slice(0,10);
+const tzOff=ts=>{ if(TZ==="Australia/Brisbane") return 600; const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(ts)).map(x=>[x.type,x.value])); return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-ts)/60000) };
+const minsOf = ts => { const m=Math.floor(ts/60000+tzOff(ts)); return ((m%1440)+1440)%1440 }, dayOfTs = ts => new Date(ts+tzOff(ts)*60000).toISOString().slice(0,10);
 function usual(id){
   const {day}=nowParts(), a=[];
   for(let i=1;i<=21;i++){ const d=addDays(day,-i), ts=((S.days[d]||{}).done||{})[id]; if(typeof ts==="number" && ts>1 && dayOfTs(ts)===d) a.push(minsOf(ts)) }
@@ -1681,7 +1808,7 @@ function usual(id){
 }
 function flowDue(t){
   const s=S.settings, wake=toMin(s.wake||s.quietEnd||"06:30"); let bed=toMin(s.quietStart||"21:45"); if(bed<=wake) bed=1439;
-  const base={weigh:wake+240, breakfast:wake+270, lunch:Math.min(870,bed-240), walk:bed-150, workout:bed-120, water:bed-75, dinner:bed-30, checkin:bed-25, weekly:bed-120}[t.id];
+  const base={weigh:wake+240, breakfast:wake+270, lunch:Math.min(870,bed-240), walk:bed-150, workout:s.trainAt&&(S.setup||{}).at!==nowParts().day?Math.min(bed-45,toMin(s.trainAt)+90):bed-120, water:bed-75, dinner:bed-30, checkin:bed-25, weekly:bed-120}[t.id];
   if(base==null) return t.due;
   const u=["checkin","weekly","water"].includes(t.id) ? null : usual(t.id);
   return hm(u==null ? base : Math.max(wake+120, Math.min(base+60, bed-30, u+90)));
@@ -1741,7 +1868,7 @@ function addWater(n){
 function wonToast(){ toast(fresh(["Day won. Three goals down before you could talk yourself out of it.","That's the day. Won. Bank it and don't celebrate with a pizza.","Day won. Same guy who couldn't find his shoes this morning. Incredible."]),"good") }
 /* gaps: fix up any day this week that you did but never logged */
 let gapD=null;
-function gapsOf(d){ const r=S.days[d]; if(!r) return []; const dn=r.done||{}, out=[]; if(!moveHit(d)) out.push("move"); if(!trainHit(d)&&!banked(d)) out.push("train"); MEALS3.forEach(m=>{ if(!dn[m]) out.push(m) }); if(!dn.water) out.push("water"); return out }
+function gapsOf(d){ const r=S.days[d]; if(!r) return []; const dn=r.done||{}, out=[]; if(!moveHit(d)) out.push("move"); if(!trainHit(d)&&!banked(d)) out.push("train"); MEALS3.forEach(m=>{ if(!dn[m]&&!eatOff(m)) out.push(m) }); if(!dn.water) out.push("water"); return out }
 function openGaps(d){ gapD=d; renderGaps(); openM("mJob") }
 function renderGaps(){
   const d=gapD, g=gapsOf(d), {day}=nowParts(), L={move:"🚶 Moved (a walk, golf, on your feet)",train:"🏋️ Trained",water:"💧 2 litres of water",breakfast:"🍳 Breakfast",lunch:"🥗 Lunch",dinner:"🥩 Dinner"};
@@ -1760,9 +1887,8 @@ function fixGap(k,g){
   save(); renderGaps(); render(); buzz();
 }
 /* sessions wait in line instead of being stuck to a weekday */
-const QUEUE=[1,2,3,4,5,6];
-const nextPlan = () => QUEUE.includes(S.next) ? S.next : 1;
-function sessionDone(day){ const r=dayRec(day), k=planKey(day); r.did=k; r.done.workout=Date.now(); if(QUEUE.includes(k)) S.next=k%6+1 }
+const nextPlan = () => planQ().includes(S.next) ? S.next : 1;
+function sessionDone(day){ const r=dayRec(day), k=planKey(day); r.did=k; r.done.workout=Date.now(); if(planQ().includes(k)) S.next=k%planQ().length+1 }
 function restMath(day){ const left=wkTarget("train")-weekCount(day,trainHit), days=weekDays(day).filter(x=>x>day).length; return left<=0?"":left<=days?` ${left} session${left>1?"s":""} to fit in ${days} day${days>1?"s":""}. Still doable.`:` That's ${left} session${left>1?"s":""} and ${days} day${days===1?"":"s"} left this week. The math is not on your side.` }
 
 function kgSeries(){ const m={}; for(const c of S.checkins) if(c.kg) m[c.date]=c.kg; for(const [d,k] of Object.entries(S.weights||{})) if(k) m[d]=k; return Object.keys(m).sort().map(d=>({date:d,kg:m[d]})) }
@@ -1873,8 +1999,9 @@ function renderWeekCard(){
 }
 function renderMini(){
   const el=document.getElementById("goalMini"), p=S.profile;
-  if(!p||!p.startKg){ el.className="card arm"; el.innerHTML=`<b>Set your starting point</b><div class="sm mu" style="margin:4px 0 12px">Weight, goal, and when you get up and go to bed. One minute.</div><button class="btn fire" onclick="openSetup()">Set it up</button>`; return }
-  const now=latestKg()??p.startKg, lost=+(p.startKg-now).toFixed(1), span=p.startKg-p.goalKg, pct=span>0?Math.max(0,Math.min(100,Math.round(lost/span*100))):0;
+  if(!p||!p.startKg){ el.className="card arm"; el.innerHTML=`<b>Set your starting point</b><div class="sm mu" style="margin:4px 0 12px">Weight, goal, and when you get up and go to bed. One minute.</div><button class="btn fire" onclick="startSetup()">Set it up</button>`; return }
+  const now=latestKg()??p.startKg, lost=+(p.startKg-now).toFixed(1), span=p.startKg-(p.goalKg||p.startKg), pct=span>0?Math.max(0,Math.min(100,Math.round(lost/span*100))):0;
+  if(!p.goalKg||p.goalKg>=p.startKg){ const v=S.bench.length, c=Object.values(S.days).filter(r=>(r.done||{}).workout).length; el.className="card mini"; el.innerHTML=`<button class="minib" onclick="go('progress')"><span><b class="disp">${c}</b> session${c===1?"":"s"}</span><span class="grow"></span><span class="sm mu">${p.goalKg?`${now} kg, aiming for ${p.goalKg}`:v?`${v} lift${v===1?"":"s"} logged`:"done so far"}</span></button>`; return }
   el.className="card mini"; el.innerHTML=`<button class="minib" onclick="go('progress')"><span><b class="disp">${now}</b> kg</span><span class="grow"><span class="gbar" style="margin:0"><i style="width:${Math.max(2,pct)}%"></i></span></span><span class="sm mu">${Math.max(0,+(now-p.goalKg).toFixed(1))} kg to go</span></button>`;
 }
 function tellGo(txt){
@@ -1905,21 +2032,151 @@ function toggleTask(id){
   if(t.act==="checkin" && !r.done[id]){ openEve(); return }
   if(t.act==="weekly" && !r.done[id]){ openCheckin(); return }
   const was=dayWon(day);
-  if(r.done[id]){ delete r.done[id]; if(id==="workout" && r.did!=null){ if(QUEUE.includes(r.did)) S.next=r.did; delete r.did } toast("Unticked. Changed your mind or lied the first time?","fire") }
+  if(r.done[id]){ delete r.done[id]; if(id==="workout" && r.did!=null){ if(planQ().includes(r.did)) S.next=r.did; delete r.did } toast("Unticked. Changed your mind or lied the first time?","fire") }
   else { r.done[id]=Date.now(); if(!was&&dayWon(day)) wonToast(); else toast(fill(fresh(ROASTS.done),{task:t.label}), "good"); buzz() }
   save(); renderToday();
 }
 
+/* ---------- sessions built from what you've got ---------- */
+/* id, name, works, gear it needs, level, sore spots to skip it for (k knees, b back, s shoulders, w wrists), weighted, how, cue, hold in seconds */
+const MV=[
+["pu","Push-ups","push","",1,"sw",0,["Hands a bit wider than your shoulders, body in a straight line.","Chest to about a fist off the floor, then push up."],"Hips sagging means the set's over. Knees down is fine."],
+["ipu","Bench or wall push-ups","push","",1,"",0,["Hands on a solid bench, table or wall, body straight.","Lower your chest to your hands, push back."],"Higher surface is easier. Lower it as you get stronger."],
+["dpu","Feet-up push-ups","push","",3,"sw",0,["Feet on a step or couch, hands on the floor.","Lower slowly, push up hard."],"Keep your stomach tight so your back doesn't dip."],
+["bp","Bench press","push","bb bench",2,"s",1,["Eyes under the bar, feet flat, shoulder blades squeezed together.","Lower to mid-chest, touch, press straight back up."],"Use the safeties or a spotter. Last rep hard, but clean."],
+["dbp","Dumbbell chest press","push","db",1,"s",1,["Lie on a bench or the floor, dumbbells over your chest.","Lower until your elbows are level with your body, press up."],"Wrists stacked over elbows the whole way."],
+["bdp","Band chest press","push","band",1,"",0,["Band behind your back at chest height, a handle in each hand.","Press forward until your arms are straight, back slowly."],"Step further forward if it's too easy."],
+["mcp","Machine chest press","push","gym",1,"",1,["Set the seat so the handles line up with mid-chest.","Press out, then take 2 seconds back."],"Back flat on the pad."],
+["kfp","Kettlebell floor press","push","kb",2,"s",1,["Lie on the floor, kettlebell held over your chest in one hand.","Lower until your elbow touches, press up. Do both sides."],"Wrist straight, bell resting on your forearm."],
+["bro","Band rows","pull","band",1,"",0,["Band around something solid at chest height.","Pull your elbows straight back, squeeze your shoulder blades, return slowly."],"Stand tall. No leaning back."],
+["dro","Dumbbell row","pull","db",1,"",1,["One hand on a bench or chair, back flat, dumbbell in the other.","Pull it to your hip, lower slowly. Both sides."],"Elbow brushes past your ribs."],
+["kro","Kettlebell row","pull","kb",1,"",1,["One hand on something solid, back flat.","Pull the bell to your hip, lower slowly. Both sides."],"Don't twist to get it up."],
+["bbr","Barbell row","pull","bb",3,"b",1,["Hinge at the hips, back flat, bar hanging at arm's length.","Pull it to your belly button, lower with control."],"If your torso is bouncing, take weight off."],
+["pup","Pull-ups","pull","pull",3,"s",0,["Hang with hands just wider than your shoulders.","Pull until your chin clears the bar, lower all the way."],"Can't get one? Jump up and lower for 5 seconds."],
+["ngp","Slow lower pull-ups","pull","pull",2,"s",0,["Step or jump to the top of the bar.","Lower yourself over 5 seconds. Step back up."],"This is how you get your first real one."],
+["lat","Lat pulldown","pull","gym",1,"",1,["Hands just wider than your shoulders, chest up.","Pull the bar to your collarbone, let it up slowly."],"Pull with your elbows, not your hands."],
+["cro","Seated cable row","pull","gym",1,"",1,["Sit tall, knees soft.","Pull to your stomach, squeeze, then reach forward slowly."],"No rocking."],
+["sna","Reverse snow angels","pull","",1,"",0,["Face down, arms by your sides, chest just off the floor.","Sweep your arms out and overhead, then back."],"Thumbs up, neck long, slow."],
+["sup","Superman pulls","pull","",1,"b",0,["Face down, arms out in front, lift your chest a little.","Pull your elbows to your ribs, reach out again."],"Small lift. You're not trying to fly."],
+["bfp","Band face pulls","pull","band",1,"",0,["Band at head height.","Pull to your forehead, elbows high and wide."],"Light band, slow reps. Good for desk shoulders."],
+["sq","Bodyweight squats","squat","",1,"k",0,["Feet shoulder width, sit back like there's a chair.","Thighs about level, then stand tall."],"Heels stay down."],
+["bxs","Chair squats","squat","",1,"",0,["Sit back until you just touch a chair, stand up without rocking.","Take 3 seconds on the way down."],"Higher chair is easier on the knees."],
+["gob","Goblet squats","squat","db/kb",1,"k",1,["Hold one weight against your chest.","Sit down between your knees, chest up, stand."],"Elbows inside your knees at the bottom."],
+["bsq","Band squats","squat","band",1,"k",0,["Stand on the band, handles at your shoulders.","Sit down, stand up against it."],"Knees follow your toes."],
+["bbs","Barbell squat","squat","bb",3,"kb",1,["Bar across your upper back, feet shoulder width.","Sit down under control, drive up."],"Use the safety bars. Every time."],
+["lpr","Leg press","squat","gym",1,"k",1,["Feet shoulder width on the plate.","Lower until your knees hit about 90 degrees, press."],"Lower back stays on the pad."],
+["lun","Reverse lunges","squat","",2,"k",0,["Step back, drop the back knee towards the floor.","Push through the front heel to stand. Swap legs."],"Count each leg."],
+["ssq","Split squats, back foot up","squat","",3,"k",0,["Back foot on a couch or bench.","Lower straight down, drive up. Both sides."],"Hate it? That's how you know it works."],
+["stu","Step-ups","squat","stairs",1,"k",0,["One foot fully on a solid step.","Stand up through that heel, lower slowly. Both sides."],"Don't push off the back foot."],
+["wal","Wall sit","squat","",1,"k",0,["Back against a wall, thighs as low as you can hold.","Stay there."],"Breathe. Swearing also helps.",30],
+["glb","Glute bridges","hinge","",1,"",0,["On your back, knees bent, feet flat.","Drive your hips up, squeeze 2 seconds, lower."],"Push through your heels."],
+["sgb","Single leg glute bridges","hinge","",2,"",0,["Same as a glute bridge with one leg straight out.","Hips stay level. Both sides."],"Slow beats high."],
+["brd","Band Romanian deadlifts","hinge","band",1,"b",0,["Stand on the band, handles at your thighs, knees soft.","Hips back, back flat, then stand up."],"Feel it in the back of your legs, not your back."],
+["drd","Dumbbell Romanian deadlifts","hinge","db",2,"b",1,["Dumbbells at your thighs, knees soft.","Push your hips back, slide the weights down, stand up."],"Stop when you feel the stretch."],
+["kbs","Kettlebell swings","hinge","kb",2,"b",1,["Hinge, hike the bell back between your legs.","Snap your hips forward, let it float to chest height."],"It's a hip snap, not a squat or an arm lift."],
+["ddl","Deadlift","hinge","bb",3,"b",1,["Bar over the middle of your feet, back flat, chest up.","Push the floor away, stand tall, lower with control."],"Back rounds, set ends."],
+["lcu","Hamstring curl machine","hinge","gym",1,"",1,["Pad just above your heels.","Curl, squeeze, return over 2 seconds."],"No slamming the stack."],
+["pik","Pike push-ups","shoulder","",2,"sw",0,["Hands and feet on the floor, hips high like an upside down V.","Lower your head towards the floor, press up."],"Feet closer to your hands makes it harder."],
+["bop","Band overhead press","shoulder","band",1,"s",0,["Stand on the band, handles at your shoulders.","Press overhead, lower slowly."],"Squeeze your stomach so your back doesn't arch."],
+["dop","Dumbbell shoulder press","shoulder","db",1,"s",1,["Dumbbells at your shoulders, sitting or standing.","Press up, lower to ear height."],"Ribs down, no leaning back."],
+["bbo","Barbell overhead press","shoulder","bb",3,"sb",1,["Bar at your collarbone, hands just outside your shoulders.","Press straight up, head through at the top."],"Squeeze your backside the whole set."],
+["dla","Dumbbell side raises","shoulder","db",1,"",1,["Light dumbbells at your sides.","Raise to just under shoulder height, lower slowly."],"Lighter than your ego wants."],
+["bpa","Band pull-aparts","shoulder","band",1,"",0,["Hold the band in front at chest height, arms straight.","Pull it apart until it touches your chest."],"Shoulder blades together."],
+["arc","Arm circles and Y raises","shoulder","",1,"",0,["Arms out, small slow circles both ways.","Then raise your arms into a Y, thumbs up, lower slowly."],"Looks easy. Wait for rep 10."],
+["dcu","Dumbbell curls","arms","db",1,"",1,["Elbows at your sides, palms up.","Curl, squeeze, lower for 2 seconds."],"No swinging."],
+["bcu","Band curls","arms","band",1,"",0,["Stand on the band, elbows at your sides.","Curl up, lower slowly."],"Only your forearms move."],
+["btp","Band tricep pushdowns","arms","band",1,"",0,["Anchor the band up high.","Elbows tucked, push down until your arms are straight."],"Elbows don't move."],
+["dte","Dumbbell overhead tricep extensions","arms","db",2,"s",1,["One dumbbell in both hands overhead.","Lower it behind your head, straighten your arms."],"Elbows point at the ceiling."],
+["cgp","Close-grip push-ups","arms","",2,"sw",0,["Hands under your shoulders, elbows tucked.","Down slowly, push up."],"Knees down is fine."],
+["tow","Towel curls","arms","",1,"",0,["Loop a towel under one foot, hold both ends.","Curl up while your leg fights back. Both arms."],"You set the difficulty. Don't cheat yourself."],
+["cbp","Cable pushdowns","arms","gym",1,"",1,["Elbows pinned at your sides.","Push down until straight, back up to chest height."],"Slow on the way up."],
+["plk","Plank","core","",1,"s",0,["Forearms down, body in a straight line.","Squeeze everything and hold."],"Breathe.",30],
+["dbg","Dead bugs","core","",1,"",0,["On your back, arms up, knees over your hips.","Lower the opposite arm and leg, back stays flat on the floor. Swap."],"Slow. This one protects your back."],
+["bdg","Bird dogs","core","",1,"",0,["On hands and knees.","Reach the opposite arm and leg out, pause, swap."],"Don't let your hips tip."],
+["sit","Sit-ups","core","",1,"b",0,["Knees bent, feet flat.","Curl up to sitting, lower for 2 seconds."],"Don't pull on your neck."],
+["mtc","Mountain climbers","core","",2,"sw",0,["Push-up position.","Drive your knees to your chest one at a time."],"Hips low.",30],
+["spl","Side plank","core","",2,"s",0,["On one forearm, body straight, hips up.","Hold, then swap sides."],"Half the time each side.",40],
+["lrs","Leg raises","core","",2,"b",0,["On your back, hands under your hips.","Raise straight legs, lower slowly without touching the floor."],"Back lifting off the floor? Bend your knees."],
+["hkr","Hanging knee raises","core","pull",2,"s",0,["Hang from the bar.","Bring your knees up to your chest, lower slowly."],"No swinging."],
+["smc","Suitcase carry","core","db/kb",1,"",1,["Heavy weight in one hand, walk tall for 30 steps.","Swap hands, walk back."],"Don't lean. That's the whole exercise."]
+];
+/* cardio: id, name, gear, sore spots, steady how, hard how */
+const CV=[
+["walk","Brisk walk","","",["Walk at a pace where you can talk, but you'd rather not.","No stopping at the shops."],["3 minutes easy, then 1 minute as fast as you can walk. Keep repeating.","Use a hill if you've got one."]],
+["run","Run","run","k",["Slow enough to hold a conversation.","Walk breaks are allowed."],["5 minutes easy. Then 1 minute hard, 2 minutes walking, over and over.","Finish with 5 easy."]],
+["bike","Bike","bike","",["Steady spin, breathing a bit harder than normal."],["5 minutes easy. Then 30 seconds hard, 90 seconds easy, over and over.","Finish easy."]],
+["row","Rower","rower","b",["Legs, then body, then arms. Reverse it on the way back.","Long strokes, steady pace."],["5 minutes easy. Then 1 minute hard, 1 minute easy, over and over."]],
+["tread","Incline treadmill walk","tread","",["Set a slope you can hold without grabbing the rails."],["3 minutes flat, 2 minutes steep, over and over."]],
+["swim","Swim","pool","",["Easy laps. Rest at the wall when you need it."],["One lap hard, one lap easy, over and over."]],
+["rope","Skipping","rope","k",["1 minute on, 1 minute off, over and over."],["30 seconds fast, 30 seconds off, over and over."]],
+["box","Punching bag","bag","sw",["2 minute rounds, 1 minute off. Light and moving."],["2 minute rounds, last 30 seconds flat out, 1 minute off."]],
+["stair","Stairs","stairs","k",["Up at a steady pace, easy on the way down. Repeat."],["Up fast, walk down. Repeat until the time's gone."]],
+["march","March and move","","",["In front of the TV: march on the spot, step side to side, punch the air.","Change the move every minute."],["40 seconds quick, 20 seconds slow. Change the move each round."]]
+];
+const GEAR=[["band","🎗️","Resistance bands"],["db","🏋️","Dumbbells"],["kb","🔔","Kettlebell"],["bb","🏗️","Barbell and plates"],["bench","🛏️","Weight bench"],["pull","🚪","Pull-up bar"],["gym","🏢","Full gym"],["bike","🚲","Bike or exercise bike"],["rower","🚣","Rower"],["tread","🏃","Treadmill"],["pool","🏊","Pool or beach"],["rope","🪢","Skipping rope"],["bag","🥊","Punching bag"],["stairs","🪜","Stairs or a step"]];
+const LEN={15:[3,3,40],20:[4,3,45],30:[6,3,50],45:[7,4,60],60:[8,4,75]};
+const SHAPES={
+  full:[["Full Body A",["squat","push","pull","core","hinge","arms","shoulder","core"]],["Full Body B",["hinge","pull","shoulder","core","squat","push","arms","core"]],["Full Body C",["push","squat","pull","core","arms","hinge","shoulder","core"]]],
+  split:[["Upper A",["push","pull","shoulder","arms","core","push","pull","arms"]],["Legs and Core A",["squat","hinge","core","squat","hinge","core","squat","core"]],["Upper B",["pull","push","arms","shoulder","core","pull","push","arms"]],["Legs and Core B",["hinge","squat","core","hinge","squat","core","hinge","core"]]],
+  ppl:[["Push",["push","shoulder","push","arms","core","push","shoulder","arms"]],["Pull",["pull","hinge","pull","arms","core","pull","arms","core"]],["Legs",["squat","hinge","squat","core","hinge","squat","core","core"]]],
+  mix:[["Strength A",["squat","push","pull","core","hinge","arms","shoulder","core"]],["Cardio and Core","hard"],["Strength B",["hinge","pull","push","core","squat","shoulder","arms","core"]],["Long and Easy","easy"]],
+  cardio:[["Long and Easy","easy"],["Hard and Fast","hard"],["Full Body Circuit",["squat","push","pull","core","hinge","core","shoulder","arms"]]]
+};
+function gearSet(s){ const g=new Set(s.gear||[]); if(g.has("gym")) ["db","kb","bb","bench","pull","bike","rower","tread","stairs"].forEach(x=>g.add(x)); if((s.move||[]).includes("run")) g.add("run"); if((s.move||[]).includes("bike")) g.add("bike"); if((s.move||[]).includes("swim")) g.add("pool"); return g }
+function mvPool(s,pat,bare){
+  const g=bare?new Set():gearSet(s), lv={new:1,some:2,fit:3}[s.lvl]||1, sore=(s.sore||[]);
+  const ok=x=>x[2]===pat && (!x[3] || x[3].split(" ").every(n=>n.split("/").some(y=>g.has(y)))) && x[4]<=lv && ![...x[5]].some(c=>sore.includes(c)) && !(sore.includes("f")&&/floor|on your back|Face down|hands and knees|Forearms|forearm|Push-up position|Knees bent, feet flat/i.test(x[7].join(" ")));
+  // real gear first, then the ones closest to your level
+  return MV.filter(ok).sort((a,b)=>(b[3]?1:0)-(a[3]?1:0) || b[4]-a[4]);
+}
+function mkSession(s,name,pats,n,len,bare){
+  const [cnt,sets,rest]=LEN[len]||LEN[30], strong=s.aim==="strong", lv=s.lvl||"new", used=new Set(), items=[], seen={};
+  for(const pat of pats){ if(items.length>=cnt) break;
+    const p=mvPool(s,pat,bare).filter(x=>!used.has(x[0])); if(!p.length) continue;
+    const top=p.slice(0,Math.max(3,Math.ceil(p.length*.7))), x=top[(n+(seen[pat]=(seen[pat]??-1)+1))%top.length]; used.add(x[0]);
+    const hold=x[9]?Math.round(x[9]*({new:.7,some:1,fit:1.5}[lv])/5)*5:0, main=items.length<2, reps=strong&&x[6]&&main?6:x[6]?(lv==="new"?12:10):({new:8,some:12,fit:15}[lv]);
+    items.push({n:x[1], s:lv==="new"&&sets>3?3:sets, r:{pup:"as many as you can",ngp:"5 reps",smc:"30 steps each hand",hkr:"10 reps"}[x[0]]||(hold?`${hold} seconds`:`${reps} reps`), rest:strong&&x[6]&&main?rest+45:rest, w:!!x[6], how:x[7], cue:x[8]});
+  }
+  return {name, focus:`About ${len} minutes. ${items.length} moves, ${strong?"heavier with longer rests":"short rests, keep it moving"}.`, items};
+}
+function mkCardio(s,name,kind,n,len){
+  const g=gearSet(s), sore=s.sore||[], mv=s.move||["walk"], can=CV.filter(c=>(!c[2]||g.has(c[2]))&&![...c[3]].some(x=>sore.includes(x))&&(c[0]!=="walk"||mv.includes("walk")||!mv.length)&&(c[0]!=="march"||kind==="hard"));
+  const l=can.filter(c=>c[0]!=="march"), c=(l.length?l:[CV.at(-1)])[n%(l.length||1)], core=kind==="hard"&&len>15?mkSession(s,"",["core","core"],n,20).items.slice(0,2):[];
+  const min=kind==="easy"?Math.max(20,Math.round(len*1.3/5)*5):Math.max(10,len-core.length*5);
+  return {name, focus:kind==="easy"?"Easy pace, longer time. Good for your heart and your head.":"Short bursts, then recover. Go at your own hard, not someone else's.", items:[{n:c[1],s:1,r:`${min} minutes`,rest:0,how:kind==="easy"?c[4]:c[5],cue:"Tick it off when you're done."},...core]};
+}
+let _bp=null,_bk="";
+function built(){
+  const s=S.setup; if(!s||!s.split||s.split==="classic") return null;
+  const shape=SHAPES[s.split]||SHAPES.full, L=s.split==="mix"||s.split==="split"?4:3;
+  // "keep it fresh" swaps the exercises each time you've been right through the list
+  let round=0; if(s.vary){ const {day}=nowParts(); round=Math.floor(Object.entries(S.days).filter(([d,r])=>d<day&&d>=(s.at||"")&&(r.done||{}).workout).length/L) }
+  const k=JSON.stringify([s.split,s.gear,s.move,s.lvl,s.sore,s.len,s.aim,round]); if(k===_bk) return _bp;
+  const p={}; shape.forEach(([nm,x],i)=>{ p[i+1]=typeof x==="string"?mkCardio(s,nm,x,i+round,s.len||30):mkSession(s,nm,x,i+round*2,s.len||30) });
+  p.quick={...mkSession(s,"Quick 15",["squat","push","pull","core"],round,15),focus:"Fifteen minutes with what you've got. Still counts."};
+  p.hotel={...mkSession(s,"Hotel Room",["push","squat","core","hinge","pull"],round,20,true),focus:"No gear. Just the floor and whatever's solid."};
+  p[0]={name:"Recovery",focus:"Easy movement and a stretch. Rest is part of it.",items:[{n:(s.move||[]).includes("walk")||!(s.move||[]).length?"Easy walk":"Easy movement, your pick",s:1,r:"20 minutes",rest:0,how:["Slow and easy. Loosen up, don't sweat."],cue:"Tick it off when you're done."},PLAN[0].items[1]]};
+  _bk=k; return _bp=p;
+}
+const planQ=()=>{ const b=built(); return b?Object.keys(b).map(Number).filter(n=>n>0):[1,2,3,4,5,6] };
+const offDay=d=>Array.isArray(S.settings.trainDays)&&S.settings.trainDays.length>0&&!S.settings.trainDays.includes(dowOf(d));
+const MVLBL={walk:"Go for a walk",run:"Go for a run",bike:"Go for a ride",swim:"Go for a swim",any:"Move for 30 minutes"};
+const moveLbl=()=>{ const m=(S.setup||{}).move||[]; return m.length===1?MVLBL[m[0]]||MVLBL.any:m.length&&!m.includes("walk")?MVLBL.any:MVLBL.walk };
+const otherAim=()=>!!(S.setup&&S.setup.aim&&S.setup.aim!=="lose");
+/* lines about Josh's own life stay with Josh */
+const MINE=/Josh|golf|short game|eBay|on-call|polo shirt/i, FATTY=/\bfat\b|\bgut\b|belly|wider mirror|scale/i;
+function lineOk(x){ return !(S.guest&&MINE.test(x)) && !(S.guest&&otherAim()&&FATTY.test(x)) }
+
 /* ---------- train ---------- */
 let selPlan=null;
-const planShort = k => (XPLAN[k]||PLAN[k]).name;
+const planShort = k => planOf(k).name;
 function alreadyDid(){ const {day}=nowParts(), was=dayWon(day); sessionDone(day); save(); renderTrain(); buzz(); if(!was&&dayWon(day)) wonToast(); else toast("Logged. I'm trusting you. Weird feeling for both of us.","good") }
 function renderTrain(){
   const {day}=nowParts(), tk=planKey(day), k=selPlan==null?tk:selPlan, isToday=String(k)===String(tk), p=planOf(k), w=isToday ? (S.workouts[day] ||= {}) : {};
   const sa=sessionAct(day), done=dayRec(day).done.workout, n=weekCount(day,trainHit), t=wkTarget("train");
   document.getElementById("trainSub").textContent = n>=t ? `${n} of ${t} this week. You've earned the rest. Anything now is extra.` : `${n} of ${t} this week. Miss a day and the session waits for you.`;
   const chip=(x)=>`<button class="pc ${String(x)===String(k)?"sel":""}" onclick="selPlan=${typeof x==="number"?x:`'${x}'`};renderTrain()">${String(x)===String(tk)?`<small>${done?"Done today":"Up next"}</small>`:""}${planShort(x)}</button>`;
-  const start=typeof tk==="number"&&tk?tk:nextPlan(), line=QUEUE.map((_,i)=>(start-1+i)%6+1);
+  const start=typeof tk==="number"&&tk?tk:nextPlan(), line=planQ().map((_,i,q)=>(start-1+i)%q.length+1);
   document.getElementById("week").innerHTML = `<div class="pcs">${(line.includes(tk)?[]:[tk]).concat(line).map(chip).join("")}</div><div class="xs mu" style="margin:10px 0 6px">Short on time, sore or away</div><div class="pcs">${["quick","hotel","stretch",0].filter(x=>x!==tk).map(chip).join("")}</div>`;
   let html = sa && isToday ? `<div class="card swapcard"><div class="h2 disp" style="margin:0 0 4px;font-size:17px">${sa.icon} ${esc(sa.label)} is today's session</div><div class="sm mu">That counts. The plan below is only if you want extra.</div></div>` : "";
   html += `<div class="card"><div class="row between"><div><div class="xs mu">${isToday?"Today":"Preview"}</div><div class="h2 disp" style="margin:2px 0 0">${p.name}</div><div class="sm mu" style="margin-top:4px">${p.focus}</div></div>${isToday&&done?'<span class="tag ok">Done</span>':""}</div>
@@ -1927,7 +2184,7 @@ function renderTrain(){
   p.items.forEach((ex,i)=>{
     const sets = w[i]?.sets || [];
     let sug = "";
-    if(ex.w){ const lastFor = [...S.bench].reverse().find(b=>b.reps===ex.r); if(lastFor) sug = lastFor.complete ? `Last time: ${lastFor.kg}kg and you finished every set. Try ${lastFor.kg+2.5}kg today.` : `Last time: ${lastFor.kg}kg but you missed some reps. Stay at ${lastFor.kg}kg and finish every set.` }
+    if(ex.w){ const lastFor = [...S.bench].reverse().find(b=>b.reps===ex.r&&(b.n||"Bench press")===ex.n); if(lastFor) sug = lastFor.complete ? `Last time: ${lastFor.kg}kg and you finished every set. Try ${lastFor.kg+2.5}kg today.` : `Last time: ${lastFor.kg}kg but you missed some reps. Stay at ${lastFor.kg}kg and finish every set.` }
     const amt = ex.s===1 ? ex.r : ex.s===10&&/up to/.test(ex.r) ? `10 rounds, ${ex.r}` : `${ex.s} sets of ${ex.r}`;
     html += `<div class="ex"><div class="row between" style="gap:8px;align-items:flex-start"><b>${ex.n}</b><span class="pill" style="white-space:nowrap">${amt}</span></div>${ex.rest?`<div class="xs mu" style="margin-top:3px">Rest ${ex.rest>=60?(ex.rest%60?`${Math.floor(ex.rest/60)} min ${ex.rest%60} sec`:`${ex.rest/60} min`):`${ex.rest} sec`} between sets</div>`:""}<ol class="howto">${ex.how.map(x=>`<li>${x}</li>`).join("")}</ol><div class="tip">👉 ${ex.cue}</div>`;
     if(ex.w) html += `<div class="wt"><input type="number" inputmode="decimal" step="2.5" placeholder="kg" value="${w[i]?.kg??""}" ${isToday?"":"disabled"} onchange="setKg(${i},this.value)"><span class="sm mu">${sug||"Type the weight you're lifting, in kg"}</span></div>`;
@@ -1947,9 +2204,9 @@ function finishWorkout(){
   const {day,dow}=nowParts(), p=todayPlan(), w=S.workouts[day]||{};
   const total=p.items.reduce((a,e)=>a+e.s,0), got=p.items.reduce((a,e,i)=>a+(w[i]?.sets||[]).filter(Boolean).length,0);
   if(got < Math.ceil(total*.75)){ toast(`${got} of ${total} sets. That's not a session, that's a warm-up with ambition. Finish it.`,"fire"); document.getElementById("session").classList.add("shake"); setTimeout(()=>document.getElementById("session").classList.remove("shake"),500); return }
-  p.items.forEach((ex,i)=>{ if(ex.w && w[i]?.kg){ S.bench = S.bench.filter(b=>!(b.date===day&&b.reps===ex.r)); S.bench.push({date:day,kg:w[i].kg,reps:ex.r,complete:(w[i].sets||[]).filter(Boolean).length>=ex.s}) } });
+  p.items.forEach((ex,i)=>{ if(ex.w && w[i]?.kg){ S.bench = S.bench.filter(b=>!(b.date===day&&b.reps===ex.r&&(b.n||"Bench press")===ex.n)); S.bench.push({n:ex.n,date:day,kg:w[i].kg,reps:ex.r,complete:(w[i].sets||[]).filter(Boolean).length>=ex.s}) } });
   const was=dayWon(day); sessionDone(day); save();
-  toast(got===total ? "Every set. Every rep. Who are you and what did you do with the old Josh?" : "Done. Not perfect, but done beats perfect.", "good");
+  toast(got===total ? "Every set. Every rep. Who are you and what did you do with the old one?" : "Done. Not perfect, but done beats perfect.", "good");
   if(!was&&dayWon(day)) setTimeout(wonToast,4300);
   buzz(); renderTrain();
 }
@@ -1961,9 +2218,10 @@ function startRest(sec){
   tick(); restT=setInterval(tick,1000);
 }
 function renderBench(){
-  const b=S.bench.slice(-20);
+  const by={}; for(const x of S.bench) (by[x.n||"Bench press"] ||= []).push(x); const top=Object.entries(by).sort((x,y)=>y[1].length-x[1].length)[0]; const b=top?top[1].slice(-20):[], nm=top?top[0]:built()?"Lifting":"Bench";
+  document.getElementById("benchTtl").textContent=nm==="Bench press"?"Bench log":nm+" log";
   document.getElementById("benchBest").textContent = b.length ? `Best ${Math.max(...b.map(x=>x.kg))}kg` : "";
-  document.getElementById("benchChart").innerHTML = b.length<2 ? `<div class="empty sm">Log 2 bench sessions to see the line go up. Or not.</div>` : lineChart(b.map(x=>x.kg), b.map(x=>x.date.slice(5)), false);
+  document.getElementById("benchChart").innerHTML = b.length<2 ? `<div class="empty sm">Log a weight in 2 sessions to see the line go up. Or not.</div>` : lineChart(b.map(x=>x.kg), b.map(x=>x.date.slice(5)), false);
 }
 
 /* ---------- charts ---------- */
@@ -2089,12 +2347,12 @@ function togglePantry(k){ const s=pantryHave(); s.has(k)?s.delete(k):s.add(k); S
 function clearPantry(){ S.pantry=[]; save(); renderEat() }
 function pantryMatches(){
   const have=pantryHave(); if(!have.size) return [];
-  return mealKeys().map(x=>{ const got=x.keys.filter(r=>r.some(k=>have.has(k))); return {...x, got, miss:x.keys.filter(r=>!r.some(k=>have.has(k)))} })
+  return mealKeys().filter(x=>!hid(x.m)).map(x=>{ const got=x.keys.filter(r=>r.some(k=>have.has(k))); return {...x, got, miss:x.keys.filter(r=>!r.some(k=>have.has(k)))} })
     .filter(x=>x.got.length && x.miss.length<=2 && x.got.length>=x.miss.length)
     .sort((a,b)=>a.miss.length-b.miss.length || b.got.length-a.got.length);
 }
 const pantryLabel=r=>[].concat(r).map(k=>(PANTRY_ITEMS.find(x=>x[0]===k)||[,k])[1]).join(" or ");
-const CAT_LABEL={breakfast:"Breakfast",lunch:"Lunch",dinner:"Dinner",snacks:"Snack",sweet:"Dessert",flavour:"Flavour",out:"Eating out"};
+const CAT_LABEL={breakfast:"Breakfast",lunch:"Lunch",dinner:"Dinner",snacks:"Snack",sweet:"Dessert",flavour:"Flavour",out:"Eating out",mix:"Mix"};
 function renderPantry(){
   const have=pantryHave(), res=pantryMatches(), ready=res.filter(x=>!x.miss.length), near=res.filter(x=>x.miss.length);
   const chips=PANTRY.map(([g,items])=>`<div class="xs mu pg">${g}</div><div class="pchips">${items.map(([k,l])=>`<button class="pchip ${have.has(k)?"on":""}" onclick="togglePantry('${k}')" aria-pressed="${have.has(k)}">${have.has(k)?"✓ ":""}${l}</button>`).join("")}</div>`).join("");
@@ -2112,7 +2370,7 @@ let eatTab="today", eatOpen=null, eatQ="", eatMood="";
 /* picture for each meal: first match wins, name first, then what's in it */
 const ICONS=[[/taco|fajita|enchilada|tortilla|rancheros/,"🌮"],[/burrito|wrap|quesadilla|kebab|pita\b|flatbread|roll-up/,"🌯"],[/burger|maccas|hungry jack/,"🍔"],[/sausage/,"🌭"],[/^tofu and/,"🥡"],[/subway/,"🥪"],[/mexican rest/,"🌮"],[/thai take/,"🍜"],[/bbq at/,"🔥"],[/pizza/,"🍕"],[/prawn|seafood|mussel|laksa|tom yum/,"🍤"],[/sushi|poke|japanese/,"🍣"],[/ramen|noodle|pho|pad thai|vietnamese/,"🍜"],[/salmon|barra|snapper|fish|tuna/,"🐟"],[/spaghetti|pasta|linguine|lasagne|gnocchi|italian/,"🍝"],[/curry|vindaloo|rendang|massaman|dal\b|indian|tandoori/,"🍛"],[/soup|stew|minestrone|beef chilli$|miso soup/,"🍲"],[/smoothie|shake|lassi/,"🥤"],[/coffee|affogato|tiramisu|café/,"☕"],[/hot chocolate/,"🍫"],[/pancake|french toast/,"🥞"],[/cheesecake|carrot cake|mug cake|pavlova/,"🍰"],[/chocolate|choc |cherry ripe|protein ball|protein bar/,"🍫"],[/popcorn/,"🍿"],[/sandwich|toastie|melt|banh mi|bakery|roll\b/,"🥪"],[/salad$|salad,|roast chook salad|lettuce cups|greek or|san choy/,"🥗"],[/lamb|kofta|moussaka/,"🍖"],[/steak|beef|kangaroo|meatball|rissole|bulgogi|bibimbap|korean/,"🥩"],[/chicken|chook|turkey|kfc|nando|rooster/,"🍗"],[/pork|ham\b|bacon|san choy|yum cha|chinese/,"🥓"],[/omelette|egg|shakshuka|frittata|scramble/,"🍳"],[/oats|porridge|bircher|\bweet-|chia/,"🥣"],[/yoghurt|berr/,"🫐"],[/toast|crispbread|cracker/,"🍞"],[/banana/,"🍌"],[/apple/,"🍎"],[/pear/,"🍐"],[/mango/,"🥭"],[/pineapple/,"🍍"],[/watermelon/,"🍉"],[/grape/,"🍇"],[/mandarin/,"🍊"],[/corn/,"🌽"],[/potato|chips/,"🥔"],[/eggplant/,"🍆"],[/cucumber|pickle|zucchini/,"🥒"],[/carrot|hummus/,"🥕"],[/tomato|caprese/,"🍅"],[/capsicum/,"🫑"],[/cheese|haloumi|feta|ricotta|babybel/,"🧀"],[/nut|almond/,"🥜"],[/christmas/,"🎄"],[/pub|drinks|bistro/,"🍺"],[/golf/,"⛳"],[/airport|hotel/,"✈️"]];
 const CATICON={breakfast:"🍳",lunch:"🥗",dinner:"🍽️",snacks:"🥜",out:"🍴",sweet:"🍨",flavour:"🌶️"};
-function mealIcon(m,cat){ if(cat==="flavour") return m.t.includes("Spicy")?"🌶️":"🌿"; const n=m.n.toLowerCase(), h=ICONS.find(([re])=>re.test(n)); return h?h[1]:CATICON[cat] }
+function mealIcon(m,cat){ if(m.i) return m.i; if(cat==="flavour") return m.t.includes("Spicy")?"🌶️":"🌿"; const n=m.n.toLowerCase(), h=ICONS.find(([re])=>re.test(n)); return h?h[1]:CATICON[cat] }
 const MEAT=/chicken|chook|beef|steak|rump|sirloin|mince|lamb|pork|ham\b|bacon|chorizo|sausage|turkey|kangaroo|salmon|tuna|fish|prawn|barra|snapper|ling\b|mussel|oyster|anchov|shrimp|stock|worcestershire|jerky|chuck|brisket|salami|prosciutto/;
 const allTxt=m=>m._x ||= [m.n,m.d,...m.ing,...m.t].join(" ").toLowerCase();
 const quickM=m=>m.t.some(x=>{ const k=/^(\d+) min$/.exec(x); return (k&&+k[1]<=15)||x==="No cook"||x==="Quick" });
@@ -2131,10 +2389,130 @@ const MOODS=[
   ["nomeat","🥬 No meat",m=>!MEAT.test(m.ing.join(" ").toLowerCase().replace(/baby spinach/g,""))&&m.kcal>0],
   ["xmas","🎄 Christmas",m=>m.t.some(x=>x==="Christmas"||x==="Holidays")]
 ];
-const FOODCATS=["breakfast","lunch","dinner","snacks","sweet"], ALLCATS=[...FOODCATS,"flavour","out"];
+const FOODCATS=["breakfast","lunch","dinner","snacks","sweet"], ALLCATS=[...FOODCATS,"flavour","out","mix"];
 /* anything off the menu is graded as the menu, not by scary words like parmi or curry */
 let _menuG=null;
 function menuGrade(txt){ if(!_menuG){ _menuG=new Map(); for(const c of ALLCATS) for(const m of MEALS[c]) _menuG.set(m.n.toLowerCase(), c==="out"?2:1) } return _menuG.get(String(txt||"").trim().toLowerCase()) }
+
+/* ---------- mix it up: protein x flavour x how it's served ---------- */
+const MIXP=[ // key, name, buy, protein, cal, pan, tray, group, picture
+["breast","chicken breast","170g chicken breast, sliced",44,215,"6 to 8 minutes, turning, until there's no pink left","18","bird","🍗"],
+["thigh","chicken thigh","170g chicken thigh, trimmed, cut up",36,260,"8 to 10 minutes, turning, until cooked right through","22","bird","🍗"],
+["turkey","turkey","170g turkey breast, sliced",41,200,"6 to 8 minutes, turning, until there's no pink left","18","bird","🍗"],
+["steak","steak","170g rump, sliced across the grain",40,250,"2 minutes in a smoking hot pan, in one layer","8","red","🥩"],
+["mince","beef mince","170g lean beef mince",37,260,"8 minutes, broken up, until it's dark and crisp","15","red","🥩"],
+["lamb","lamb","160g lean lamb leg, in strips",37,265,"3 to 4 minutes, high heat","12","red","🍖"],
+["pork","pork","170g pork fillet, sliced",39,215,"5 to 6 minutes, until just cooked through","16","pork","🥓"],
+["roo","kangaroo","160g kangaroo fillet, sliced",38,175,"2 minutes, high heat. Leave it pink or it goes tough","8","red","🥩"],
+["prawn","prawn","200g green prawns, peeled",36,170,"3 minutes, until pink and curled","8","sea","🍤"],
+["salmon","salmon","140g salmon fillet",30,290,"4 minutes skin down, 2 on the other side","12","sea","🐟"],
+["white","white fish","180g firm white fish fillet",35,170,"3 to 4 minutes a side, until it flakes","12","sea","🐟"],
+["squid","calamari","180g calamari, scored and sliced",29,170,"90 seconds, very hot pan. Any longer and it's rubber","6","sea","🦑"],
+["tofu","tofu","180g firm tofu, pressed and cubed",24,230,"8 minutes, turning, until every side is crisp","22","veg","🥡"],
+["tempeh","tempeh","140g tempeh, sliced thin",27,270,"3 minutes a side, until golden","18","veg","🥡"],
+["halo","haloumi","80g light haloumi, sliced",21,220,"1 to 2 minutes a side, until golden","12","cheese","🧀"],
+["chick","chickpea","1 cup tinned chickpeas, drained and dried",15,240,"8 minutes, until they start to crackle","22","veg","🫘"],
+["bbean","black bean","1 cup tinned black beans, drained",15,230,"5 minutes, until hot and a bit crisp","15","veg","🫘"]
+];
+const MIXF=[ // key, name, sauce, extra cal, veg, bases, tags, protein groups it doesn't suit, one liner
+["satay","Satay","1 tbsp natural peanut butter, 1 tbsp soy, lime, 1 tsp sriracha, hot water to loosen",110,"Cucumber, carrot, coriander","rice noodle salad cup","Asian,Spicy","cheese","Peanut, lime and a bit of heat."],
+["teri","Teriyaki","1.5 tbsp soy, 2 tsp honey, garlic, ginger",60,"Broccolini, edamame, spring onion","rice noodle salad cup","Asian","cheese","Sticky, salty, sweet."],
+["gochu","Gochujang","1 tbsp gochujang, 1 tbsp soy, 1 tsp honey, 1 tsp sesame oil",90,"Bean sprouts, zucchini, spring onion","rice noodle salad cup taco","Asian,Spicy","cheese","Slow Korean burn."],
+["basil","Thai basil","1 tbsp oyster sauce, 1 tsp fish sauce, garlic, 2 chopped chillies, big handful of basil",40,"Green beans, capsicum","rice noodle cup salad","Asian,Spicy","cheese","Street stall flavour, five minute sauce."],
+["swchil","Sweet chilli and lime","1.5 tbsp sweet chilli sauce, lime, coriander",60,"Capsicum, snow peas, red onion","rice noodle salad wrap cup","Asian","","Sweet, sharp, easy."],
+["bbsauce","Black bean sauce","1 tbsp black bean sauce, 1 tsp soy, garlic, ginger",50,"Capsicum, onion, broccoli","rice noodle cup","Asian","cheese","Takeaway shop, your pan."],
+["hgar","Honey garlic","2 tsp honey, 1 tbsp soy, 3 garlic cloves",60,"Broccoli, snow peas","rice noodle tray salad","Asian","cheese","Everyone likes this one."],
+["lemgr","Lemongrass","1 tbsp lemongrass paste, 1 tbsp fish sauce, half tsp sugar, lime, chilli",35,"Cucumber, carrot, mint, lettuce","noodle rice salad cup","Asian,Spicy","cheese","Fresh, fishy, zingy."],
+["miso","Miso and ginger","1 tbsp white miso, 1 tsp honey, ginger, 1 tsp sesame oil",80,"Bok choy, mushrooms","rice noodle tray salad","Asian","cheese","Deep and savoury."],
+["char","Char siu","1 tbsp hoisin, 1 tbsp soy, 1 tsp honey, five spice",70,"Bok choy, spring onion","rice noodle wrap cup","Asian","cheese","Sweet, dark, charred edges."],
+["tand","Tandoori","2 tbsp Greek yoghurt, 1 tbsp tandoori paste, lemon",50,"Cucumber, tomato, red onion, mint","rice wrap salad tray","Indian,Spicy","","Char, spice, cold yoghurt."],
+["tikka","Tikka masala","1 tbsp tikka paste, 100g passata, 2 tbsp Greek yoghurt",80,"Spinach, onion","rice wrap spud","Indian,Comfort","","Saucy, no cream."],
+["madras","Madras","1 tbsp madras curry paste, 150g tinned diced tomatoes",60,"Cauliflower, green beans","rice spud tray","Indian,Spicy","","Hot and tomatoey."],
+["hari","Harissa","1 tbsp harissa, lemon, 1 tsp honey, 2 tbsp Greek yoghurt on top",70,"Carrot, zucchini, mint","cous pita salad tray","Middle Eastern,Spicy","","North African heat."],
+["shaw","Shawarma","1 tsp each cumin, paprika and turmeric, garlic, lemon, 2 tbsp garlic yoghurt",50,"Tomato, cucumber, pickled onion, parsley","pita cous salad tray","Middle Eastern","","Kebab shop without the kebab shop."],
+["zaat","Za'atar and lemon","1 tbsp za'atar, 2 tsp olive oil, lemon",90,"Tomato, cucumber, parsley, radish","pita cous salad tray","Middle Eastern","","Herby, lemony, toasty."],
+["moroc","Moroccan","2 tsp ras el hanout, 1 tsp honey, lemon, 1 tbsp chopped apricots",60,"Carrot, capsicum, coriander","cous salad tray spud","Middle Eastern","","Warm spice, a bit sweet."],
+["greek","Lemon and oregano","Lemon, oregano, garlic, 2 tsp olive oil, 2 tbsp tzatziki",100,"Tomato, cucumber, red onion, olives","pita salad tray cous","Mediterranean","","Greek holiday on a plate."],
+["chimi","Chimichurri","2 tbsp chimichurri: parsley, oregano, garlic, chilli, vinegar, oil",90,"Rocket, tomato, red onion","tray salad wrap spud","","","Green, sharp, garlicky."],
+["pesto","Pesto","1 tbsp basil pesto, lemon",90,"Cherry tomatoes, spinach, zucchini","pasta salad tray wrap","Mediterranean","","Basil, garlic, done."],
+["putt","Puttanesca","100g passata, capers, 6 olives, garlic, chilli flakes",70,"Cherry tomatoes, rocket","pasta tray cous","Mediterranean,Spicy","","Salty, punchy, Italian."],
+["chip","Chipotle and lime","1 tbsp chipotle in adobo, lime, cumin, 1 tbsp Greek yoghurt on top",40,"Corn, capsicum, red onion, coriander","taco rice salad spud wrap","Mexican,Spicy","","Smoke and lime."],
+["tacos","Taco spice","2 tsp salt-reduced taco seasoning, 3 tbsp salsa, lime",40,"Lettuce, tomato, corn, coriander","taco rice salad spud","Mexican","","Taco night, any night."],
+["caj","Cajun","2 tsp Cajun seasoning, lemon, 1 tbsp Greek yoghurt on top",40,"Corn, celery, capsicum, slaw","wrap rice salad tray","Spicy","","Louisiana dust, big crust."],
+["jerk","Jerk","2 tsp jerk seasoning, lime, half a mango diced",80,"Red onion, cabbage, coriander","rice wrap salad taco","Spicy,Summer","","Caribbean heat, cold mango."],
+["peri","Peri peri","1.5 tbsp peri peri sauce, lemon, garlic",40,"Corn, slaw, tomato","wrap rice salad tray","Spicy,Fakeaway","","Lemon, chilli, char."],
+["bbq","Smoky BBQ","1 tbsp BBQ sauce, smoked paprika, garlic powder, apple cider vinegar",50,"Slaw, corn, pickles","wrap spud tray salad","Comfort","","Backyard without the backyard."],
+["buff","Buffalo","1.5 tbsp hot sauce, 1 tsp butter, 2 tbsp Greek yoghurt on top",60,"Celery, carrot, cos lettuce","wrap salad spud cup","Spicy,Fakeaway","","Wing sauce on real food."],
+["must","Honey mustard","1 tbsp Dijon, 1 tsp honey, 2 tbsp Greek yoghurt",60,"Green beans, rocket, apple","tray salad wrap spud","","","Tangy, creamy, no mayo."],
+["mush","Mushroom and thyme","150g mushrooms, thyme, garlic, 1 tsp Dijon, 2 tbsp light evaporated milk",60,"Spinach, green beans","pasta tray spud","Comfort","","Creamy without the cream."]
+];
+const MIXB={ // name, buy, protein, cal, how
+rice:["rice bowl","Half cup cooked rice",3,110,"Hot rice in a bowl, veg on one side, "],
+noodle:["noodles","60g dry rice noodles",3,210,"Soak or boil the noodles, drain them well and toss them through with the veg. Then add "],
+wrap:["wrap","1 wholemeal wrap",5,170,"Warm the wrap, veg down the middle, then "],
+taco:["tacos","3 small corn tortillas",3,150,"Char the tortillas in a dry pan, fill them with the veg and "],
+salad:["salad","Big bowl of mixed salad leaves",2,30,"Toss the leaves and veg with a squeeze of citrus or vinegar, then pile on "],
+cup:["lettuce cups","4 iceberg or cos lettuce leaves",1,15,"Spoon it into the lettuce: veg first, then "],
+tray:["tray bake with potatoes","200g baby potatoes, halved",4,150,""],
+cous:["couscous","Third of a cup dry couscous",6,185,"Boiling water on the couscous, lid on 5 minutes, fluff it. Veg through it, then "],
+pita:["pita plate","1 small wholemeal pita",5,140,"Warm the pita, salad next to it, then "],
+spud:["loaded sweet potato","1 medium sweet potato, about 200g",3,170,"Microwave the sweet potato 7 minutes, split it, veg in, then "],
+pasta:["pasta","60g dry wholemeal pasta",7,205,"Boil the pasta, keep a splash of the water, toss it with the veg and "]
+};
+const mixN=n=>({prawn:"prawns",chickpea:"chickpeas","black bean":"black beans"})[n]||n;
+const MIXI=new Map(), cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+MEALS.mix=[];
+for(const F of MIXF) for(const P of MIXP){
+  if(F[7].split(" ").includes(P[7])||(F[0]==="bbsauce"&&P[0]==="bbean")) continue;
+  for(const b of F[5].split(" ")){ const B=MIXB[b];
+    MIXI.set(P[0]+"|"+F[0]+"|"+b, MEALS.mix.length);
+    const tr=b==="tray", quick=!tr, t=[tr?"One tray":"20 min"]; F[6].split(",").filter(Boolean).forEach(x=>t.push(x)); if(P[7]==="veg"||P[7]==="cheese") t.push("Meat-free"); if(b==="salad"||b==="cup") t.push("Low carb");
+    MEALS.mix.push({n:`${F[1]} ${P[1]} ${B[0]}`, d:F[8], x:[P[0],F[0],b], i:P[8], ing:[P[2],F[2],F[4],B[1]], how:tr
+      ?["Mix the flavour ingredients. Coat the "+mixN(P[1])+" in half and keep the other half clean, away from anything raw.",`Potatoes on a tray with spray oil and salt, 220°C, 35 minutes all up.`,`Add the veg that likes heat for the last 20 minutes, and the ${mixN(P[1])} for the last ${P[6]} minutes, until cooked through.`,"Clean half of the sauce over the top. Anything fresh and leafy goes on last."]
+      :["Mix the flavour ingredients. Coat the "+mixN(P[1])+" in half and keep the other half clean, away from anything raw.",`Hot pan, spray oil. ${cap1(mixN(P[1]))} for ${P[5]}. Quick-fry any veg that's better hot.`,B[4]+`the ${mixN(P[1])}. Clean half of the sauce over the top.`],
+      p:P[3]+B[2]+2, kcal:Math.round((P[4]+F[3]+B[3]+40)/10)*10, t});
+  }
+}
+let mx={p:"",f:"",b:""};
+const mixOk=(p,f,b)=>{ const i=MIXI.get(p+"|"+f+"|"+b); return i!=null && !hid(MEALS.mix[i]) };
+function mixList(q){ return MEALS.mix.map((m,i)=>({m,i,cat:"mix"})).filter(({m})=>(!q.p||m.x[0]===q.p)&&(!q.f||m.x[1]===q.f)&&(!q.b||m.x[2]===q.b)&&!hid(m)) }
+let mixAt=null;
+function mixSet(k,v){ mx[k]=mx[k]===v?"":v; if(!mixList(mx).length){ const keep=mx[k]; mx={p:"",f:"",b:""}; mx[k]=keep } mixSpin(1) }
+function mixSpin(quiet){ const l=mixList(mx); if(!l.length){ mixAt=null; renderEat(); return } const o=l.filter(x=>x.i!==mixAt); mixAt=pick(o.length?o:l).i; if(!quiet) buzz(); renderEat() }
+function renderMix(){
+  const all=mixList({}), l=mixList(mx); if(mixAt==null||!l.some(x=>x.i===mixAt)) mixAt=l.length?pick(l).i:null;
+  const has=(k,v)=>mixList({...mx,[k]:v}).length;
+  const row=(k,title,items)=>`<div class="xs mu pg">${title}</div><div class="seg moods mixr" data-k="${k}">${items.map(([v,n])=>`<button class="${mx[k]===v?"on":""}" style="${has(k,v)?"":"opacity:.4"}" aria-pressed="${mx[k]===v}" onclick="mixSet('${k}','${v}')">${n}</button>`).join("")}</div>`;
+  const pos={}; document.querySelectorAll(".mixr").forEach(e=>pos[e.dataset.k]=e.scrollLeft);
+  const okP=new Set(all.map(x=>x.m.x[0]));
+  document.getElementById("eatList").innerHTML=`<p class="sm mu" style="margin:0 0 4px">Tap what you feel like and leave the rest. I'll fill in the blanks. ${all.length.toLocaleString()} combinations, every one with a recipe.</p>
+  ${row("p","Protein",MIXP.filter(p=>okP.has(p[0])).map(p=>[p[0],p[8]+" "+cap1(p[1])]))}${row("f","Flavour",MIXF.map(f=>[f[0],f[1]]))}${row("b","Served as",Object.entries(MIXB).map(([k,b])=>[k,cap1(b[0])]))}
+  <button class="btn fire" style="margin:4px 0 12px" onclick="mixSpin()">🎲 Spin it${l.length>1?` · ${l.length.toLocaleString()} options`:""}</button>`
+  +(mixAt==null?`<div class="card"><b>Nothing fits that.</b></div>`:mealCard(MEALS.mix[mixAt],"mix","mix:"+mixAt,`<span class="pill">Mix</span>`));
+  document.querySelectorAll(".mixr").forEach(e=>{ if(pos[e.dataset.k]) e.scrollLeft=pos[e.dataset.k] });
+}
+
+/* ---------- what you don't eat ---------- */
+const NOEAT={
+  meat:["No meat or fish",/chicken|chook|beef|steak|rump|sirloin|\bmince\b|lamb|pork|\bham\b|bacon|chorizo|sausage|turkey|kangaroo|salmon|tuna|fish|prawn|barra|snapper|\bling\b|mussel|oyster|anchov|shrimp|chicken stock|beef stock|worcestershire|jerky|chuck|salami|calamari|sardine|pastrami|seafood|brisket|kimchi|laksa paste|tom yum/],
+  red:["No red meat",/beef|steak|rump|sirloin|lamb|pork|\bham\b|bacon|chorizo|kangaroo|jerky|chuck|salami|pastrami|brisket/],
+  pork:["No pork",/pork|\bham\b|bacon|chorizo|salami|smoked sausage/],
+  sea:["No seafood",/salmon|tuna|fish|prawn|barra|snapper|\bling\b|mussel|oyster|anchov|shrimp|calamari|sardine|seafood|kimchi|laksa paste|tom yum|worcestershire|puttanesca|surimi|sushi/],
+  dairy:["No dairy",/yoghurt|chees|\bmilk\b|feta|haloumi|ricotta|\bbutter\b|parmesan|mozzarella|bocconcini|tzatziki|\bbrie\b|cream|protein powder|pesto|chocolate|naan|labne|protein bar|babybel|whey|scoop|dukkah and feta/,/coconut milk|coconut cream|peanut butter|almond milk/g],
+  gluten:["No gluten",/bread|toast|sourdough|\bwraps?\b|\brolls?\b|\bbun\b|wholemeal|pasta|spaghetti|linguine|lasagne|noodle|\bsoy\b|oats|panko|flour|couscous|bulgur|barley|naan|pita|cracker|crispbread|hoisin|oyster sauce|teriyaki|weet|muesli|beer|sausage|kecap|gnocchi|crumb|biscuit|\bmiso\b|stock|seasoning|tortilla|rye\b|black bean sauce|gochujang|worcestershire|pastry|sponge|vegemite|tabbouleh|burger|pizza|bar\b/,/rice noodles?|cornflour|corn tortillas?|lettuce wraps?|rice paper rolls?/g],
+  nuts:["No nuts",/almond|walnut|cashew|peanut|\bnuts?\b|pesto|satay|romesco|hazelnut|muesli|dukkah|praline|massaman|protein bar/],
+  egg:["No egg",/\beggs?\b|mayo|omelette|frittata|meringue|pavlova|egg noodles|okonomiyaki|caesar/],
+  hot:["Nothing spicy",/chilli|sriracha|jalape|gochujang|harissa|cajun|hot sauce|chipotle|vindaloo|madras|jerk|peri peri|tabasco|cayenne|laksa/]
+};
+let _hidK="";
+function eatRules(){ const s=S.setup||{}; return {d:(s.diet||[]).filter(k=>NOEAT[k]), w:String(s.avoid||"").toLowerCase().split(/[,\n;]+|\band\b/).map(x=>x.trim().replace(/[^a-z' -]/g,"").replace(/(es|s)$/,"")).filter(x=>x.length>2)} }
+function hid(m){
+  const r=eatRules(), k=r.d.join()+"|"+r.w.join(); if(k!==_hidK){ _hidK=k; _pool={}; _cnt={} } if(k==="|") return false;
+  if(m._hk===k) return m._h; const t=(m.n+" | "+m.ing.join(" | ")).toLowerCase();
+  m._hk=k; return m._h = r.d.some(x=>NOEAT[x][1].test(NOEAT[x][2]?t.replace(NOEAT[x][2],""):t)) || r.w.some(w=>t.includes(w));
+}
+let _cnt={};
+const eatOff=s=>{ const t=S.settings.tasks.find(x=>x.id===s); return !!t && Array.isArray(t.days) && !t.days.length };
 
 /* ---------- today's menu ---------- */
 /* same picks all day, on every device: the date decides the order, Swap moves along it */
@@ -2143,17 +2521,23 @@ const slotCat=s=>s==="snack"?"snacks":s;
 const NOAUTO=["Uses leftovers","Prep ahead","Slow cook","Slow cooker","Batch","Meal prep","Emergency","The test","Damage control","Late fallback"];
 let _pool={};
 function menuPool(slot,day){
-  const k=slot+day; if(_pool[k]) return _pool[k];
+  hid(MEALS.lunch[0]); const k=slot+day; if(_pool[k]) return _pool[k];
   const cat=slotCat(slot), dow=new Date(day+"T12:00:00").getDay(), md=day.slice(5), xmas=md>="12-20"||md<="01-02";
   const ate=new Set(); for(let i=1;i<=6;i++) for(const f of (S.days[addDays(day,-i)]||{}).food||[]) ate.add(f.n);
   const rnd=dayRand(day+slot);
-  const p=MEALS[cat].map((m,i)=>({m,i,cat,r:rnd()})).filter(({m})=>m.kcal && !/leftover/i.test(m.n) && !ate.has(m.n) && !m.t.some(x=>NOAUTO.includes(x)) && (dow===0||dow===6||!m.t.includes("Weekend")) && (xmas||!m.t.includes("Christmas"))).sort((a,b)=>a.r-b.r);
+  const slow=m=>m.t.some(x=>{ const k=/^(\d+) min$/.exec(x); return (k&&+k[1]>20)||x==="One tray"||x==="Weekend"||x==="Family"||x==="One pot" });
+  const all=MEALS[cat].map((m,i)=>({m,i,cat,r:rnd()}));
+  // a slice of the mix joins lunch and dinner, a different slice every day
+  if(slot==="lunch"||slot==="dinner"){ const M=MEALS.mix, seen=new Set(); for(let k=0;k<90;k++){ const i=Math.floor(rnd()*M.length); if(!seen.has(i)&&M[i].p>=20){ seen.add(i); all.push({m:M[i],i,cat:"mix",r:rnd()}) } } }
+  let p=all.filter(({m})=>!hid(m)).filter(({m})=>m.kcal && !/leftover/i.test(m.n) && !ate.has(m.n) && !m.t.some(x=>NOAUTO.includes(x)) && (dow===0||dow===6||!m.t.includes("Weekend")) && (xmas||!m.t.includes("Christmas"))).sort((a,b)=>a.r-b.r);
+  if((S.setup||{}).cook==="fast"){ const f=p.filter(x=>!slow(x.m)); if(f.length>=6) p=f }
+  if(!p.length) p=[...all].filter(({m})=>!hid(m)&&m.kcal); if(!p.length) p=all;
   return _pool[k]=p;
 }
 function menuState(){ const {day}=nowParts(); return S.menu&&S.menu.day===day?S.menu:{day,n:{},pin:{}} }
 function menuFind(n){ for(const cat of ALLCATS){ const i=MEALS[cat].findIndex(m=>m.n===n); if(i>=0) return {m:MEALS[cat][i],i,cat} } return null }
 function menuPick(slot){
-  const {day}=nowParts(), st=menuState(), pin=st.pin[slot]&&menuFind(st.pin[slot]); if(pin) return pin;
+  const {day}=nowParts(), st=menuState(), pin=st.pin[slot]&&menuFind(st.pin[slot]); if(pin&&!(pin.cat!=="out"&&hid(pin.m))) return pin;
   if(slot==="lunch" && day.endsWith("12-25") && !st.n.lunch) return menuFind("Christmas lunch");
   const p=menuPool(slot,day); let at=st.n[slot]||0;
   // dinner shouldn't be lunch again
@@ -2163,11 +2547,11 @@ function menuPick(slot){
 function menuSwap(slot){ const {day}=nowParts(), st=menuState(), p=menuPool(slot,day), cur=menuPick(slot); delete st.pin[slot]; const at=p.findIndex(x=>x.m===cur.m); st.n[slot]=((at<0?(st.n[slot]||0):at)+1)%p.length||p.length; S.menu=st; eatOpen=null; save(); renderEat() }
 function menuShuffle(){ const {day}=nowParts(), r=dayRec(day); for(const [s] of MEAL_SLOTS) if(!r.done[s]) menuSwap(s); buzz() }
 function menuPin(cat,i){
-  const m=MEALS[cat][i], slot=cat==="snacks"||cat==="sweet"?"snack":cat==="out"?(slotNow()==="snack"?"dinner":slotNow()):cat, st=menuState();
+  const m=MEALS[cat][i], slot=cat==="snacks"||cat==="sweet"?"snack":cat==="out"||cat==="mix"?(slotNow()==="snack"?"dinner":slotNow()):cat, st=menuState();
   st.pin[slot]=m.n; S.menu=st; save(); toast(`${m.n}. It's on today's menu, so now you have to ${cat==="out"?"order it like that":"actually make it"}.`,"good"); eatGo("today"); scrollTo(0,0); buzz();
 }
 function renderMenu(){
-  const {day}=nowParts(), r=dayRec(day), P=MEAL_SLOTS.map(([s,l])=>[s,l,menuPick(s)]), prot=P.reduce((a,x)=>a+(x[2].m.p||0),0), eaten=s=>s!=="snack"&&r.done[s];
+  const {day}=nowParts(), r=dayRec(day), P=MEAL_SLOTS.filter(([s])=>!eatOff(s)).map(([s,l])=>[s,l,menuPick(s)]), prot=P.reduce((a,x)=>a+(x[2].m.p||0),0), eaten=s=>s!=="snack"&&r.done[s];
   document.getElementById("eatList").innerHTML=`<div class="row between"><div><div class="h2 disp" style="margin:0">Today's menu</div><div class="sm mu">About ${prot}g protein across the day</div></div><button class="btn sm" style="flex:none" onclick="menuShuffle()">🎲 Shuffle</button></div>`
     + P.map(([s,l,x])=>{ const f=eaten(s)&&(r.food||[]).filter(f=>f.slot===s).at(-1);
       if(eaten(s)) return `<div class="slotl"><span class="xs mu">${l}</span></div><div class="meal"><div class="row"><span class="mico">✅</span><span class="grow"><b>${esc(f?f.n:l+" logged")}</b><div class="tmeta">Eaten. That one's done.</div></span></div></div>`;
@@ -2178,9 +2562,9 @@ function renderMenu(){
 /* ---------- eat ---------- */
 function mealCard(m,cat,key,extra,slot){
   const {day}=nowParts(), r=dayRec(day), open=eatOpen===key, isOut=cat==="out", isFl=cat==="flavour", i=+key.split(":")[1], fav=(S.favs||[]).includes(m.n);
-  const canLog=["breakfast","lunch","dinner"].includes(cat);
+  const canLog=["breakfast","lunch","dinner"].includes(cat), ls=slot&&slot!=="snack"?slot:cat;
   const mac=isFl?`about ${m.kcal} cal a serve`:[m.p?`${m.p}g protein`:"",m.kcal?`about ${m.kcal} cal`:""].filter(Boolean).join(" · ");
-  const log=isFl?"":canLog&&r.done[cat]?`<span class="tag ok">Logged</span>`:isOut?`<button class="btn sm fire" style="flex:none" onclick="logOut(${i}${slot?`,'${slot}'`:""})">Log it</button>`:`<button class="btn sm fire" style="flex:none" onclick="logMeal('${cat}',${i})">Log it</button>`;
+  const log=isFl?"":(canLog||slot)&&r.done[ls]?`<span class="tag ok">Logged</span>`:isOut?`<button class="btn sm fire" style="flex:none" onclick="logOut(${i}${slot?`,'${slot}'`:""})">Log it</button>`:`<button class="btn sm fire" style="flex:none" onclick="logMeal('${cat}',${i}${cat==="mix"&&slot?`,'${slot}'`:""})">Log it</button>`;
   return `<div class="meal ${open?"open":""}" id="m-${cat}-${i}"><div class="mtop"><button class="mhead" onclick="eatOpen=${open?"null":`'${key}'`};renderEat()" aria-expanded="${open}"><span class="mico">${mealIcon(m,cat)}</span><span class="mtx"><b>${m.n}</b><span class="how">${m.d}</span></span></button><button class="fav ${fav?"on":""}" onclick="favMeal('${cat}',${i})" aria-label="${fav?"Unsave":"Save"} ${m.n.replace(/"/g,"")}" aria-pressed="${fav}">${fav?"♥":"♡"}</button></div>
     ${open?`<div class="recipe"><div class="xs mu rh">${isOut?"Order":"You need"}</div><ul>${m.ing.map(x=>`<li>${x}</li>`).join("")}</ul><div class="xs mu rh">${isOut?"How to play it":"How to make it"}</div><ol>${m.how.map(x=>`<li>${x}</li>`).join("")}</ol>${slot||isFl?"":`<div class="mact"><button class="btn sm" onclick="menuPin('${cat}',${i})">📌 Put it on today's menu</button></div>`}</div>`:""}
     <div class="row between" style="margin-top:8px;gap:8px;align-items:flex-end"><div style="display:flex;flex-wrap:wrap;gap:4px 0">${extra||""}${mac?`<span class="pill hot">${mac}</span>`:""}${m.t.map(x=>`<span class="pill">${x}</span>`).join("")}</div>${log}</div></div>`;
@@ -2189,8 +2573,8 @@ function favMeal(cat,i){ const n=MEALS[cat][i].n, f=new Set(S.favs||[]); f.has(n
 /* what the list is showing right now, after search and mood */
 function eatHits(noMood){
   const words=eatQ.toLowerCase().split(/\s+/).filter(Boolean), mood=!noMood&&MOODS.find(x=>x[0]===eatMood), cats=words.length||eatTab==="today"?ALLCATS:[eatTab], out=[];
-  for(const cat of cats) (MEALS[cat]||[]).forEach((m,i)=>{ if(words.every(w=>allTxt(m).includes(w)) && (!mood||mood[2](m,cat))) out.push({m,i,cat}) });
-  // name matches first
+  for(const cat of cats) (MEALS[cat]||[]).forEach((m,i)=>{ if((cat==="out"||!hid(m)) && words.every(w=>allTxt(m).includes(w)) && (!mood||mood[2](m,cat))) out.push({m,i,cat}) });
+  // hand written first, then name matches
   return words.length?out.sort((a,b)=>words.every(w=>b.m.n.toLowerCase().includes(w))-words.every(w=>a.m.n.toLowerCase().includes(w))):out;
 }
 function eatFind(v){ eatQ=v.trim(); eatOpen=null; renderEat() }
@@ -2204,15 +2588,16 @@ function surprise(){
   const el=document.getElementById(`m-${x.cat}-${x.i}`); if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:"smooth"});
 }
 function renderEat(){
-  const tabs=[["today","🗓️ Today"],["pantry","🧺 What I've got"],["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snacks","Snacks"],["sweet","Dessert"],["flavour","Flavour"],["out","Eating out"],["swaps","Swaps"]];
-  const cnt=k=>k==="today"?"":k==="swaps"?SWAPS.length:k==="pantry"?((S.pantry||[]).length?pantryMatches().filter(x=>!x.miss.length).length:""):MEALS[k].length;
+  const tabs=[["today","🗓️ Today"],["mix","🎛️ Mix it up"],["pantry","🧺 What I've got"],["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snacks","Snacks"],["sweet","Dessert"],["flavour","Flavour"],["out","Eating out"],["swaps","Swaps"]];
+  const cnt=k=>{ hid(MEALS.lunch[0]); return k==="today"?"":k==="swaps"?SWAPS.length:k==="pantry"?((S.pantry||[]).length?pantryMatches().filter(x=>!x.miss.length).length:""):_cnt[k] ??= MEALS[k].filter(m=>k==="out"||!hid(m)).length };
   document.getElementById("eatSeg").innerHTML = tabs.map(([k,l])=>`<button class="${k===eatTab&&!eatQ?"on":""}" onclick="eatGo('${k}')">${l} <span class="cnt">${cnt(k)}</span></button>`).join("");
-  const plain=!eatQ&&["pantry","swaps"].includes(eatTab), pool=plain?[]:eatHits(true);
+  const plain=!eatQ&&["pantry","swaps","mix"].includes(eatTab), pool=plain?[]:eatHits(true);
   document.getElementById("eatTools").style.display=plain?"none":"";
   const moods=eatTab==="flavour"&&!eatQ?[]:MOODS.map(([k,l,f])=>[k,l,pool.filter(x=>f(x.m,x.cat)).length]).filter(x=>x[2]||x[0]===eatMood);
   document.getElementById("eatMoods").innerHTML=moods.map(([k,l,n])=>`<button class="${eatMood===k?"on":""}" aria-pressed="${eatMood===k}" onclick="setMood('${k}')">${l} <span class="cnt">${n}</span></button>`).join("");
   document.getElementById("eatMoods").style.display=moods.length?"":"none";
   if(!eatQ&&!eatMood&&eatTab==="today"){ renderMenu(); return }
+  if(!eatQ&&eatTab==="mix"){ renderMix(); return }
   if(!eatQ&&eatTab==="pantry"){ renderPantry(); return }
   if(!eatQ&&eatTab==="swaps"){ const su=slipUps(30); document.getElementById("eatList").innerHTML = (su.length?`<div class="card" style="margin:0 0 14px"><div class="h2 disp" style="margin:0 0 4px;font-size:17px">Your usual slip-ups</div><p class="sm mu" style="margin:0 0 10px">Built from what you've logged in the last 30 days. These are the ones that keep getting you.</p>${su.map(x=>`<div class="swap"><s>${esc(x.n)}${x.c>1?` ×${x.c}`:""}</s><span>➜</span><b>${esc(betterFor(x.n)||"Use the plate rule: palm of protein, two fists of veg, a fist of carbs. Or cook one from the plan.")}</b></div>`).join("")}</div>`:`<p class="sm mu" style="margin:0 0 10px">Log what you actually eat and your own slip-ups show up here with better options.</p>`) + `<p class="sm mu" style="margin:0 0 10px">Left is what you want. Right is what you have instead.</p>`+SWAPS.map(([a,b])=>`<div class="swap"><s>${a}</s><span>➜</span><b>${b}</b></div>`).join(""); return }
   const intro = eatQ||eatMood ? "" : {out:"You'll eat out sometimes. Here's what to order so it doesn't undo the week.",snacks:"Only if you're actually hungry. Bored doesn't count.",sweet:"Real dessert, sensible size. One serve, then the kitchen's closed.",flavour:"Plain chicken is why people quit. Make one of these on Sunday and nothing tastes boring all week."}[eatTab];
@@ -2220,7 +2605,7 @@ function renderEat(){
   document.getElementById("eatList").innerHTML = (intro?`<p class="sm mu" style="margin:0 0 10px">${intro}</p>`:"") + (many?`<p class="sm mu" style="margin:0 0 10px">${h.length} on the menu${h.length>60?". Showing the first 60":""}.</p>`:"")
     + (h.length?h.slice(0,many?60:999).map(x=>mealCard(x.m,x.cat,`${x.cat}:${x.i}`,many?`<span class="pill">${CAT_LABEL[x.cat]}</span>`:"")).join(""):`<div class="card"><b>Nothing matches that.</b><p class="sm mu" style="margin:6px 0 0">Try one word, like prawns or noodles, or turn off a filter.</p></div>`);
 }
-function logMeal(k,i){ const {day}=nowParts(), r=dayRec(day), m=MEALS[k][i], slot=k==="snacks"||k==="sweet"?"snack":k, was=dayWon(day); if(slot!=="snack") r.done[slot]=Date.now(); (r.food ||= []).push({id:"f"+Date.now().toString(36), slot, n:m.n, g:1, at:Date.now()}); save(); if(!was&&dayWon(day)) wonToast(); else toast(fill(fresh([...ROASTS.food.clean,...ROASTS.done]),{task:m.n,food:m.n}),"good"); renderEat(); buzz() }
+function logMeal(k,i,sl){ const {day}=nowParts(), r=dayRec(day), m=MEALS[k][i], slot=k==="snacks"||k==="sweet"?"snack":k==="mix"?sl||(nowParts().mins<930?"lunch":"dinner"):k, was=dayWon(day); if(slot!=="snack") r.done[slot]=Date.now(); (r.food ||= []).push({id:"f"+Date.now().toString(36), slot, n:m.n, g:1, at:Date.now()}); save(); if(!was&&dayWon(day)) wonToast(); else toast(fill(fresh([...ROASTS.food.clean,...ROASTS.done]),{task:m.n,food:m.n}),"good"); renderEat(); buzz() }
 function logOut(i,slot){ openFood(slot); ff.txt=MEALS.out[i].n; ff.g=2; ff.auto=true; renderFood() }
 
 
@@ -2296,6 +2681,7 @@ function consistency(days){
   return {pct: tot?Math.round(got/tot*100):100, caves};
 }
 function analyse(){
+  if(otherAim()){ const {day}=nowParts(), n=weekCount(day,trainHit), t=wkTarget("train"), con=consistency(14); return {kind:n>=t?"win":"first", con, line:n>=t?`${n} of ${t} sessions this week. You said you'd do it and then you did it. Freak behavior.`:`${n} of ${t} sessions this week. The plan's great. It's who's running it that worries me.`} }
   const c=S.checkins, withKg=kgSeries(), withW=c.filter(x=>x.waist), con=consistency(14);
   if(c.length<2 && withKg.length<2) return {kind:"first", line:fresh(ROASTS.progress.first), con};
   const first=withKg[0], last=withKg.at(-1);
@@ -2372,7 +2758,8 @@ async function viewPhoto(id){
 /* ---------- goal, setup, weigh-in, evening ---------- */
 function renderGoal(){
   const el=document.getElementById("goalCard"), p=S.profile;
-  if(!p||!p.startKg){ el.className="card arm"; el.innerHTML=`<b>Set your starting point</b><div class="sm mu" style="margin:4px 0 12px">Weight, goal, waist and your daily times. One minute. Then every day gets judged against it.</div><button class="btn fire" onclick="openSetup()">Set it up</button>`; return }
+  if(!p||!p.startKg){ el.className="card arm"; el.innerHTML=`<b>Set your starting point</b><div class="sm mu" style="margin:4px 0 12px">Weight, goal, waist and your daily times. One minute. Then every day gets judged against it.</div><button class="btn fire" onclick="startSetup()">Set it up</button>`; return }
+  if(!p.goalKg||p.goalKg>=p.startKg){ const {day}=nowParts(), c=Object.values(S.days).filter(r=>(r.done||{}).workout).length, wk=weekCount(day,trainHit); el.className="card goal"; el.innerHTML=`<span class="xs" style="color:var(--green)">The mission</span><div class="gk"><div><span class="xs mu">This week</span><b>${wk}/${wkTarget("train")}</b></div><div class="mid"><span class="xs mu">Sessions</span><b>${c}</b></div><div><span class="xs mu">Best run</span><b>${bestStreak()}</b></div></div><div class="sm mu">${{fit:"Getting fitter",strong:"Getting stronger",habit:"Showing up"}[(S.setup||{}).aim]||"Showing up"}. The scale's just for the record${p.goalKg?`, ${latestKg()??p.startKg} kg now and aiming for ${p.goalKg}`:""}.</div>`; return }
   const {day}=nowParts(), now=latestKg()??p.startKg, lost=+(p.startKg-now).toFixed(1), span=p.startKg-p.goalKg;
   const pct=span>0?Math.max(0,Math.min(100,Math.round(lost/span*100))):0, toGo=Math.max(0,+(now-p.goalKg).toFixed(1));
   const days=Math.max(1,Math.round((new Date(day+"T12:00:00")-new Date(p.startDate+"T12:00:00"))/864e5)+1);
@@ -2393,6 +2780,149 @@ async function shrink(f){
   const sc=Math.min(1,1400/Math.max(img.width,img.height)), c=document.createElement("canvas"); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(r,"image/jpeg",.82));
 }
+/* ---------- set it up around your life ---------- */
+let wz=null;
+const LIFE=[["desk","💻","Desk job"],["feet","🥾","On my feet all day"],["shift","🌙","Shifts that change"],["wfh","🏠","Work from home"],["kids","👶","Kids run the house"],["travel","🧳","Away a lot"],["oncall","📞","On call"],["study","📚","Studying"],["free","🌴","Retired or time's my own"]];
+const AIMS=[["lose","📉","Lose weight"],["fit","❤️","Get fitter"],["strong","💪","Get stronger"],["habit","🧠","Just be consistent"]];
+const LVLS=[["new","Starting from zero"],["some","On and off"],["fit","Already pretty fit"]];
+const SORES=[["k","Knees"],["b","Back"],["s","Shoulders"],["w","Wrists"],["f","Can't get down on the floor"]];
+const MOVES=[["walk","🚶","Walk"],["run","🏃","Run"],["bike","🚲","Ride"],["swim","🏊","Swim"]];
+const SPLITS=[["mix","A bit of everything","Strength, cardio and a long easy one"],["full","Full body each time","Best if your week's unpredictable"],["split","Upper and lower","Top half one day, legs the next"],["ppl","Push, pull, legs","The gym classic"],["cardio","Mostly cardio","Heart and lungs, one strength day"]];
+const STYLES=[["queue","Whenever I can","Sessions wait in line. Miss a day, nothing's lost."],["days","Same days each week","Pick your days. The rest are rest days."],["exact","Tell me exactly when","Set times, set days, no wriggle room."]];
+const WHENS=[["06:30","🌅","Before work"],["12:30","☀️","Middle of the day"],["17:30","🌇","After work"],["20:00","🌙","At night"],["","🤷","It changes"]];
+const ROUGH=[["2","Go easy","Cheeky. Mostly clean."],["3","Normal","Proper roasts, some swearing."],["5","No mercy","Vicious. Lots of swearing."]];
+const PINGS=[["chill","A few","About 7 a day"],["normal","Normal","About 14 a day"],["hunt","Hunt me","No limit"]];
+const COOKS=[["fast","⚡ 20 minutes, tops"],["any","🍳 Happy to cook"]];
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function startSetup(){ if(S.profile||S.setup) openSetup(); else openWiz() }
+function openWiz(){
+  const s=S.setup, st=S.settings, had=!!S.profile;
+  wz={i:0, had, heard:null, a:s?JSON.parse(JSON.stringify({...s,days:st.trainDays||[],rough:String(st.maxHeat),pings:st.vol,off:offDaysNow()})):{
+    note:"", aim:"lose", life:[], off:had?offDaysNow():[0,6], gear:had?["band","bb","bench"]:[], move:["walk"], lvl:had?"some":"new", sore:[], n:had?wkTarget("train"):3, len:30, split:had?"classic":"mix", vary:true, style:st.timing==="exact"?"exact":"queue", days:[1,3,5], when:"", diet:[], avoid:"", cook:"any", meals:["breakfast","lunch","dinner"], rough:had?String(st.maxHeat):"3", pings:st.vol||"normal" }};
+  if(!["2","3","5"].includes(wz.a.rough)) wz.a.rough=+wz.a.rough>=4?"5":+wz.a.rough>=3?"3":"2";
+  if(!wz.a.days.length) wz.a.days=[1,3,5]; wz.r0=wz.a.rough;
+  renderWiz(); openM("mWiz");
+}
+const offDaysNow=()=>[0,1,2,3,4,5,6].filter(i=>(S.settings.usual||[])[i]==="off");
+function wTog(k,v){ const a=wz.a[k], i=a.indexOf(v); i<0?a.push(v):a.splice(i,1); renderWiz(1) }
+function wSet(k,v){ wz.a[k]=v; renderWiz(1) }
+/* reads a plain description and ticks the boxes. Nothing gets sent anywhere */
+function readLife(txt){
+  const t=" "+txt.toLowerCase().replace(/[’`]/g,"'")+" ", a=wz.a, got=[];
+  const no=w=>new RegExp("(\\bno\\b|\\bnot\\b|without|don't|dont|haven't|havent|can't|cant|cannot|hate|never|\\bbad\\b|isn't|avoid)[^.,;!?]{0,22}("+w+")").test(t), has=w=>new RegExp("("+w+")").test(t), yes=w=>has(w)&&!no(w);
+  const add=(k,v,l)=>{ if(!a[k].includes(v)) a[k].push(v); got.push(l) }, set=(k,v,l)=>{ a[k]=v; got.push(l) };
+  const dow={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+  if(yes("desk|office|sit all day|sitting all day|computer")) add("life","desk","Desk job");
+  if(yes("on my feet|labour|tradie|construction|nurse|warehouse|retail|hospitality|waiter|chef|cleaner|builder|electrician|plumber")) add("life","feet","On your feet");
+  if(yes("shift ?work|shifts|roster|night shift|nights|fifo|fly in")) add("life","shift","Changing shifts");
+  if(yes("work from home|working from home|wfh|remote")) add("life","wfh","Work from home");
+  if(yes("\\bkids?\\b|children|toddler|\\bbaby\\b|newborn|daughter|\\bson\\b|single (mum|mom|dad)|parent")) add("life","kids","Kids");
+  if(yes("travel|away a lot|hotel|on the road|fifo|fly in")) add("life","travel","Away a lot");
+  if(yes("on[- ]call")) add("life","oncall","On call");
+  if(yes("student|study|\\buni\\b|university")) add("life","study","Studying");
+  if(yes("retired|don't work|not working|between jobs")||has("retired|don't work")) add("life","free","Time's your own");
+  if(has("lose|drop|weight off|slim|cut down|fat loss|get lean")) set("aim","lose","Lose weight"); else if(yes("stronger|build muscle|muscle|bulk|gain")) set("aim","strong","Get stronger"); else if(yes("fitter|get fit|stamina|marathon|cardio|healthier")) set("aim","fit","Get fitter"); else if(yes("consistent|routine|habit|motivat")) set("aim","habit","Be consistent");
+  if(yes("\\bgym\\b(?! gear)|gym member|anytime fitness|f45")&&!/home gym/.test(t)) add("gear","gym","Full gym");
+  if(yes("bands?\\b")) add("gear","band","Bands"); if(yes("dumbb?ells?|hand weights|free weights")) add("gear","db","Dumbbells"); if(yes("kettle ?bells?")) add("gear","kb","Kettlebell");
+  if(yes("barbell|bench press|squat rack")) add("gear","bb","Barbell"); if(yes("\\bbench\\b")) add("gear","bench","Bench"); if(yes("pull[- ]?up bar|chin[- ]?up bar")) add("gear","pull","Pull-up bar");
+  if(yes("\\bbike\\b|cycling|\\bcycle\\b|peloton|spin bike")) { add("gear","bike","Bike"); if(!a.move.includes("bike")&&!/exercise bike|spin bike|peloton/.test(t)) a.move.push("bike") }
+  if(yes("rower|rowing machine")) add("gear","rower","Rower"); if(yes("treadmill")) add("gear","tread","Treadmill"); if(yes("\\bpool\\b|swim|beach")) { add("gear","pool","Pool or beach"); if(yes("swim")&&!a.move.includes("swim")) a.move.push("swim") }
+  if(yes("skipping rope|jump rope")) add("gear","rope","Skipping rope"); if(yes("punching bag|boxing bag|heavy bag")) add("gear","bag","Punching bag"); if(yes("stairs")) add("gear","stairs","Stairs");
+  if(/no (gear|equipment|weights)|nothing (at home|to work out|but)|bodyweight only/.test(t)) { a.gear=[]; got.push("No gear") }
+  if(yes("\\brun\\b|running|jog")&&!a.move.includes("run")) { a.move.push("run"); got.push("Running") } if(no("walk")) { a.move=a.move.filter(x=>x!=="walk"); got.push("No walking") }
+  const hurt=w=>new RegExp("(bad|sore|dodgy|crook|injur\\w*|busted|bung|stuffed|hurt\\w*|pain\\w*|surgery|replacement|arthritis)[^.,;]{0,22}("+w+")|("+w+")[^.,;]{0,22}(bad|sore|dodgy|crook|injur|busted|bung|stuffed|hurt|pain|surgery|replacement|arthritis|problem|issue|trouble|gives me grief)").test(t);
+  [["k","knees?","Sore knees"],["b","back","Sore back"],["s","shoulders?","Sore shoulders"],["w","wrists?","Sore wrists"]].forEach(([k,w,l])=>{ if(hurt(w)) add("sore",k,l) });
+  if(/can't get (down )?on the floor|wheelchair/.test(t)) { add("sore","f","Off the floor"); if(/wheelchair/.test(t)){ add("sore","k","No leg loading"); a.move=a.move.filter(x=>x==="swim") } }
+  if(has("beginner|never (trained|worked out|exercised)|from zero|from scratch|unfit|out of shape|haven't (trained|exercised)|couch potato")) set("lvl","new","Starting from zero"); else if(yes("pretty fit|already fit|train (4|5|6|four|five|six)|athlete|advanced")) set("lvl","fit","Already fit"); else if(has("on and off|used to (train|lift|play|run)|sometimes")) set("lvl","some","On and off");
+  const W={one:1,two:2,three:3,four:4,five:5,six:6}, nm=/\b([1-6]|one|two|three|four|five|six)\s*(x|times|days|sessions|nights|mornings|workouts)\s*(a|per|\/|each)?\s*week/.exec(t); if(nm){ const v=+nm[1]||W[nm[1]]; set("n",v,`${v} a week`) }
+  const mm=/(\d{2})\s*(min|minutes|mins)\b/.exec(t), hr=/half an hour|half hour/.test(t)?30:/\ban hour\b|1 hour|one hour/.test(t)&&!/hours? (drive|commute|away)/.test(t)?60:0, mins=mm?+mm[1]:hr; if(mins){ const L=[15,20,30,45,60].reduce((x,y)=>Math.abs(y-mins)<Math.abs(x-mins)?y:x); set("len",L,`${L} minutes`) }
+  if(/before work|mornings?\b|early bird|5 ?am|6 ?am/.test(t)&&!no("mornings?|early")) set("when","06:30","Mornings"); else if(/lunch ?time|lunch ?break|midday/.test(t)) set("when","12:30","Lunchtime"); else if(/after work|afternoons?|arvo|evenings?/.test(t)) set("when","17:30","After work"); else if(/late at night|at night|once the kids are (in bed|asleep|down)/.test(t)&&!has("night shift")) set("when","20:00","At night");
+  const ds=[...new Set([...t.matchAll(/\b(sun|mon|tue|wed|thu|fri|sat)(day|s|nesday|sday|rsday|urday|urs)?s?\b/g)].map(x=>dow[x[1]]).filter(x=>x!=null))]; if(ds.length>=2){ const off=/(off|don't work|free)/.test(t)&&/(day off|days off|off on|i'm off)/.test(t); set(off?"off":"days",ds.sort(),`${off?"Off":"Training"} ${ds.map(d=>DN[d]).join(", ")}`); if(!off) a.style="days" }
+  if(/don't want (a )?(routine|schedule)|unpredictable|all over the place|no two (days|weeks)|flexible/.test(t)) set("style","queue","Flexible"); else if(/strict|exact times|need structure|same time every/.test(t)) set("style","exact","Set times");
+  if(/vegan/.test(t)&&!no("vegan")){ ["meat","dairy","egg"].forEach(x=>a.diet.includes(x)||a.diet.push(x)); got.push("Vegan") } else if(yes("vegetarian|veggo|no meat|meat[- ]free")||/don't eat meat/.test(t)) add("diet","meat","No meat or fish"); else if(/pescatarian/.test(t)) { add("diet","red","No red meat"); }
+  if(/no pork|don't eat pork|halal|kosher/.test(t)) add("diet","pork","No pork"); if(/no (sea ?food|fish)|hate (sea ?food|fish)|don't (eat|like) (sea ?food|fish)|(shellfish|seafood|fish) allerg|allerg\w* to (shellfish|seafood|fish|prawns)/.test(t)) add("diet","sea","No seafood");
+  if(/dairy[- ]free|no dairy|lactose/.test(t)) add("diet","dairy","No dairy"); if(/gluten|coeliac|celiac/.test(t)) add("diet","gluten","No gluten"); if(/nut allerg|allerg\w* to (pea)?nuts|no nuts|nut[- ]free/.test(t)) add("diet","nuts","No nuts"); if(/egg allerg|allerg\w* to eggs?|no eggs?\b/.test(t)) add("diet","egg","No egg"); if(/hate spicy|no spic|not spicy|can't (do|handle|eat) spic|don't (like|eat) spic/.test(t)) add("diet","hot","Nothing spicy");
+  if(/hate cooking|can't cook|don't cook|no time to cook|quick meals/.test(t)) set("cook","fast","Quick meals"); else if(/love cooking|like cooking|enjoy cooking/.test(t)) set("cook","any","Happy to cook");
+  if(/(don't|never|skip|hate)[^.,;]{0,10}(eat |do |have )?breakfast/.test(t)) { a.meals=a.meals.filter(x=>x!=="breakfast"); got.push("No breakfast") }
+  return [...new Set(got)];
+}
+function wRead(){ const v=document.getElementById("wzNote").value.trim(); wz.a.note=v; if(v.length<8){ toast("Give me a sentence or two. I can't roast a blank page.","fire"); return } wz.heard=readLife(v); renderWiz(1) }
+function wLen(){ return ["you","gear","body","shape","food","tone","done"] }
+function wGo(d){
+  const n=document.getElementById("wzNote"); if(n) wz.a.note=n.value.trim(); const av=document.getElementById("wzAvoid"); if(av) wz.a.avoid=av.value.trim();
+  const st=wLen()[wz.i], a=wz.a;
+  if(d>0&&st==="shape"&&a.style!=="queue"&&!a.days.length){ toast("Pick at least one training day.","fire"); return }
+  if(d>0&&st==="food"&&a.meals.length<2){ toast("Two meals minimum. This isn't that kind of app.","fire"); return }
+  wz.i=Math.max(0,Math.min(wLen().length-1,wz.i+d)); renderWiz();
+}
+function wzLines(){
+  const a=wz.a, L=a.life, g=a.gear.map(k=>(GEAR.find(x=>x[0]===k)||[])[2]).filter(Boolean), out=[], n=a.style==="queue"?a.n:a.days.length;
+  out.push(["🏋️",a.split==="classic"?`Your current six sessions, ${n} a week`:`${n} session${n>1?"s":""} a week, about ${a.len} minutes, ${(SPLITS.find(x=>x[0]===a.split)||[])[1].toLowerCase()}`]);
+  out.push(["🗓️",a.style==="queue"?"Sessions wait for you. No fixed days.":`Training days: ${[...a.days].sort((x,y)=>(x||7)-(y||7)).map(d=>DN[d]).join(", ")}. The rest are rest days.`]);
+  if(a.split!=="classic") out.push(["🧰",g.length?`Built from: ${g.join(", ").toLowerCase()}`:"No gear needed for any of it"]);
+  if(a.sore.length) out.push(["🩹",`Left out the moves that load your ${a.sore.filter(x=>x!=="f").map(k=>SORES.find(x=>x[0]===k)[1].toLowerCase()).join(" and ")||"way down to the floor"}. If something hurts, see a physio or GP before you push it.`]);
+  if(L.includes("shift")) out.push(["🌙","Shift work: couch checks off and nothing tied to weekdays"]);
+  if(L.includes("feet")) out.push(["🥾","On your feet: longer before I call you lazy"]);
+  if(L.includes("travel")) out.push(["🧳","Away a lot: hotel room session with no gear is ready to go"]);
+  if(L.includes("kids")||L.includes("oncall")) out.push(["⏸️","Interrupted? Quick 15 is always there, and Tied up pauses me"]);
+  if(L.includes("desk")||L.includes("wfh")) out.push(["🪑","Sitting all day: I'll get you up after 90 minutes still"]);
+  const f=a.diet.map(k=>NOEAT[k][0].toLowerCase()); if(f.length||a.avoid) out.push(["🍽️",`Menu skips: ${[...f,a.avoid].filter(Boolean).join(", ")}`]); if(a.cook==="fast") out.push(["⚡","Daily menu sticks to 20 minutes or less"]);
+  if(a.meals.length<3) out.push(["🥣",`Only tracks ${a.meals.join(" and ")}`]);
+  out.push(["🔥",`${ROUGH.find(x=>x[0]===a.rough)[1]} on the roasts, ${PINGS.find(x=>x[0]===a.pings)[2].toLowerCase()} on pushes`]);
+  return out;
+}
+function renderWiz(keep){
+  const a=wz.a, st=wLen()[wz.i], el=document.getElementById("wizBody"), nt=document.getElementById("wzNote"), av=document.getElementById("wzAvoid"); if(nt) a.note=nt.value; if(av) a.avoid=av.value;
+  const sc=el.parentElement.scrollTop;
+  const multi=(k,L)=>`<div class="wgrid">${L.map(([v,i,l])=>`<button class="wopt ${a[k].includes(v)?"on":""}" aria-pressed="${a[k].includes(v)}" onclick="wTog('${k}','${v}')"><span>${i}</span>${l}</button>`).join("")}</div>`;
+  const chips=(k,L,many)=>`<div class="achips">${L.map(([v,l,l2])=>{ const on=many?a[k].includes(v):String(a[k])===String(v), vv=typeof v==="number"?v:`'${v}'`; return `<button class="ach ${on?"on":""}" aria-pressed="${on}" onclick="${many?"wTog":"wSet"}('${k}',${vv})">${l2?l+" "+l2:l}</button>` }).join("")}</div>`;
+  const rows=(k,L)=>L.map(([v,l,d])=>`<button class="wrow ${String(a[k])===v?"on":""}" aria-pressed="${String(a[k])===v}" onclick="wSet('${k}','${v}')"><b>${l}</b><span>${d}</span></button>`).join("");
+  const days=(k)=>`<div class="wdays">${[1,2,3,4,5,6,0].map(d=>`<button class="${a[k].includes(d)?"on":""}" aria-pressed="${a[k].includes(d)}" onclick="wTog('${k}',${d})">${DN[d]}</button>`).join("")}</div>`;
+  const H=(t,s)=>`<div class="h2 disp" style="font-size:28px;margin:0 0 4px">${t}</div><p class="sm mu" style="margin:0 0 14px">${s}</p>`, Q=t=>`<div class="sec">${t}</div>`;
+  const B={
+    you:()=>H("Tell me about your life","Type it how you'd say it, or skip straight to tapping. Both work.")+
+      `<textarea class="rtxt" id="wzNote" placeholder="e.g. Desk job, two kids, up at 6. Got dumbbells and a bike, dodgy knee. Can do 3 times a week, 20 minutes, before work. Don't eat pork.">${esc(a.note||"")}</textarea><button class="btn sm fire" style="width:100%;margin-top:8px" onclick="wRead()">Fill it in for me</button>`+
+      (wz.heard?`<div class="wheard">${wz.heard.length?`<b>Got it:</b> ${wz.heard.map(esc).join(", ")}. <span class="mu">I've ticked those for you. Fix anything I got wrong as you go.</span>`:`I didn't catch anything I can use there. Just tap your answers below.`}</div>`:"")+
+      Q("What do you want out of this?")+multi1("aim",AIMS)+Q("What's your week like? Pick any")+multi("life",LIFE)+Q("Usual days off")+days("off"),
+    gear:()=>H("What have you got?","Tick everything you can get to. Nothing's fine too, you've still got a floor.")+multi("gear",GEAR)+Q("How do you like to move?")+multi("move",MOVES)+(a.gear.length?"":`<p class="sm mu" style="margin:12px 0 0">Nothing ticked. Every session will use bodyweight only.</p>`),
+    body:()=>H("How's the body?","Be honest. I'm building your sessions off this, not judging you. Yet.")+Q("Where are you starting from?")+chips("lvl",LVLS)+Q("Anything sore or injured? Leave blank if not")+chips("sore",SORES,1)+`<p class="sm mu" style="margin:10px 0 0">I'll leave out moves that load those spots. New pain, chest pain, pregnant, or a heart condition? Check with your doctor before you start.</p>`,
+    shape:()=>H("How do you want it to run?","This is the bit that makes it stick. Pick what fits, not what sounds tough.")+rows("style",STYLES)+
+      (a.style==="queue"?Q("Sessions a week")+chips("n",[2,3,4,5,6].map(x=>[x,String(x)])):Q("Which days?")+days("days"))+Q("How long have you got?")+chips("len",[15,20,30,45,60].map(x=>[x,x+" min"]))+Q("Best time to train")+chips("when",WHENS)+
+      Q("What sort of sessions?")+(wz.had?`<button class="wrow ${a.split==="classic"?"on":""}" onclick="wSet('split','classic')"><b>Keep the ones I've got</b><span>Your current six, bench days and all</span></button>`:"")+rows("split",SPLITS)+
+      (a.split==="classic"?"":`<div class="row between tline" style="margin-top:8px"><div><b>Keep it fresh</b><div class="sm mu">New exercises each time you get through the list</div></div><button class="switch ${a.vary?"on":""}" aria-pressed="${!!a.vary}" onclick="wSet('vary',${!a.vary})"></button></div>`),
+    food:()=>H("What do you eat?","The menu gets built around this.")+Q("Leave these out")+chips("diet",Object.entries(NOEAT).map(([k,v])=>[k,v[0]]),1)+`<div class="field" style="margin-top:12px"><label>Anything else you can't stand?</label><input id="wzAvoid" value="${esc(a.avoid||"")}" placeholder="e.g. mushrooms, olives, coriander"></div>`+
+      Q("Cooking")+chips("cook",COOKS)+Q("Meals you usually eat")+chips("meals",MEAL_SLOTS.slice(0,3),1)+(a.diet.some(x=>["gluten","dairy","nuts","egg","sea"].includes(x))?`<p class="sm mu" style="margin:12px 0 0">Allergic? This goes by the ingredient names in each recipe. It can't see traces or what's in a brand of sauce, so always read the label. Eating out isn't filtered.</p>`:""),
+    tone:()=>H("How rough do you want it?","This app insults you for a living. You can change this any time.")+rows("rough",ROUGH)+Q("How often should I bug you?")+rows("pings",PINGS),
+    done:()=>H("Here's your setup","Not right? Go back and change it. Nothing's saved until you lock it in.")+`<div class="wsum">${wzLines().map(([i,t])=>`<div><span>${i}</span><p>${esc(t)}</p></div>`).join("")}</div>`
+  };
+  function multi1(k,L){ return `<div class="wgrid">${L.map(([v,i,l])=>`<button class="wopt ${a[k]===v?"on":""}" aria-pressed="${a[k]===v}" onclick="wSet('${k}','${v}')"><span>${i}</span>${l}</button>`).join("")}</div>` }
+  el.innerHTML=`<div class="wbar">${wLen().map((_,i)=>`<i class="${i<=wz.i?"on":""}"></i>`).join("")}</div>${B[st]()}<div class="wnav">${wz.i?`<button class="btn" onclick="wGo(-1)">Back</button>`:wz.had?`<button class="btn" onclick="closeM('mWiz')">Cancel</button>`:""}${st==="done"?`<button class="btn fire" onclick="saveWiz()">${S.profile?"Lock it in":"Lock it in, one more step"}</button>`:`<button class="btn fire" onclick="wGo(1)">Next</button>`}</div>`;
+  el.parentElement.scrollTop=keep?sc:0;
+}
+function saveWiz(){
+  const a=wz.a, s=S.settings, first=!S.profile, {day}=nowParts(), r=dayRec(day), L=a.life, T=id=>s.tasks.find(t=>t.id===id), was=S.setup||{};
+  if(first&&!S.setup){ S.guest=true; try{ s.tz=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ; TZ=s.tz }catch(e){} }
+  const {days,rough,pings,off,...keep}=a; S.setup={...keep, v:1, at:was.at||day};
+  s.trainDays=a.style==="queue"?null:[...a.days]; s.wkTrain=a.style==="queue"?a.n:a.days.length;
+  s.timing=a.style==="exact"?"exact":"flow"; s.trainAt=a.when||null; if(a.when&&T("workout")) T("workout").due=a.when;
+  if(rough!==wz.r0||first) s.maxHeat=+rough; s.vol=pings;
+  s.usual=[0,1,2,3,4,5,6].map(i=>off.includes(i)?"off":(s.usual||[])[i]==="work"?"work":"");
+  const ch=k=>first||L.includes(k)!==(was.life||[]).includes(k);
+  if(ch("shift")) s.couch=!L.includes("shift"); if(ch("feet")||ch("desk")||ch("wfh")) s.couchMins=L.includes("feet")?180:L.includes("desk")||L.includes("wfh")?90:120; if(ch("free")&&L.includes("free")) s.couchWd1="10:00";
+  MEALS3.forEach(m=>{ const t=T(m); if(!t) return; if(!a.meals.includes(m)) t.days=[]; else if(Array.isArray(t.days)&&!t.days.length) delete t.days });
+  if(first&&a.aim!=="lose"&&T("weigh")) T("weigh").days=[0];
+  // a different session means today's ticks belong to the old one
+  if(!r.done.workout && (was.split||"classic")!==a.split || !r.done.workout && a.split!=="classic"){ S.workouts[day]={}; delete r.plan }
+  if(!planQ().includes(S.next)||(was.split||"classic")!==a.split) S.next=1;
+  _pool={}; _cnt={}; selPlan=null; S.seen4=1; save(); closeM("mWiz"); buzz();
+  if(first) setTimeout(openSetup,250); else { toast("Locked in. It's built around you now, so there goes that excuse.","good"); render() }
+}
+function setupCard(){
+  const s=S.setup, el=document.getElementById("setupBox"); if(!el) return;
+  if(!s){ el.innerHTML=`<p class="sm mu" style="margin:0">Tell it about your week, your gear and how you like to run things, and it builds the training and the menu around that. You can keep your current sessions.</p>`; return }
+  wz={i:0,a:{...s,days:S.settings.trainDays||[],rough:S.settings.maxHeat>=4?"5":S.settings.maxHeat>=3?"3":"2",pings:S.settings.vol||"normal",off:[]}}; el.innerHTML=`<div class="wsum">${wzLines().map(([i,t])=>`<div><span>${i}</span><p>${esc(t)}</p></div>`).join("")}</div>`;
+}
+
 let suPhoto=null;
 document.getElementById("suPhoto").addEventListener("change", async e=>{ const f=e.target.files[0]; if(!f) return; suPhoto=await shrink(f); const pv=document.getElementById("suPrev"); pv.src=URL.createObjectURL(suPhoto); pv.style.display="block" });
 function openSetup(){
@@ -2403,14 +2933,16 @@ function openSetup(){
   set("suWake",s.wake||s.quietEnd||"06:30"); set("suBed",s.bed||"22:00");
   set("suTrain",(s.tasks.find(t=>t.id==="workout")||{}).due||"18:30");
   const w=s.tasks.find(t=>t.id==="weigh"); set("suFreq", w&&Array.isArray(w.days)?"weekly":"daily");
+  document.getElementById("suGoalL").textContent=otherAim()?"Goal weight (kg), optional":"Goal weight (kg)";
   openM("mSetup");
 }
 async function saveSetup(){
   const v=id=>document.getElementById(id).value, n=id=>parseFloat(v(id))||null;
   const startKg=n("suKg"), goalKg=n("suGoal");
-  if(!startKg||!goalKg){ toast("Starting weight and goal weight. That's the bare minimum.","fire"); return }
-  if(startKg<30||startKg>350||goalKg<30){ toast("Those aren't real weights. Try again, in kilos.","fire"); return }
-  if(goalKg>=startKg){ toast("Your goal is heavier than you are now. Nice try. Pick a real goal.","fire"); return }
+  if(!startKg||(!goalKg&&!otherAim())){ toast(otherAim()?"Starting weight. That's all I need.":"Starting weight and goal weight. That's the bare minimum.","fire"); return }
+  if(startKg<30||startKg>350||(goalKg&&(goalKg<30||goalKg>350))){ toast("Those aren't real weights. Try again, in kilos.","fire"); return }
+  { const h=n("suH"), lo=h>=120&&h<=230?Math.ceil(18.5*(h/100)**2):0; if(goalKg&&lo&&goalKg<lo){ toast(`${goalKg} kg is under a healthy weight for your height. Lowest I'll take is ${lo} kg.`,"fire"); return } }
+  if(goalKg&&goalKg>=startKg&&!otherAim()){ toast("Your goal is heavier than you are now. Nice try. Pick a real goal.","fire"); return }
   const first=!S.profile, startDate=v("suD")||nowParts().day;
   S.profile={startKg, goalKg, startWaist:n("suWaist"), height:n("suH"), startDate, target:v("suT")||null};
   const s=S.settings, wake=v("suWake")||"06:30", bed=v("suBed")||"22:00", train=v("suTrain")||"18:30";
@@ -2442,6 +2974,7 @@ function saveWeigh(){
   const {day}=nowParts(), p=S.profile||{}, prev=kgSeries().filter(x=>x.date<day).at(-1) || (p.startKg ? {kg:p.startKg, date:p.startDate} : null);
   S.weights[day]=kg; dayRec(day).done.weigh=Date.now(); save(); closeM("mWeigh");
   const toGo=p.goalKg?Math.max(0,+(kg-p.goalKg).toFixed(1)):"", lost=p.startKg?+(p.startKg-kg).toFixed(1):0;
+  if(otherAim()){ toast(`${kg} kg, written down. That's not what we're here for, so go move something.`,"good"); buzz(); render(); return }
   const k=!prev?"first":kg<=prev.kg-0.1?"down":kg>=prev.kg+0.1?"up":"same";
   const prevLost=p.startKg&&prev?p.startKg-prev.kg:0;
   let pool=(k==="down"&&lost>=5&&Math.floor(lost/5)>Math.floor(prevLost/5))?ROASTS.weighin.milestone:ROASTS.weighin[k];
@@ -2472,7 +3005,7 @@ function renderSettings(){
   const s=S.settings;
   const mh=document.getElementById("maxHeat"); mh.value=s.maxHeat; document.getElementById("maxHeatLbl").textContent=`${s.maxHeat}. ${ROASTS.tiers[s.maxHeat-1]}`;
   mh.oninput=()=>{ s.maxHeat=+mh.value; document.getElementById("maxHeatLbl").textContent=`${s.maxHeat}. ${ROASTS.tiers[s.maxHeat-1]}`; save() };
-  document.getElementById("timeList").innerHTML = s.tasks.map((t,i)=>`<div class="tline"><span style="font-size:20px">${t.icon}</span><span class="grow"><b>${esc(t.label)}</b>${Array.isArray(t.days)?' <span class="pill">Sundays</span>':""}</span><input type="time" value="${t.due}" onchange="S.settings.tasks[${i}].due=this.value;save()"></div>`).join("");
+  document.getElementById("timeList").innerHTML = s.tasks.map((t,i)=>`<div class="tline"><span style="font-size:20px">${t.icon}</span><span class="grow"><b>${esc(t.label)}</b>${Array.isArray(t.days)?` <span class="pill">${t.days.length?t.days.length===1?"Sundays":"Some days":"Off"}</span>`:""}</span><input type="time" value="${t.due}" onchange="S.settings.tasks[${i}].due=this.value;save()"></div>`).join("");
   const bind=(id,get,set)=>{ const el=document.getElementById(id); el.value=get(); el.onchange=()=>{ set(el.value); save() } };
   bind("tMorning",()=>s.morning,v=>s.morning=v);
   bind("tP1",()=>s.patrolTimes[0],v=>s.patrolTimes[0]=v);
@@ -2490,9 +3023,9 @@ function renderSettings(){
   { const el=document.getElementById("swRough"); el.classList.toggle("on",s.timing!=="exact"); el.onclick=()=>{ s.timing=s.timing==="exact"?"flow":"exact"; save(); renderSettings() } }
   bsw("swPre","pre"); bsw("swCouch","couch"); { const el=document.getElementById("swLive"); el.classList.toggle("on",s.live!==false); el.onclick=()=>{ s.live=s.live===false; el.classList.toggle("on",s.live!==false); save() } } bind("sCouch",()=>String(s.couchMins||120),v=>s.couchMins=+v); bind("tCw1",()=>s.couchWd1,v=>s.couchWd1=v); bind("tCw2",()=>s.couchWd2,v=>s.couchWd2=v); bind("tCe1",()=>s.couchWe1,v=>s.couchWe1=v); bind("tCe2",()=>s.couchWe2,v=>s.couchWe2=v); bsw("swWater","waterNag"); bsw("swMid","midday"); bsw("swWrap","wrap"); bsw("swWeekly","weekly");
   bind("sNag",()=>String(s.nag||30),v=>s.nag=+v); bind("sSpots",()=>String(s.spots??3),v=>s.spots=+v);
-  renderAcct(); renderHealth();
+  renderAcct(); renderHealth(); setupCard();
   const p=S.profile, now=latestKg();
-  document.getElementById("profBox").innerHTML = p ? `<div class="prof"><div><span class="xs mu">Start</span><b>${p.startKg} kg</b></div><div><span class="xs mu">Now</span><b>${now??"-"} kg</b></div><div><span class="xs mu">Goal</span><b>${p.goalKg} kg</b></div><div><span class="xs mu">Waist</span><b>${p.startWaist?p.startWaist+" cm":"-"}</b></div><div><span class="xs mu">Started</span><b>${fmtD(p.startDate)}</b></div><div><span class="xs mu">Target</span><b>${p.target?fmtD(p.target):"-"}</b></div></div>` : `<p class="sm mu" style="margin:0">Not set yet. Tap Edit and give me your numbers.</p>`;
+  document.getElementById("profBox").innerHTML = p ? `<div class="prof"><div><span class="xs mu">Start</span><b>${p.startKg} kg</b></div><div><span class="xs mu">Now</span><b>${now??"-"} kg</b></div><div><span class="xs mu">Goal</span><b>${p.goalKg?p.goalKg+" kg":"-"}</b></div><div><span class="xs mu">Waist</span><b>${p.startWaist?p.startWaist+" cm":"-"}</b></div><div><span class="xs mu">Started</span><b>${fmtD(p.startDate)}</b></div><div><span class="xs mu">Target</span><b>${p.target?fmtD(p.target):"-"}</b></div></div>` : `<p class="sm mu" style="margin:0">Not set yet. Tap Edit and give me your numbers.</p>`;
   pushStatus();
 }
 function exportData(){ const b=new Blob([JSON.stringify({...S,token:undefined},null,1)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="roasted-backup.json"; a.click() }
@@ -2525,7 +3058,7 @@ function mergeState(local,cloud){
   for(const [d,r] of Object.entries(newer.days||{})){ const o=out.days[d]; out.days[d]=o?{...o,...r,done:{...(o.done||{}),...(r.done||{})},caves:Math.max(o.caves||0,r.caves||0),beat:Math.max(o.beat||0,r.beat||0)}:r }
   for(const [d,r] of Object.entries(out.days)) for(const id in r.done||{}) if((out.gone[d+"|"+id]||0)>=r.done[id]) delete r.done[id];
   const ci=new Map(); for(const c of [...(older.checkins||[]),...(newer.checkins||[])]) if(!out.gone["c|"+c.id]) ci.set(c.id,c); out.checkins=[...ci.values()].sort((a,b)=>a.date.localeCompare(b.date));
-  const bk=new Map(); for(const b of [...(older.bench||[]),...(newer.bench||[])]) bk.set(b.date+"|"+b.reps,b); out.bench=[...bk.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  const bk=new Map(); for(const b of [...(older.bench||[]),...(newer.bench||[])]) bk.set(b.date+"|"+b.reps+"|"+(b.n||"Bench press"),b); out.bench=[...bk.values()].sort((a,b)=>a.date.localeCompare(b.date));
   out.since=[older.since,newer.since].filter(Boolean).sort()[0];
   for(const k of LOCAL_ONLY) out[k]=local[k];
   return out;
@@ -2536,7 +3069,7 @@ async function pullCloud(){
   const {data:row,error}=await sb.from("roasted_users").select("data,import_key,health").eq("user_id",user.id).maybeSingle();
   if(error){ setSync("err"); return }
   HEALTH=row?.health||{};
-  if(row && row.data && Object.keys(row.data).length){ S=mergeState(S,row.data); _pool={}; seenKeys=keysNow(); try{ localStorage.setItem(K,JSON.stringify(S)) }catch(e){} }
+  if(row && row.data && Object.keys(row.data).length){ S=mergeState(S,row.data); _pool={}; if(S.settings.tz) TZ=S.settings.tz; seenKeys=keysNow(); try{ localStorage.setItem(K,JSON.stringify(S)) }catch(e){} }
   importKey=row?.import_key||null;
   await pushCloud();
   if(!importKey){ const r=await sb.from("roasted_users").select("import_key").eq("user_id",user.id).maybeSingle(); importKey=r.data?.import_key||null }
@@ -2562,7 +3095,7 @@ async function signIn(){
   document.getElementById("welcome").classList.remove("on");
   await pullCloud(); render();
   toast(S.profile?"Signed in. Your data's back. So is the abuse.":"Signed in. Now give me your starting point.","good");
-  if(!S.profile) setTimeout(openSetup,500);
+  if(!S.profile) setTimeout(startSetup,500);
 }
 async function forgotPass(){
   const email=document.getElementById("auEmail").value.trim();
@@ -2577,7 +3110,7 @@ async function setNewPass(){
   if(error){ toast(error.message,"fire"); return }
   closeM("mPass"); toast("Password saved.","good");
 }
-function skipAuth(){ S.skipAuth=true; save(); document.getElementById("welcome").classList.remove("on"); if(!S.profile) setTimeout(openSetup,300) }
+function skipAuth(){ S.skipAuth=true; save(); document.getElementById("welcome").classList.remove("on"); if(!S.profile) setTimeout(startSetup,300) }
 async function signOut(){
   if(!confirm("Sign out? Your data stays saved online. This phone keeps its copy too.")) return;
   await sb.auth.signOut(); user=null; importKey=null; setSync("off"); renderSettings();
@@ -2627,7 +3160,7 @@ function badgeList(){
     {id:"kg10",e:"🏆",n:"10 kg down",r:"From your start",ok:lost>=10},
     {id:"beat10",e:"🛡️",n:"10 cravings beaten",r:"Resist 10 times",ok:beat>=10},
     {id:"beat50",e:"🧱",n:"Iron gut",r:"Resist 50 times",ok:beat>=50},
-    {id:"goal",e:"🎯",n:"Goal weight",r:p.goalKg?`Hit ${p.goalKg}kg`:"Set a goal",ok:!!(p.goalKg&&now&&now<=p.goalKg)},
+    {id:"goal",e:"🎯",n:"Goal weight",r:p.goalKg?`Hit ${p.goalKg}kg`:"Set a goal",ok:!!(p.goalKg&&now&&p.startKg>p.goalKg&&now<=p.goalKg)},
   ];
 }
 function checkBadges(){
@@ -2686,13 +3219,13 @@ function renderAcct(){
     : `<p class="sm mu" style="margin:0 0 10px">Right now everything lives on this phone only. Delete the app and it's gone. Sign in to save it online.</p><button class="btn fire" onclick="document.getElementById('welcome').classList.add('on')">Sign in</button>`;
 }
 async function initAuth(){
-  if(!sb){ if(!S.profile) setTimeout(openSetup,700); return }
+  if(!sb){ if(!S.profile) setTimeout(startSetup,700); return }
   sb.auth.onAuthStateChange((ev,session)=>{ if(ev==="PASSWORD_RECOVERY"){ user=session?.user||null; openM("mPass") } });
   const {data}=await sb.auth.getSession();
   user=data.session?.user||null;
-  if(user){ await pullCloud(); render(); if(!S.profile) setTimeout(openSetup,500) }
+  if(user){ await pullCloud(); render(); if(!S.profile) setTimeout(startSetup,500) }
   else if(!S.skipAuth) document.getElementById("welcome").classList.add("on");
-  else if(!S.profile) setTimeout(openSetup,700);
+  else if(!S.profile) setTimeout(startSetup,700);
 }
 
 /* ---------- push ---------- */
