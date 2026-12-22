@@ -502,7 +502,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.1</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.2</p>
 </section>
 </main>
 
@@ -2451,7 +2451,7 @@ async function initAuth(){
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 const pushSupported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 let swReg=null;
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r=>{ swReg=r; pushStatus(); renderArm() }).catch(()=>{});
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{ swReg=r; pushStatus(); renderArm() }).catch(()=>{});
 function b64u(s){ const p="=".repeat((4-s.length%4)%4), b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")); return Uint8Array.from(b,c=>c.charCodeAt(0)) }
 async function getSub(){ try{ return swReg ? await swReg.pushManager.getSubscription() : null }catch(e){ return null } }
 async function armPush(){
@@ -2523,7 +2523,11 @@ if(!qr) setTimeout(whatsNew,2200);
 syncNow();
 initAuth();
 setInterval(()=>{ if(curView==="today") renderToday() },60000);
-document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ if(user) pullCloud().then(render); else { render(); syncNow() } } });
+/* new versions load themselves: straight away if you're idle on Today, otherwise next time you open it */
+let newVer=false, hadSW="serviceWorker" in navigator && !!navigator.serviceWorker.controller;
+function takeUpdate(){ if(!newVer || document.querySelector(".modal.on") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")) return false; location.reload(); return true }
+if("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(!hadSW){ hadSW=true; return } newVer=true; if(curView==="today") takeUpdate() });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ if(takeUpdate()) return; if(swReg) swReg.update().catch(()=>{}); if(user) pullCloud().then(render); else { render(); syncNow() } } });
 </script>
 </body>
 </html>
