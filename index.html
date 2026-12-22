@@ -258,7 +258,8 @@ select{appearance:none;-webkit-appearance:none}
 .steps code{background:var(--s2);padding:1px 5px;border-radius:5px;font-size:12px}
 .coach{background:radial-gradient(120% 100% at 100% 0%,rgba(255,159,26,.2),transparent 60%),var(--s1);border-color:rgba(255,159,26,.35)}
 .coach .vd{font-family:Anton;font-size:30px;line-height:1;margin:6px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.coach .rq{font-size:16px;font-weight:700;line-height:1.35;margin:0 0 12px}
+.coach .cr{font-size:15px;line-height:1.5;margin:0 0 10px;color:#d6d6dc}
+.coach .cr:first-of-type{font-size:17px;font-weight:700;line-height:1.4;color:#fff}
 .coach ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.5}
 .coach .win{font-size:13px;color:var(--green);margin:0 0 4px}
 #splash{position:fixed;inset:0;z-index:999;background:#09090b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s}
@@ -502,7 +503,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.3</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.4</p>
 </section>
 </main>
 
@@ -1129,7 +1130,7 @@ function renderCouch(){
     <div class="achips">${WHY.map((w,i)=>`<button class="ach" onclick="couchWhy(${i})">${w.i} ${w.t}</button>`).join("")}</div>
     <button class="btn sm" style="margin-top:14px;width:100%" onclick="cw.why=false;renderCouch()">← Back</button>`; return }
   el.innerHTML=`<div class="h2 disp" style="margin-bottom:2px">🛋️ Couch check</div><p class="sm mu" style="margin:0 0 12px">${sub} Pick one and go do it. Tap it when it's done.</p>
-    <div class="rq">${cw.picks.map((w,i)=>`<button class="btn green" onclick="couchDone(${i})">${esc(w)}</button>`).join("")}</div>
+    <div class="rq" style="grid-template-columns:1fr 1fr">${cw.picks.map((w,i)=>`<button class="btn green" onclick="couchDone(${i})">${esc(w)}</button>`).join("")}</div>
     <div class="jgrid two" style="margin-top:12px"><button class="btn" onclick="cw.picks=couchPicks();renderCouch()">🔄 Different ones</button><button class="btn" onclick="cw.why=true;renderCouch()">💼 Busy, really</button></div>`;
 }
 function couchDone(i){ const {day}=nowParts(), r=dayRec(day); (r.wins ||= []).push({w:cw.picks[i], at:Date.now()}); delete r.couchMute;
@@ -2432,7 +2433,7 @@ function renderCoach(){
   const c=S.coach?.roast?S.coach:null;
   const ago=c?.at?Math.round((Date.now()-c.at)/36e5):null;
   el.innerHTML=`<div class="row between"><div class="h2 disp" style="margin:0">AI coach</div><span class="xs mu">${c?.at?(ago<1?"Just now":ago+"h ago"):"Not run yet"}</span></div>
-  ${c?`<div class="vd">${esc(c.verdict||"")}</div><p class="rq">${esc(c.roast||"")}</p>
+  ${c?`<div class="vd">${esc(c.verdict||"")}</div>${(String(c.roast||"").match(/.+?[.!?]+['"\u2019\u201d]*(?=\s+[A-Z'"]|$)|.+$/g)||[]).map(x=>`<p class="cr">${esc(x.trim())}</p>`).join("")}
   ${(c.wins||[]).map(w=>`<p class="win">✓ ${esc(w)}</p>`).join("")}
   ${(c.plan||[]).length?`<div class="xs mu" style="margin:10px 0 6px">This week's orders</div><ol>${c.plan.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
   ${c.focus?`<div class="sm" style="margin-bottom:12px"><b>Tomorrow:</b> ${esc(c.focus)}</div>`:""}`

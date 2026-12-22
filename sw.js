@@ -1,4 +1,4 @@
-const C = "roasted-v21";
+const C = "roasted-v22";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./manifest.json", "./icon-192.png"].map(u => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(async k => {
   // versions before v20 can't refresh themselves, so refresh them from here, once
