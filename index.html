@@ -524,7 +524,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.6</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v4.7</p>
 </section>
 </main>
 
@@ -593,15 +593,21 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
       <div><span>⚖️</span>Weigh-ins, check-ins and a goal tracker that never forgets</div>
       <div><span>📲</span>Push notifications that follow you around all day</div>
     </div>
-    <button class="btn fire" onclick="skipAuth()">I'm new. Set me up</button>
-    <p class="sm mu" style="text-align:center;margin:10px 0 18px">Six quick questions, then it's built around you. Saves on this phone. Adults only, it swears.</p>
-    <div class="card" id="authBox">
-      <div class="h2 disp">Already got a login?</div>
-      <p class="sm mu" style="margin:-4px 0 12px">Same email and password as Captain Contract. Your data saves online and follows you to any phone.</p>
+    <div id="wPick">
+      <button class="btn fire" onclick="authMode('join')">I'm new. Set me up</button>
+      <button class="btn" style="margin-top:8px" onclick="authMode('in')">Sign in</button>
+      <p class="sm mu" style="text-align:center;margin:12px 0 0">Adults only. It swears.</p>
+    </div>
+    <div class="card" id="authBox" style="display:none">
+      <div class="h2 disp" id="auTtl">Sign in</div>
+      <p class="sm mu" style="margin:-4px 0 12px" id="auSub"></p>
+      <div class="field" id="auCodeF"><label>Invite code</label><input id="auCode" autocomplete="off" autocapitalize="characters" placeholder="ROAST-XXXX-XXXX"></div>
       <div class="field"><label>Email</label><input type="email" id="auEmail" autocomplete="username" placeholder="you@email.com"></div>
       <div class="field"><label>Password</label><input type="password" id="auPass" autocomplete="current-password" placeholder="Password"></div>
-      <button class="btn" id="auGo" onclick="signIn()">Sign in</button>
-      <button class="linkbtn" onclick="forgotPass()">Forgot password?</button>
+      <button class="btn fire" id="auGo" onclick="authGo()">Sign in</button>
+      <button class="linkbtn" id="auForgot" onclick="forgotPass()">Forgot password?</button>
+      <button class="linkbtn" id="auSkip" onclick="skipAuth()">No code? Set it up on this phone only</button>
+      <button class="linkbtn" onclick="authMode('')">Back</button>
     </div>
   </div>
 </div>
@@ -3083,13 +3089,35 @@ async function backupPhotos(){
     for(const c of S.checkins) if(c.photo && !have.has(c.id+".jpg")){ const b=await getLocalPhoto(c.id); if(b) await upPhoto(c.id,b) }
   }catch(e){}
 }
+let auMode="";
+function authMode(m){
+  auMode=m; const j=m==="join", $=id=>document.getElementById(id), show=(id,on)=>$(id).style.display=on?"":"none";
+  show("wPick",!m); show("authBox",!!m); if(!m) return;
+  show("auCodeF",j); show("auForgot",!j); show("auSkip",j);
+  $("auTtl").textContent=j?"Make your login":"Sign in"; $("auGo").textContent=j?"Make my login":"Sign in";
+  $("auSub").textContent=j?"Saves your stuff online, so a lost phone isn't an excuse. Then a few quick questions and it's built around you.":"Your data's saved online and follows you to any phone.";
+  $("auPass").placeholder=j?"8 characters or more":"Password"; $("auPass").autocomplete=j?"new-password":"current-password";
+  $("authBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function authGo(){ return auMode==="join"?joinUp():signIn() }
+async function joinUp(){
+  const v=id=>document.getElementById(id).value, code=v("auCode").trim(), email=v("auEmail").trim(), password=v("auPass"), btn=document.getElementById("auGo");
+  if(!code||!email||!password){ toast("Code, email and password. Three boxes. You can do it.","fire"); return }
+  if(password.length<8){ toast("At least 8 characters. Stop being lazy with your password too.","fire"); return }
+  if(!sb){ toast("Can't reach the server. Check your signal and try again.","fire"); return }
+  btn.disabled=true; btn.textContent="Making it..."; let d;
+  try{ d=await (await fetch(SB_URL+"/functions/v1/roasted-join",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify({code,email,password})})).json() }catch(e){ d={error:"Can't reach the server. Check your signal and try again."} }
+  btn.disabled=false; btn.textContent="Make my login";
+  if(!d.ok){ toast(d.error||"Something went wrong. Try again.","fire"); return }
+  await signIn();
+}
 async function signIn(){
   const email=document.getElementById("auEmail").value.trim(), password=document.getElementById("auPass").value, btn=document.getElementById("auGo");
   if(!email||!password){ toast("Email and password. Even you can manage that.","fire"); return }
   if(!sb){ toast("Can't reach the server. Check your signal and try again.","fire"); return }
   btn.disabled=true; btn.textContent="Signing in...";
   const {data,error}=await sb.auth.signInWithPassword({email,password});
-  btn.disabled=false; btn.textContent="Sign in";
+  btn.disabled=false; btn.textContent=auMode==="join"?"Make my login":"Sign in";
   if(error){ document.getElementById("authBox").classList.add("shake"); setTimeout(()=>document.getElementById("authBox").classList.remove("shake"),600); toast(/invalid/i.test(error.message)?"Wrong email or password. Try again, or tap Forgot password.":error.message,"fire"); return }
   user=data.user; S.skipAuth=false;
   document.getElementById("welcome").classList.remove("on");
@@ -3101,7 +3129,7 @@ async function forgotPass(){
   const email=document.getElementById("auEmail").value.trim();
   if(!email){ toast("Type your email first, then tap Forgot password.","fire"); return }
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-  toast(error?error.message:"Reset link sent. Check your email, open the link, then set a new password.", error?"fire":"good");
+  toast(error?(/not authorized/i.test(error.message)?"Ask whoever gave you your invite code to reset it for you.":error.message):"Reset link sent. Check your email, open the link, then set a new password.", error?"fire":"good");
 }
 async function setNewPass(){
   const pw=document.getElementById("npPass").value;
@@ -3216,15 +3244,17 @@ function renderAcct(){
   setSync(user?(cloudState==="off"?"ok":cloudState):"off");
   el.innerHTML = user
     ? `<p class="sm" style="margin:0 0 10px">Signed in as <b>${esc(user.email||"")}</b>. Everything saves online, photos included, and only your login can see them.</p><div class="btns"><button class="btn" onclick="pullCloud().then(()=>{toast('Synced.','good');render()})">Sync now</button><button class="btn ghost" style="color:#ff7466" onclick="signOut()">Sign out</button></div>`
-    : `<p class="sm mu" style="margin:0 0 10px">Right now everything lives on this phone only. Delete the app and it's gone. Sign in to save it online.</p><button class="btn fire" onclick="document.getElementById('welcome').classList.add('on')">Sign in</button>`;
+    : `<p class="sm mu" style="margin:0 0 10px">Right now everything lives on this phone only. Delete the app and it's gone. Make a login or sign in to save it online.</p><button class="btn fire" onclick="authMode('');document.getElementById('welcome').classList.add('on')">Save it online</button>`;
 }
+const inviteCode=new URLSearchParams(location.search).get("code")||"";
 async function initAuth(){
+  if(inviteCode){ history.replaceState(null,"",location.pathname); document.getElementById("auCode").value=inviteCode; authMode("join") }
   if(!sb){ if(!S.profile) setTimeout(startSetup,700); return }
   sb.auth.onAuthStateChange((ev,session)=>{ if(ev==="PASSWORD_RECOVERY"){ user=session?.user||null; openM("mPass") } });
   const {data}=await sb.auth.getSession();
   user=data.session?.user||null;
   if(user){ await pullCloud(); render(); if(!S.profile) setTimeout(startSetup,500) }
-  else if(!S.skipAuth) document.getElementById("welcome").classList.add("on");
+  else if(!S.skipAuth||inviteCode) document.getElementById("welcome").classList.add("on");
   else if(!S.profile) setTimeout(startSetup,700);
 }
 
