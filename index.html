@@ -584,7 +584,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outlin
     <div class="h2 disp">Data</div>
     <div class="btns"><button class="btn" onclick="exportData()">Export backup</button><button class="btn ghost" style="color:#ff7466" onclick="resetToday()">Reset today</button></div>
   </div>
-  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v5.2</p>
+  <p class="xs mu" style="text-align:center;margin:20px 0">ROASTED v5.2.1</p>
 </section>
 </main>
 
@@ -3025,10 +3025,10 @@ function sketchOf(m,cat){
   if(P.includes("steak")&&P.some(x=>/pork|lamb|roo/.test(x))&&!/beef|rump|sirloin/.test(t)) P=P.filter(x=>x!=="steak");
   if(P.length>1&&P.includes("egg")&&!/egg/.test(n)&&/moussaka|pastitsio|parmi|fritter|kofta/.test(n)) P=P.filter(x=>x!=="egg");
   if(P[0]==="chicken"&&/chicken[^|]*shredded|shredded chicken|pulled/.test(t)&&!m.x) P[0]="shred"; if(P[0]==="salmon"&&/sashimi/.test(g)) P[0]="sashimi"; else if(P[0]==="salmon"&&/smoked (salmon|trout)/.test(t)) P[0]="smoked"; if(P[0]==="meatbits"||P[0]==="pork"&&/pulled/.test(n)) P[0]=P[0]==="pork"?"pulled":P[0];
-  if(/stir-fry veg|frozen mixed veg/.test(g)) V.push("broccoli","carrot"); if(/pita plate/.test(n)) V.push("pita"); if(P.length&&!["snacks","sides"].includes(cat)) for(const f of F) if(/mango|pineapple|apple|peach|pear/.test(f)&&new RegExp(f).test(n)) V.unshift(f);
+  if(/stir-fry veg|frozen mixed veg/.test(g)) V.push("broccoli","carrot"); if(/pita plate/.test(n)) V.splice(3,0,"pita"); if(P.length&&!["snacks","sides"].includes(cat)) for(const f of F) if(/mango|pineapple|apple|peach|pear/.test(f)&&new RegExp(f).test(n)) V.unshift(f);
   if(P.length>1&&/panko|breadcrumb|meatball|rissole|meatloaf|schnitzel|katsu|karaage/.test(t)&&!/egg/.test(n)) P=P.filter(x=>x!=="egg"); // only there to hold the crumbs on
   if(P[0]==="chicken"&&!m.x&&/bites|curry|stir|larb|noodle|pao|korma|karaage|dakgalbi|biryani|soup|jambalaya|gumbo|butter|cacciatore|marsala|adobo|saag|stew|tagine|gnocchi|risotto|paella|coq|sesame|kapitan|pasta/.test(n)) P[0]="bits";
-  if(["steak","lamb","pork"].includes(P[0])&&/stew|curry|goulash|rendang|massaman|tagine|vindaloo|bourguignon|stroganoff|broccoli|mongolian|pepper beef|noodle|barbacoa|chilli|udon|saltado|pulled|caramel|pide|soup/.test(n)) P[0]="meatbits";
+  if(!m.x&&["steak","lamb","pork"].includes(P[0])&&/stew|curry|goulash|rendang|massaman|tagine|vindaloo|bourguignon|stroganoff|broccoli|mongolian|pepper beef|noodle|barbacoa|chilli|udon|saltado|pulled|caramel|pide|soup/.test(n)) P[0]="meatbits";
   if(/egg roll/.test(n)&&!/bacon/.test(n)) P=P.filter(x=>x!=="egg"); if(/scrambl|menemen/.test(n)) P[0]="scram"; if(/boiled egg|devilled|everything-seasoned|egg salad|niçoise/.test(n)) P=["boiled",...P.filter(x=>x!=="egg")];
   if(/wedges/.test(n)) V=["wedges"]; if(/oven chips|fish and chips|lomo/.test(n)) V=["chips",...V.filter(x=>x!=="potato")];
   const herbs=/coriander|parsley|basil|mint|dill|chives|thyme|herb|rosemary/.test(g), citrus=/lime|lemon/.test(g), hot=/chilli|sriracha|gochujang/.test(g), drinky=/smoothie|shake|lassi(?! ice)|slush|protein iced|trifle|shooters/.test(n)&&!/bowl/.test(n);
@@ -3040,7 +3040,7 @@ function sketchOf(m,cat){
   const heap=(l,cx,cy,rx,ry,z,big)=>{ // biggest thing front and centre, the rest tucked in behind and beside
     const q=l.map((k,i)=>{ if(!i) return [k,cx,cy+ry*.5,z*big]; const c=l.length-1, a=c===1?-2.2:(-172+(i-1)*(164/Math.max(1,c-1)))/57.3; return [k,cx+Math.cos(a)*rx,cy+Math.sin(a)*ry+(Math.abs(Math.cos(a))>.8?ry*.32:0),z] }); q.sort((a,b)=>a[2]-b[2]).forEach(a=>put(...a)) };
   const garnish=(x,y,w)=>{ s.grp++; if(herbs) for(let i=0;i<3;i++) sprig(s,x+s.j(w),y+s.j(w*.28),.62+s.R()*.2); if(hot&&!F.length) for(let i=0;i<4;i++) s.at(x+s.j(w),y+s.j(w*.3),1,s.j(40),()=>{ s.add(s.arc(0,0,1.7,1.2,0,330,8),{c:"#e8392c",w:.6}); s.add(s.arc(0,0,.7,.5,0,330,6),{c:"#fff0cf",w:.35}) }) };
-  const sauce=/tomato|passata|puttanesca|arrabb|ragu/.test(g)?"#d9582b":/pesto/.test(g)?"#8fb04e":"#f3dfae", ctx={put,heap,garnish,ware,col:"",sub:"",side:[],n};
+  const sauce=m.x&&/^pesto/.test(n)?"#8fb04e":/tomato|passata|puttanesca|arrabb|ragu/.test(g)?"#d9582b":/pesto/.test(g)?"#8fb04e":"#f3dfae", ctx={put,heap,garnish,ware,col:"",sub:"",side:[],n};
   if(L0){ const [hd,bd]=L0.split("|"), h=hd.split(" "), [a,b]=(bd||"").split(";"), l=a?a.split(",").filter(Boolean):[], f=h[0]; ctx.side=b?b.split(","):[]; ctx.col=h.find(q=>q[0]==="#")||""; ctx.sub=h.slice(1).find(q=>q[0]!=="#")||""; ctx.kind=ctx.sub;
     const warm=!/salad|cold|slaw|jars|box|poke|sushi|gazpacho|overnight|tartare|ceviche|bagel|crispbread|cucumber|yoghurt/.test(n)&&!["snacks","sweet","sides","flavour"].includes(cat);
     const go={O:"toast",J:"omelette",V:"bread",Q:"quesadilla",F:"flat",U:"cups",K:"halves",N:"rounds",D:"dip",M:"muffins",L:"slice",R:"baked",I:"sticks",E:"rolled",H:"glass",taco:"taco",cone:"cone",pocket:"pocket",crunch:"crunch",mug:"mug",rollup:"rollups",bark:"bark",pav:"pav",scoops:"scoops",boat:"flat"}[f];
